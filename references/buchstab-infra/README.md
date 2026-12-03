@@ -110,3 +110,36 @@ needs `Nat.cast_sub`, and `(∑ … : ℕ) : ℝ` should be cast as a block rath
 (exit 0) sandwiches the product between `exp(−2Σ1/p ∓ 8Σ1/p²)` via
 `|Σ_p (log(1−2/p) + 2/p)| ≤ 8·Σ_p 1/p²`. Those are what the recursion multiplies, and both are multiplicative in
 form, so repeated multiplication across ~10 recursion levels does not accumulate additive error.
+
+## The frozen task, reduced to one hypothesis — machine-checked
+
+`farey_assemble.lean` (76 lines, exit 0) and `farey_task.lean` (73 lines, exit 0) together give
+
+```
+task_of_uniform_budget (hP2 : HP2) : ⟨the frozen statement of L-goldbach-cut-98900f8e866cb9f65eed91d5, verbatim⟩
+```
+
+with no hypotheses other than `HP2`:
+
+```lean
+def HP2 : Prop :=
+  ∀ (n : ℕ), 64 ≤ n → ∀ z₀ : ℕ, 1 ≤ z₀ → z₀ ≤ FareyBrun.cut n 3 →
+    ((∑ p ∈ (FareyBrun.good n (FareyBrun.cut n 3)) \ (FareyBrun.good n z₀),
+      2 * FareyBrun.hitLeft n p : ℕ) : ℝ)
+      ≤ FareyBrun.mainTerm n z₀ - FareyBrun.mainTerm n (FareyBrun.cut n 3)
+```
+
+`farey_assemble` supplies the shallow start from the **already proved** `FareyBrun.initial_sieve`
+(taking `U := U₀` gives `P1(cut n U₀)` unchanged, so no divisibility counting is needed), and
+`buchstab_infra` supplies the decomposition. The statement in `farey_task` is the verbatim desk stub —
+the six `have` binders (`x1 … x6`), the `∏ … with ¬ …` and `{ … | … }` notations included — and it is
+*definitionally equal* to the `FareyBrun.*` form, so a single `exact` closes the proof. (Lesson worth
+keeping: `simpa only [...]` on both sides breaks that defeq; `simp` normalisation is one-way.)
+
+**What `HP2` is.** Not a sieving estimate with slack, but the κ = 2, `s = 3` lower-bound sieve:
+by the additive Buchstab identity, `Σ_p 2·hitLeft(p) = sift n z₀ − sift n z`, so `HP2` at `z₀ = 1`
+says `sift n (cut n 3) ≳ mainTerm n (cut n 3)`. Elementary lower-bound sieves give constant **0**
+there (`s = 3 < β₂ ≈ 4.27`), and the "upper-bound direction has no parity obstruction" intuition is
+false for the *sum*, because the sum is a difference. That is why this family is frozen, and
+`PROJECT.md` records the plan for the one route that could still work (two-dimensional Buchstab
+asymptotics at `u = 3`).
