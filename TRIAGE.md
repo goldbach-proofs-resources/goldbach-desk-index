@@ -71,3 +71,68 @@ python3 tools/closure.py --pool data/tasks-*.json    # cut-tree closure census
 
 Raw data for every number above: `data/`, `REACHABILITY.md`, and the reasoning in
 `decisions/R1-*.md` / `R2-*.md` of the working repository (not mirrored here).
+
+---
+
+# CORRECTION (2026-12-04T00:36Z): two verdicts below were wrong
+
+This file was written on 2026-12-03. Thirteen hours later the board had moved: **51 tasks
+were proved** (catalogue `proved` 2,522 → 2,573, claimable 1,288 → 1,220). Two of the
+families declared unreachable below were being closed by other contributors. The verdicts
+are kept (they were honest at the time, and the reasoning is still instructive) but they
+must not be read as current.
+
+## Wrong verdict 1: `explicit-sieve-analytic-inputs` (~99 zero-claim) — **not unreachable**
+
+I wrote that the `0.94√x` interval family was unreachable because the box-certificate engine's
+domain stops at `1e11 + 3.1e6`. In the 13 hours after that was written, **35 tasks of this
+track were proved**, including
+
+* `L-goldbach-cut-d9f080958ad3af50edbe611e` — `[10^11, 10^12]`, upper one-sided, the very
+  task that had been claimed at 22:00 the previous evening and which I had called impossible;
+* `L-goldbach-cut-382e4a874136edaf294b9419` — the psi frontier cut the node board had marked
+  as needing three 2 MiB files.
+
+The method (read from the accepted source, not guessed) is **sub-range atomisation plus a
+40-line `Nat → ℝ` lift**, and it does **not** use the box engine at all:
+
+1. split `[10^11, 10^12]` into atoms (`10^11–3·10^11`, `10^11–5·10^11`, `5·10^11–7.5·10^11`,
+   `5·10^11–10^12`), each proved as its own task over `ℕ` via the Büthe explicit formula with
+   a short zero sum;
+2. assemble them by case-splitting on which atom contains `n`, then lift to `ℝ` with a
+   monotone-floor argument (`psi` is constant on `[n, n+1)`).
+
+Both halves are reusable: the lift is now published as
+[`references/interval-lift/`](references/interval-lift/) (`interval_lift.lean`, compiled,
+`lift_nat_upper`), with a proof of why the *lower* and two-sided directions cannot be lifted
+this way (they are stated over `ℕ` for exactly that reason).
+
+So the correct statement about this family is: **the heavy part is a numerical certificate per
+atom, and the assembly is cheap** — not "the engine's domain ends here, so it is frozen".
+
+## Wrong verdict 2: the "15 all-`depends_on`-proved tasks are red-team traps"
+
+That list of 15 was real, but the conclusion drawn from it was too strong. At least three of
+them were legitimate near-closure tasks and were proved within the 13 hours:
+`L-goldbach-mertens-mid-range-bjv16`, `-lower`, `-upper` (473 + 473 + 2,244 points). Only four
+of the 15 are actually named `red-team-*`. The `depends_on` reading ("reference relation, not
+premise set") was correct; the blanket "these are deliberate traps" was not.
+
+## What was right
+
+* the cut-tree census (58 reachable parents, 2 one-proof-away) — re-run on the new snapshot it
+  is still exactly 2, and the same two;
+* both of those two premises remain unprovable as quantified (`beta_2` empty interval for the
+  Farey one, `2.830·Pi` vs `3.29956·Pi` for the twin-prime one) — see
+  [`references/buchstab-infra/PROJECT-CONCLUSION.md`](references/buchstab-infra/PROJECT-CONCLUSION.md);
+* the reuse/vacuity sweeps (154,901 declarations, 0 implied, 0 refuted, 0 vacuous in the pool).
+
+## Lesson worth keeping
+
+Two families were declared dead by **extrapolating from one engine's limitation** ("the box
+engine stops at `1e11`") instead of reading what the task actually required ("a certificate for
+this interval, by any method"). That is the same error as the one recorded in
+`contrib/desk-index/NOTES.md` §5: a limitation of *our* tooling is not a statement about the
+problem. The check that would have caught it: for every "unreachable" verdict, ask **which
+single component made it unreachable**, then ask whether that component is the *only* way to
+satisfy the task.
