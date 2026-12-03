@@ -81,3 +81,13 @@ the hard way.
 Nothing here decides anything about mathematics. It indexes what the desk
 already says, so that triage and reachability checks can run offline, and so
 that "what changed since yesterday" is a `diff` instead of a sweep.
+
+## Reachability: what is one proof away
+
+`tools/closure.py` walks the cut tree from the zero-claim pool via
+`/api/task?lemma=`, and reports parents whose cut has exactly one unproved
+premise — i.e. the tasks where a single submission both scores the premise and
+closes an ancestor. The current answer is in [`REACHABILITY.md`](REACHABILITY.md)
+and `data/closure-*.json`: **2 parents out of 58** reachable from the 600
+zero-claim tasks (2,772 and 2,409 points). The endpoint is rate limited, so the
+crawler caches every response and backs off.

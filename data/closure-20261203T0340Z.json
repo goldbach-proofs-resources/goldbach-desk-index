@@ -1,0 +1,7107 @@
+{
+ "generated_at": "2026-12-03T03:48:09Z",
+ "pool": "tasks-20261203T033235Z.json",
+ "children": [
+  {
+   "id": "L-goldbach-cut-f4329697d080a9cd3944119f",
+   "points": 2320,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-liouville",
+   "depth": 1,
+   "track": "rough-fifth-parity",
+   "children": [
+    "L-goldbach-cut-0402fef7887046492dbe9c3c",
+    "L-goldbach-cut-35f0a46475c8ed4b948bb4cb",
+    "L-goldbach-cut-4b16cefec6b92d7c80fcc25a",
+    "L-goldbach-cut-4efea2c2b29d6b0fc48e947a",
+    "L-goldbach-cut-b7a744f4a6da73e2ae276daf",
+    "L-goldbach-cut-e007d175d2842517a3de43ca"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-1a9440c032dad8895d89bc0e",
+   "points": 2238,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 1,
+   "track": "odd-character-interference",
+   "children": [
+    "L-goldbach-cut-3b5d730214cde39610e5bf3f",
+    "L-goldbach-cut-7aeffee92f9427994f6c04dd",
+    "L-goldbach-cut-9446de042ebfbc0fe2fa13fa",
+    "L-goldbach-cut-ad90f1be8aaeaef2b9677468"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-23f45784cd5bd1d5849dceef",
+   "points": 2182,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 1,
+   "track": "farey-inverse-sieve",
+   "children": [
+    "L-goldbach-cut-0413286b9e8b029292836727",
+    "L-goldbach-cut-05bda1690eb46f6f4c39f615",
+    "L-goldbach-cut-387de8c368f86cf059140678",
+    "L-goldbach-cut-49fd89d1bab7eb48c2ff1ddb",
+    "L-goldbach-cut-5cd72398ad3afe732d32edba",
+    "L-goldbach-cut-80d4dd3a8251692433325cb7"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-5b1080c4c1c0b1cdb728ea78",
+   "points": 2112,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 3,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-38f18a53df46c47e0eb4ef79",
+    "L-goldbach-cut-4b2a98fece1e6c5bc9f57768",
+    "L-goldbach-cut-8ce91b88c25eff88aa5e994e",
+    "L-goldbach-cut-c6b66a192baedb6ba9f1cf64"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-546f72845d950eebca16af53",
+   "points": 2110,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-bulk-fixed-288",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": [
+    "L-goldbach-cut-5849cb4f8bb999baaae4abf3",
+    "L-goldbach-cut-8a574e06d17c2bdd6abb2ad0"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-759995ea2af944e177ace407",
+   "points": 2079,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-wheel-two-shift-floor",
+   "depth": 1,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-fa6f9e6a8fc39c32f3d2b332",
+   "points": 2043,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-bulk-binary-defect",
+   "depth": 1,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-edeb65225b6a00446482c400",
+   "points": 2037,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-63daabae123d51b284d2d8e1",
+    "L-goldbach-cut-ea6c1fd6702eda88bb440fc8"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-30afb4b4e2999f871e96f46f",
+   "points": 2020,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-mangoldt-resonant-energy",
+   "depth": 1,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8be98c1999ef2e915efe322b",
+   "points": 2018,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-twin-on-one-side",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e007d175d2842517a3de43ca",
+   "points": 2010,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-liouville",
+   "depth": 2,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-630f3d7105fcc77342e32b40",
+   "points": 1993,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ce0317e9fe31280c8dc633ec",
+   "points": 1980,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-central-hit",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-21b51220780eea057e8e46f2",
+   "points": 1977,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-buchstab-reflected-limit",
+   "depth": 1,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5165102e58c0c11ef7d94e66",
+   "points": 1977,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-buchstab-reflected-limit",
+   "depth": 1,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6d4cac5dc2204777d92a5307",
+   "points": 1977,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-central-hit",
+   "depth": 3,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-29eef1db5fbd281a0f1a843c",
+    "L-goldbach-cut-4b747af91cdb3631d7271685",
+    "L-goldbach-cut-9ffeffe79e822b28904c78d9",
+    "L-goldbach-cut-c4b2560e53ace6bf3c8719df"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-410d327cd15be0163639520f",
+   "points": 1965,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 8,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a897910265227402b63b2351",
+   "points": 1949,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1950b22ced1402a34e435e9e",
+   "points": 1938,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-a9e10780c7f11e7e709e1c68",
+    "L-goldbach-cut-addfea4e379c72e56c9a939a",
+    "L-goldbach-cut-c2a4c92ac58d68c589c4564c",
+    "L-goldbach-cut-c961f380524c9f99a2d8bde1"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-0985a54b8ef8a3f5c27a5b0e",
+   "points": 1937,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-542bae00725d439490d5f9a7",
+   "points": 1936,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-334738680f2bf2a7c90f15c7",
+    "L-goldbach-cut-756787246af50739bd93aace"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-396efec22160e2071837e2fc",
+   "points": 1936,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-late",
+   "depth": 4,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5ac3417ecdaa0c4bd590ff83",
+   "points": 1936,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5da6bbecb8909429b8c797c3",
+   "points": 1936,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-851df565b283c77a90379bca",
+   "points": 1936,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e8a195ae5e658b33d155a82f",
+   "points": 1936,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c3dda1d93c025e50695754b6",
+   "points": 1934,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b3",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": [
+    "L-goldbach-cut-17c761e18e79f6d930e43c05",
+    "L-goldbach-cut-8b74fab952887cc361b3050a"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-a30fd009c2ea2952523b8413",
+   "points": 1933,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ebf511cdc6b71fc3dcca84cd",
+   "points": 1934,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-f951c10094771b5a0757f7ed",
+    "L-goldbach-cut-fb2c441af1c9e20115063e05"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-32090e36842f509a5c24a32f",
+   "points": 1931,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3b9de00df0a0be63f59d32d7",
+   "points": 1931,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6d7a816c28b908f860766b7b",
+   "points": 1931,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a67c1b74662340e5628db117",
+   "points": 1931,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-216b4b898a372a9b7a9671ef",
+   "points": 1930,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9a27b20d87a025e261c188a0",
+   "points": 1930,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-334738680f2bf2a7c90f15c7",
+   "points": 1929,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-756787246af50739bd93aace",
+   "points": 1930,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c1964a55e9a8644b37bb18db",
+   "points": 1929,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 5,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-809443f05dd96b1004378037",
+    "L-goldbach-cut-97a134824d137b5e1805fb41"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-063998f671e03177968767f3",
+   "points": 1927,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-4f6c6c0c1166bc5d96e7f292",
+    "L-goldbach-cut-9c0912d479414b73ff762172"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-8ce91b88c25eff88aa5e994e",
+   "points": 1928,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c354deaafbc0fa38d65bf988",
+   "points": 1927,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-4e33773d67f6bcf436824860",
+    "L-goldbach-cut-ced5311a28dad40d82d6d312"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-c6b66a192baedb6ba9f1cf64",
+   "points": 1928,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c92e3bd99dc10c96f483456c",
+   "points": 1928,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 5,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0b83f2bc272df5d4161180a3",
+   "points": 1927,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-shared-exponent",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3a4a5366552860900fe272a1",
+   "points": 1927,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 5,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-89fc3bfaf3da3060798cf0fa",
+    "L-goldbach-cut-b55230c25faf01655f516e9c"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-776303be4561d9145a5f22d5",
+   "points": 1927,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-shared-exponent",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a8f269c4323cea669ca2e209",
+   "points": 1927,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3a71f09ed88dd0ab9fe78fe1",
+   "points": 1926,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7f4d74b8ee2ccbde8ebab918",
+   "points": 1926,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-142d229b0119cc0dfcb68b4a",
+   "points": 1925,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-290016e4489b4d76e13ed94e",
+   "points": 1921,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-53cfbfce238b7a952e2f3f8c",
+   "points": 1925,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-6c1a5c776f4e091c4b7fdfe2",
+    "L-goldbach-cut-cf3025c3b3283fe1fd97786a"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-96fb34718004c3bdbcba67e5",
+   "points": 1925,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5c4a1528349d772047b750ac",
+   "points": 1924,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7870ffe2372d10775afdb134",
+   "points": 1923,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a9e10780c7f11e7e709e1c68",
+   "points": 1923,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 3,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-967834d418336feb4201f025",
+    "L-goldbach-cut-e016d459347e0c9bfee9cff5"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-c961f380524c9f99a2d8bde1",
+   "points": 1923,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 3,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-54c7556599eae0fbe19ef2c0",
+    "L-goldbach-cut-5d18bebb5886b1f386dbdeff"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-8c8cdd4fa3e2244b8888050b",
+   "points": 1921,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-shared-exponent",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ab7532ec63f12fed7f596204",
+   "points": 1921,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-twin-on-one-side",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3e06bb4c1f6e7be56e47fdb3",
+   "points": 1920,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 1,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-076ed9f6d1b23a7d87d06167",
+    "L-goldbach-cut-13c79ee6587a766928235438",
+    "L-goldbach-cut-80bb1c47a4900ec8a2a88090",
+    "L-goldbach-cut-983ce94d8e99a3773c774388",
+    "L-goldbach-cut-ab70c3fc1420bf39af00120b"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-1bce9c1295e389dab44527d3",
+   "points": 1919,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-21f722346401bff929a3538b",
+   "points": 1919,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-2afe702aeaa546cee8e10585",
+    "L-goldbach-cut-6f90adf3986f360fc2f1a9b0",
+    "L-goldbach-cut-772eda261d7e50c322099863",
+    "L-goldbach-cut-8953c8c1f6b4925fa6164614",
+    "L-goldbach-cut-97f2c085ab74510f28eebdc0"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-4d80f3eb77da87dbefecfa79",
+   "points": 1919,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-b1073c4d43472c2b7cdd7319",
+    "L-goldbach-cut-cc06f2117ef76f499077bcc3",
+    "L-goldbach-cut-ebf511cdc6b71fc3dcca84cd"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-65bd841390246846e2e0e7cf",
+   "points": 1919,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6603fcbda3ce2c6ade3ec859",
+   "points": 1918,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-af6b70c951568623abfc80d0",
+    "L-goldbach-cut-bf99458b63cd7d88a67f5614"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-73efa3fe67144a41bc1e7ad8",
+   "points": 1919,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-90f22efdc2b5d2c3a123c651",
+   "points": 1919,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": [
+    "L-goldbach-cut-33bf8bed38916e0b2e752bb6",
+    "L-goldbach-cut-6fb8db334800d4b68f868f29",
+    "L-goldbach-cut-e0ddd3d0f27589398aed9d49"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-b7374fc81df8ecdd6b652c88",
+   "points": 1919,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d7d0f5c543d7a4b7315b7ae8",
+   "points": 1919,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-0a83664c6fa01bf1c458c676",
+    "L-goldbach-cut-12a4466b7af3140e43be3413",
+    "L-goldbach-cut-61d9afdecea7af79e412160a",
+    "L-goldbach-cut-6aff3078131fa5bf07fe800c",
+    "L-goldbach-cut-dd261e94b6e5103ded88278b"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-f65de6732a207cbd5d722dd2",
+   "points": 1918,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-eb40f0c1f4375adee70e78a6",
+   "points": 1917,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-fc03ca3d07d1d6615c11dcb0",
+   "points": 1917,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-cross-band-overlap",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-023dc8a04ab14a91cdcb1776",
+   "points": 1916,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-cell-reflected-cancellation",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6cc768c774ad5ccecf8608ec",
+   "points": 1916,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-local-unique",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-79cedf30cb55539008a4312d",
+   "points": 1916,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b1",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3966b605fc7764281ed8e287",
+   "points": 1916,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": [
+    "L-goldbach-cut-2849aa4dee3ad31925618bd9",
+    "L-goldbach-cut-5f9e5baf5b6c22bc2e674b4c",
+    "L-goldbach-cut-ecc49321b47da9fbbe2a2b95"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-4e79610d5564161987b9419e",
+   "points": 1915,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-62b1e40368efaa6c32e172a5",
+   "points": 1915,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8c971890ddf1d63201c4ffbf",
+   "points": 1915,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-deep-late-levels",
+   "depth": 8,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-eed4aa57af4bfb24ad43737b",
+   "points": 1915,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cc06f2117ef76f499077bcc3",
+   "points": 1915,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-bc41b01f0a1726b365525de4",
+   "points": 1913,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": [
+    "L-goldbach-cut-2165a42022a6926eccb9672b",
+    "L-goldbach-cut-a50ccc9ce378567b79c577f6"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-041093ec8934440ea7430b8e",
+   "points": 1913,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-772eda261d7e50c322099863",
+   "points": 1912,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-97f2c085ab74510f28eebdc0",
+   "points": 1912,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-98900f8e866cb9f65eed91d5",
+   "points": 1912,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "depth": 1,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-be5035c3cbc1679a63022f84",
+   "points": 1913,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0b8fc3bf47639604708e718f",
+   "points": 1912,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3040b5eb4496a07aec2dea42",
+   "points": 1912,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4cb85558ad4760847a733d99",
+   "points": 1912,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cdd88a600b7020b3e70b6635",
+   "points": 1912,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-75a7a5ba5efc3b910d70d8a8",
+   "points": 1911,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-04642b12903a2736a0f182f9",
+   "points": 1910,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a64bdd92138bc0df1d23d133",
+   "points": 1910,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-short-window-density",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0dfba8279e8212c2a27157c1",
+   "points": 1909,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6d144aee7efb40f09b48b213",
+   "points": 1908,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b1073c4d43472c2b7cdd7319",
+   "points": 1909,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c57899ac2ab86a58ab57cac9",
+   "points": 1909,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": [
+    "L-goldbach-cut-5d7f06e0f956869b5150d5cd",
+    "L-goldbach-cut-eb522695e4342f5b182f83f6"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-dc953309e262dd1c92603548",
+   "points": 1904,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c05ea3fc074a9968e056d0a4",
+   "points": 1908,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e016d459347e0c9bfee9cff5",
+   "points": 1908,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-08344cae38591af5d6ce3a96",
+   "points": 1907,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-36b957809c90ab73bc92b1a0",
+   "points": 1907,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3f0496c7e7c163c096bdc535",
+   "points": 1907,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-50c5e9cdd38f280a0898a66f",
+   "points": 1907,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 3,
+   "track": "odd-character-interference",
+   "children": [
+    "L-goldbach-cut-192406f4b7bab180ea134527",
+    "L-goldbach-cut-6e948d2fb49ee78745841e6d",
+    "L-goldbach-cut-77775d7d3b70d0dcfa7b7696",
+    "L-goldbach-cut-8ad9e133c7fe4880df96ffdc",
+    "L-goldbach-cut-adc910ee9bca883540ae9b04",
+    "L-goldbach-cut-c063c00dea9f3630866a109e"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-2c82f5c483d997037b110c58",
+   "points": 1906,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-weighted-sieve-two-factor-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f06f4640e394d416a406232a",
+   "points": 1906,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-weighted-sieve-two-factor-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0e967a3155da9256f344529e",
+   "points": 1905,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-13db05aeb05e17536f4631c0",
+   "points": 1905,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-cross-band-overlap",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2a16e958244656dc1caab04d",
+   "points": 1905,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-capped-signed-floor",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-352b295cf9edcdbb6f04c895",
+   "points": 1905,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-capped-signed-floor",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-eb1c6d954754e8bd69d6ef5f",
+   "points": 1906,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-14a4dab4f245d68841b97ff4",
+    "L-goldbach-cut-7a690fd9a5ed34537d148603"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-3e9aa83b8fd819be2708f9f6",
+   "points": 1904,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-784adf3ee775545957178eba",
+   "points": 1904,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e69e6d767a1789e6bccfdef2",
+   "points": 1904,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-moving-prime-center",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7f711c3212f9c97c8f16ab2b",
+   "points": 1903,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-526c9b49614d44d25300ea64",
+    "L-goldbach-cut-db224990207d55f40b279c8c"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-a9051c7eb801df007d777fa8",
+   "points": 1903,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-dc020fe256f426af9c414594",
+   "points": 1903,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-26b6cafdb6d41fa76cbd3c17",
+   "points": 1902,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-0ad539d62a93ecfbfe274a9d",
+    "L-goldbach-cut-1e6f865cb896baafce502f88",
+    "L-goldbach-cut-2cc7d5494c890b16a605349e"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-4f2432a65a523b33697972b7",
+   "points": 1902,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 1,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-10ea837797753a7787eb3ddc",
+   "points": 1901,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-cross-band-overlap",
+   "depth": 2,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-3472aa6911c3c8220f87f3de",
+    "L-goldbach-cut-6c72dac7717bdce35a07c598",
+    "L-goldbach-cut-ebf806f4f3c225d54c4bcd14",
+    "L-goldbach-cut-f0c68bc71f0187523282d6a2"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-6f90adf3986f360fc2f1a9b0",
+   "points": 1901,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-498840293f696e4e9bc7dcd0",
+    "L-goldbach-cut-55cbc7703cb275ccd2356327",
+    "L-goldbach-cut-59e1c58c31d10c92ff839ba0",
+    "L-goldbach-cut-6404a645138474663a23a558",
+    "L-goldbach-cut-812e3a374e7fafc74e4a1b4c",
+    "L-goldbach-cut-b731fc55779d7b5571ba52a2"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-703b7a2d222830f9231cb0ac",
+   "points": 1901,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-deep-late-levels",
+   "depth": 8,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d0c2786404df922ac452d371",
+   "points": 1901,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-balanced-chen-prime-pairs",
+   "depth": 2,
+   "track": "dyadic-reflection",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d2f864b944c7717950fe40a3",
+   "points": 1901,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-separated-band-support",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1244051226c122061f4b3ec3",
+   "points": 1900,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4b16cefec6b92d7c80fcc25a",
+   "points": 1900,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-liouville",
+   "depth": 2,
+   "track": "rough-fifth-parity",
+   "children": [
+    "L-goldbach-cut-8a774267dac296d72df153ce",
+    "L-goldbach-cut-8d07a28158b09287eb165feb"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-6dd9c5671c5150dd94a2badd",
+   "points": 1900,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-78c0ede1f98bdb9e3b392606",
+   "points": 1900,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e2fa1784786a076297930b27",
+   "points": 1900,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-012dfcf29b7afe451946fd37",
+   "points": 1900,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-056279e4f73a2786f3335546",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-cell-reflected-cancellation",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-146df0e8a4a6d892f34d6ed5",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-triples",
+   "depth": 2,
+   "track": "rough-fifth-parity",
+   "children": [
+    "L-goldbach-cut-4c1f73e7c731363a433febc9",
+    "L-goldbach-cut-6e65d420c1e68e9dd463fe4e",
+    "L-goldbach-cut-81a8faed4b2dea7624301e5d",
+    "L-goldbach-cut-fa07c7207992ab5e67083656"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-319c8c9ce11f69a667b147b6",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-65043e34c83421b410c8ad60",
+    "L-goldbach-cut-cae381bd0714d9cb12994231"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-54c7556599eae0fbe19ef2c0",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c445b93e5ccf44f59a402485",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cca3bd6a9c0200cadb0ad500",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-separated-band-support",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e73dcacce46d487ac81f33a8",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": [
+    "L-goldbach-cut-d324cc3273afb62d2e8801a3",
+    "L-goldbach-cut-f02ec5647ec0517303165344"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-2ad0eab4fc1ead57a1ac07f4",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 6,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6f9c96a742cea02671ada649",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 6,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a524b481c147274b52d61807",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 6,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ac21cbfc6b3ea0da898faa58",
+   "points": 1897,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-04053f397f27a918475d3cf7",
+    "L-goldbach-cut-580dd51523aef959cff5e8b9",
+    "L-goldbach-cut-b0ff81cb33d2ffeff9994238",
+    "L-goldbach-cut-fd554c12cb73ecf99ce558c2"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-e0ddd3d0f27589398aed9d49",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 4,
+   "track": "frontier-grh-and-zero-chains",
+   "children": [
+    "L-goldbach-cut-3c4ce5fbd1f7d0d18bca671e",
+    "L-goldbach-cut-5d561f4a599dcb3d82fec57a"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-f260ade737cb9fa6fb30d473",
+   "points": 1899,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 6,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4e33773d67f6bcf436824860",
+   "points": 1897,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8ad20b50f23b0177733da610",
+   "points": 1897,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cbd7fabc58fe95de117017f7",
+   "points": 1898,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ce90653a321f4322354e5466",
+   "points": 1898,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ced5311a28dad40d82d6d312",
+   "points": 1897,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ddf812610e5ac79fcdd6919d",
+   "points": 1898,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 3,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-10797a62cd6af1a82d2f6e56",
+   "points": 1896,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4791bc7b846a11d507c88136",
+   "points": 1897,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6f45adaf7a957b962a2f766b",
+   "points": 1896,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ccc77366a7738e33fe14f95c",
+   "points": 1897,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d6659f1c16e35e582958aa61",
+   "points": 1897,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 2,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e9a3a0bcb47900e0d0c65d8f",
+   "points": 1896,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f92b7d76dd31147c38d2f8af",
+   "points": 1896,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-112b5fd2e28640c297528e54",
+   "points": 1895,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3ece3e10921d19d17ba06755",
+   "points": 1895,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4d06ae77fc9f8616aea077e4",
+   "points": 1894,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ac47ff306746681c7cc0ecdc",
+   "points": 1895,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cd1070aafbd0c0e2f4972771",
+   "points": 1894,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-046dcd935eb10cc193ca4c5b",
+   "points": 1893,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6cbdaf9711f03fb9f6b25767",
+   "points": 1893,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-282492990738a7ed8a8105e2",
+    "L-goldbach-cut-d0a8995041e206fe36cb9c8a"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-7a29f3410b41a14bb6f83d06",
+   "points": 1893,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 3,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-365fbaf6e6bd346af75a4945",
+    "L-goldbach-cut-bbd626e377335baddf0f78d3"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-b2be226ad55306fdc652c807",
+   "points": 1893,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e9b5d0d842d916ab94945fcb",
+   "points": 1894,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-67e91b9225d5ec6de3e5ee0a",
+   "points": 1891,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6daa12d83c2737cc97cd0a38",
+   "points": 1893,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-cell-reflected-cancellation",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c69ff96dd27b279d2abd2b10",
+   "points": 1893,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-dfad9a49a235966dbc4c6c30",
+   "points": 1893,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b0894a525680bd74d3459650",
+   "points": 1891,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-bfd3c74a6eced010f9c21c47",
+   "points": 1891,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-balanced-chen-prime-pairs",
+   "depth": 2,
+   "track": "dyadic-reflection",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-fd554c12cb73ecf99ce558c2",
+   "points": 1891,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5155bb69f13305670a4ad0fb",
+   "points": 1890,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b2",
+   "depth": 1,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-956a22743a2ba66a0814a728",
+   "points": 1891,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cddac25a1db6c929ae38cec5",
+   "points": 1890,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-weighted-sieve-two-factor-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-45a1f08edbd61494f5167215",
+   "points": 1888,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b1",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5229070759d798b3af37b88a",
+   "points": 1889,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-late",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6aca426eea862a017768cc63",
+   "points": 1888,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b1",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8b4236b134d0713f75a7ed78",
+   "points": 1888,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b1",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-39ad58262804071a1bed84a3",
+   "points": 1888,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b3-b3-parity",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-57342c13ecd6aaf9c43df743",
+   "points": 1887,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-late",
+   "depth": 4,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5d561f4a599dcb3d82fec57a",
+   "points": 1887,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 5,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7554d9c4f274f8eb73d63268",
+   "points": 1884,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-de8571b1e02b04bf61ffc074",
+   "points": 1888,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0ad539d62a93ecfbfe274a9d",
+   "points": 1886,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-11f3b4bade9cc618f9eb7cd4",
+   "points": 1886,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 5,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1e6f865cb896baafce502f88",
+   "points": 1886,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2cc7d5494c890b16a605349e",
+   "points": 1886,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3682c2ccd12c2f4d70ac58f2",
+   "points": 1887,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7aebf8488cf942446345e284",
+   "points": 1887,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-85ed6f8b6e2169f99c82f19b",
+   "points": 1886,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8c8d4336aafe8cf26e14733f",
+   "points": 1886,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b48573e403a8d8d6c16f0db7",
+   "points": 1887,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-moving-asymmetric-band",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c37f7a7c14aea28e069c1b9e",
+   "points": 1887,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-dd73c60dfae421e085fd7f02",
+   "points": 1887,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0ff9cb93cd6b93dc7d28fd5c",
+   "points": 1885,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a6166c186675a36596379a79",
+   "points": 1885,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d0a8995041e206fe36cb9c8a",
+   "points": 1885,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5669129cf74b24af5bbb03d2",
+   "points": 1885,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-triples",
+   "depth": 3,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7aeffee92f9427994f6c04dd",
+   "points": 1885,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-526c9b49614d44d25300ea64",
+   "points": 1884,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6390e23aa5643b1ee0467b9a",
+   "points": 1885,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8912cb70f23181070c89033d",
+   "points": 1884,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-aee135cd068d53aac7c16a5d",
+   "points": 1885,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-db224990207d55f40b279c8c",
+   "points": 1884,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-656876ab063be3f18e2749e4",
+   "points": 1883,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6d0e85b5f6b7095cf41985dc",
+   "points": 1883,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ab690ff1ff1e54c783ea6ef8",
+   "points": 1883,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-38b794215f0a23525ceabcc8",
+    "L-goldbach-cut-5e5a1b94db8b4cb035c467fd"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-af6b70c951568623abfc80d0",
+   "points": 1883,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 7,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-bf99458b63cd7d88a67f5614",
+   "points": 1883,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 7,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c83fcd7a65be97e2bbaf87e7",
+   "points": 1883,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d200d70e89927f9eb7a52ab0",
+   "points": 1884,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-cell-reflected-cancellation",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-dc28c3d4c3ae7427b0133676",
+   "points": 1883,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3db45b50d0af6990b21a80ef",
+   "points": 1882,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-cell-reflected-cancellation",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6a9f17c7684bbd0ea37dee19",
+   "points": 1882,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-69bf9ed2e4d2814782b983b3",
+    "L-goldbach-cut-ce118ba595c8acdefcfb4802"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-7c6f5c900ef8f3722339db1b",
+   "points": 1878,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": [
+    "L-goldbach-cut-0837d8c749bd4891e8222db2",
+    "L-goldbach-cut-0e3188b4178e3ab5f5cb9b9e"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-b2b7b370fea4bb25bdceb4a5",
+   "points": 1883,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b2",
+   "depth": 3,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e136ca2f49e6ecaaeabefe9c",
+   "points": 1882,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-29eef1db5fbd281a0f1a843c",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-central-hit",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-498840293f696e4e9bc7dcd0",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-55cbc7703cb275ccd2356327",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6404a645138474663a23a558",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-812e3a374e7fafc74e4a1b4c",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-98cccb4249babf560e5501be",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 7,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ea88180b63a7fbae287c1934",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 6,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-fd4f14ba76c3bb16a1f727af",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b1",
+   "depth": 1,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3d23a626e72d6dbbbb5f614f",
+   "points": 1881,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-89fc3bfaf3da3060798cf0fa",
+   "points": 1880,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 6,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0402fef7887046492dbe9c3c",
+   "points": 1879,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-liouville",
+   "depth": 2,
+   "track": "rough-fifth-parity",
+   "children": [
+    "L-goldbach-cut-8a774267dac296d72df153ce",
+    "L-goldbach-cut-8d07a28158b09287eb165feb"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-411462fb40b13f9347b72236",
+   "points": 1879,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5a292751a069c7838a2f91ec",
+   "points": 1879,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7c492909635718c9eca0ecc7",
+   "points": 1879,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-dd1a6d81e42ba543b36e7239",
+   "points": 1880,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b2",
+   "depth": 1,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f8b359064b599a6e3ae676e9",
+   "points": 1879,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2761af16f83c234a8d122b94",
+   "points": 1879,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ad9b2997ac4b2ecdb26d14c2",
+   "points": 1877,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-fbfbf3ca427805eb9ff28b06",
+   "points": 1877,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-cross-band-overlap",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-809443f05dd96b1004378037",
+   "points": 1877,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 6,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-eeb1dc653a3c0d629f81874f",
+   "points": 1877,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-cubic-balanced-goldbach-values",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-264b3049e8c18745630a0681",
+   "points": 1875,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-cubic-balanced-goldbach-values",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a53df537372e8abced6092f9",
+   "points": 1875,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-cubic-balanced-goldbach-values",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cebaf4acdd26dde741506bf6",
+   "points": 1875,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5d7f06e0f956869b5150d5cd",
+   "points": 1874,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 4,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-da2e53820ebfaafc742ebdcf",
+   "points": 1875,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-c8c2d40fefeb525bcc8d4e79",
+    "L-goldbach-cut-e7e84ceef9977803512759b4"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-fd92dcf55e7917f02fc3c05a",
+   "points": 1875,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b3",
+   "depth": 3,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-228a41dc12bdea27707c9d9c",
+   "points": 1874,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2f4404da31d1fbe556e6fd95",
+   "points": 1872,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6e65d420c1e68e9dd463fe4e",
+   "points": 1873,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-triples",
+   "depth": 3,
+   "track": "rough-fifth-parity",
+   "children": [
+    "L-goldbach-cut-2854c0f49f87313e15d29682",
+    "L-goldbach-cut-3646dad1a91d4eaf8cc07379"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-8db46434cc03d5f1c40587a3",
+   "points": 1872,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8e0fdfc2b70180e9ab70f870",
+   "points": 1873,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 5,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b36b10faaacd3eb712512f75",
+   "points": 1874,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 6,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c2a4c92ac58d68c589c4564c",
+   "points": 1874,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c462be1c087ae5be0f360e2b",
+   "points": 1874,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 6,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c6498fe956c98a261585a195",
+   "points": 1874,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ce118ba595c8acdefcfb4802",
+   "points": 1873,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1b6c6edffd3d1aba902fcbe7",
+   "points": 1872,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-38b794215f0a23525ceabcc8",
+   "points": 1873,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5e5a1b94db8b4cb035c467fd",
+   "points": 1873,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 3,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-1bb7e8435b68257f2fe7182e",
+    "L-goldbach-cut-f68375f9f641908d208a48cd"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-836feedce41ddf6ddbb7b5a3",
+   "points": 1872,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 8,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ac0ba378244c29a0bbc6c229",
+   "points": 1873,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 2,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-33968aab8b665e5361626b9d",
+    "L-goldbach-cut-d1489cb6fd3b946138f9cbf4"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-11eb996a7363206a0588d938",
+   "points": 1872,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5ce05f31975318305a6ac258",
+   "points": 1870,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-liouville",
+   "depth": 3,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7c5686ed315ecc9eea9db24c",
+   "points": 1870,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-liouville",
+   "depth": 3,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-950a36cf6c58938f5b4fa141",
+   "points": 1872,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle",
+   "depth": 1,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3bdf25a10eed5a7d0644045d",
+   "points": 1871,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ccea707372c4f352f6999a61",
+   "points": 1871,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-common-prime-two-targets",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d7eb5af2774e7c70e921128c",
+   "points": 1871,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0e3188b4178e3ab5f5cb9b9e",
+   "points": 1869,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": [
+    "L-goldbach-cut-0e384f3bbcfa8e778558293f",
+    "L-goldbach-cut-f3d5e3368b4a4d9b4f4643a0"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-2677fc7831c997f6b9ec9485",
+   "points": 1870,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6b414565f7ec583a3569bbb8",
+   "points": 1869,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-870e5821bb35cbea2278e8b5",
+   "points": 1870,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a96bf03589407fc456fbf9a4",
+   "points": 1870,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-acbbbe62afaf5ca6db7aef25",
+   "points": 1869,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b9d2e78493adbb53a4b306f2",
+   "points": 1868,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-da9c5d9729e5cc80266e6c58",
+   "points": 1868,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ed01bc2110840266d34f0ce9",
+   "points": 1869,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-033885e5cd421be191213ec7",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-26840b973b7c51913003379e",
+   "points": 1868,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-57ce53e7f8878f48153b468b",
+   "points": 1868,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9b9154c5f9898ffb2a0bcc2e",
+   "points": 1868,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a3d1b750d0a2b54a4809da15",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e82add5d162f6b1361c1aa9d",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-cubic-balanced-goldbach-values",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-131f3e381f0f0411ab9feb56",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-common-prime-two-targets",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2151d33a3e5e4c787ae85cb5",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3646dad1a91d4eaf8cc07379",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-triples",
+   "depth": 4,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8030a3c624ef513b4b697704",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-caaa17091399b8c2155e669a",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e7e84ceef9977803512759b4",
+   "points": 1867,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f018922cb96b55bc467ee2de",
+   "points": 1865,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ebd65971772cd0960bdbc27c",
+   "points": 1864,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-efffdf1e2a405c12cc38a31b",
+   "points": 1864,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4b747af91cdb3631d7271685",
+   "points": 1865,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-central-hit",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a489855d91035d7ec4069293",
+   "points": 1865,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-62740379397a41f2b0458125",
+   "points": 1863,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-64287feb30ec46d7666da762",
+   "points": 1864,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-08dc0ebd61425ffb63ee7960",
+    "L-goldbach-cut-a31d1c027f364c492c7a3a4d"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-64cebb2d287231209660deaf",
+   "points": 1864,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-65131a75511afaff3d2a2e32",
+   "points": 1864,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a74ae05126f2c733fedadf52",
+   "points": 1864,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e1e26934d71636798b10a5c5",
+   "points": 1863,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2ed018b22ab96f5d2ce2195c",
+   "points": 1863,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4932edd908fc888293d70d53",
+   "points": 1863,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-triples",
+   "depth": 3,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5ba8e7d4411b8feadbab7ff0",
+   "points": 1863,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f5b7b74ab23ac88cd6fb4ad7",
+   "points": 1863,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-triples",
+   "depth": 3,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-fec46a84da50b4df25c73f6e",
+   "points": 1863,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2db5449c8e0e07916013943a",
+   "points": 1862,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c4b890f21e270377cc5fb15f",
+   "points": 1862,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4b64f4c8ac255a510aef47f3",
+   "points": 1861,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6ea36e95c9fb53fc7fef00a4",
+   "points": 1861,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c970eabf441444d74f9a5fff",
+   "points": 1861,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 8,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-088292b427ce8e51201cb625",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0e384f3bbcfa8e778558293f",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "depth": 4,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-16ec3bc8cc0ddc2407f91184",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-195bcaa1f54089794efa3a70",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1bd504c9e61251cadfe5a96f",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-common-prime-two-targets",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7dee3ef443c6e4b9035e78b3",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8312a8834eb25c44982d9e9f",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-common-prime-two-targets",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8a134f5e610b68feac708f69",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-028bf601a8ed30c702724f49",
+    "L-goldbach-cut-a27ac046d59fdce26986bd25"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-f71f8c3d84b8363f6f2a7975",
+   "points": 1860,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-287bc1e5990c9ff96f88101b",
+   "points": 1859,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 2,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-36073b5f2b063f3129d02826",
+   "points": 1859,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-df2542b4f39010386d955d3b",
+   "points": 1859,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2849aa4dee3ad31925618bd9",
+   "points": 1856,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 3,
+   "track": "finite-rfc-third",
+   "children": [
+    "L-goldbach-cut-320dba64af591edcec532b12",
+    "L-goldbach-cut-67c7296f464e20bb44328237",
+    "L-goldbach-cut-794e4a9595fd69edb85f6b7c",
+    "L-goldbach-cut-b6ed78cf0d0837d46685ebb8"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-2fc13ff835ae24e91955c291",
+   "points": 1856,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-592867f955671cb338dc8bba",
+    "L-goldbach-cut-9b58909b0cc0355b55f4289e"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-22b288d4e25fffdd500be451",
+   "points": 1855,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-liouville",
+   "depth": 2,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4f6ba66e12e793b333a57ff2",
+   "points": 1855,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-local-unique",
+   "depth": 2,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-0823cd5c4aa18546cf1e84a5",
+    "L-goldbach-cut-11e01abac9066456c4e66a67",
+    "L-goldbach-cut-3ccf213b48af2878637b3690",
+    "L-goldbach-cut-eaa7c6f7a3663216933e4981"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-71df45848647d9192117ae93",
+   "points": 1855,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-4cf4b6462039d74d1b38c388",
+    "L-goldbach-cut-500ad90de54cd094869c6a59",
+    "L-goldbach-cut-9e35162ccd3a887fd15c4f7e",
+    "L-goldbach-cut-a5aa4150daad384833d2adf6"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-825b27be4b7289aa20ded7b7",
+   "points": 1855,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a50ccc9ce378567b79c577f6",
+   "points": 1855,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": [
+    "L-goldbach-cut-15ec6f95212970625efd9eac",
+    "L-goldbach-cut-f3f02a00b200dcb3d2e6d5f6"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-fade14e448959ba82a269f0c",
+   "points": 1855,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-local-unique",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f75e3abab42a3088dd3b7aa6",
+   "points": 1848,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-late",
+   "depth": 4,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-046def37b33e6508da8b7c2f",
+   "points": 1847,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 2,
+   "track": "vaughan-bilinear",
+   "children": [
+    "L-goldbach-cut-673dfe5bff96172b6f59e6d8",
+    "L-goldbach-cut-f660bcfe79b97b8cbb00ca8e"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-c9364cf718bd04ead568ad0d",
+   "points": 1847,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 2,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c97f1751a96f29f0095571aa",
+   "points": 1847,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-17181e8c8b04678882b5a046",
+   "points": 1846,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-18aa7d21e1283178e76f1209",
+   "points": 1846,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-69bc74a4e5072d5d31c18812",
+   "points": 1846,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8b8d13cc21972c8e848bf860",
+   "points": 1846,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-23965c820cfc21ddc8c9fdb6",
+    "L-goldbach-cut-e66717d13b445cc78d43d3b5"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-cad8990f7f841e9462148cd5",
+   "points": 1846,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e83f5cae9b143143d5096382",
+   "points": 1846,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-moving-asymmetric-band",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ecd6db38bd2c328def69ada6",
+   "points": 1846,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0c1e7654fb0f02318c37df62",
+   "points": 1845,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 2,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-16a175ba4f0eaf2aabd6cf45",
+   "points": 1845,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 2,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1d49ccaa7cef9ae610bed975",
+   "points": 1845,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-cubic-balanced-goldbach-values",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-35367600d00bd4ca195f37ae",
+   "points": 1845,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a524a6ca93e2b7922b3ecc4f",
+   "points": 1845,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 6,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b0825e6604efcdfa590e1f2c",
+   "points": 1845,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d8228d266a2eb4116fbd2816",
+   "points": 1845,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-cubic-balanced-goldbach-values",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-07e285bf8aaf5dfcc1775d8b",
+   "points": 1845,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-592867f955671cb338dc8bba",
+   "points": 1843,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6d87ee809bbf383799992c4c",
+   "points": 1844,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8f9df0999f9efb43c5202775",
+   "points": 1844,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9b58909b0cc0355b55f4289e",
+   "points": 1844,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-15e4927bea723836fcdd032d",
+    "L-goldbach-cut-7e703b295a1e92d6cc80010f"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-a92fd3e49bce06893a30b652",
+   "points": 1844,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 1,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6f432d963e23dbb22037e045",
+   "points": 1843,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-705d8d8d633b0155e47f2392",
+   "points": 1843,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-local-unique",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d84a87647b55cae6910eeb5c",
+   "points": 1843,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 2,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b656578360c3af5698cc2882",
+   "points": 1839,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ebd0f6654e60d89da6c6c0f7",
+   "points": 1841,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 2,
+   "track": "vaughan-bilinear",
+   "children": [
+    "L-goldbach-cut-7b34a9c2b20ae674da6b29ba",
+    "L-goldbach-cut-e29664b1b23b8ad68f5ea5d2"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-67355b135a5a1ae0ca134930",
+   "points": 1840,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-eceaf3483a0ccb96f1573838",
+   "points": 1840,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0f0d2f0f4523c3c746671cc5",
+   "points": 1839,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3ccf213b48af2878637b3690",
+   "points": 1839,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-local-unique",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-67c7296f464e20bb44328237",
+   "points": 1839,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 4,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-70ad4bb0ba5d935d28a8b871",
+   "points": 1840,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 4,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-558779147ccd2ff3a406154b",
+    "L-goldbach-cut-a19cce8d83d1a549e6787858"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-b18f7edca4f47990bc5b32db",
+   "points": 1839,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b6ed78cf0d0837d46685ebb8",
+   "points": 1839,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 4,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-18c43de3a43ddabe65fec5bf",
+   "points": 1838,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ac3803fca1360dcf53a233b7",
+   "points": 1838,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2afa0b9382d6c1a4e913e9ed",
+   "points": 1837,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 3,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2e2260f6709829cb3b5b3845",
+   "points": 1837,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 3,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8b8c56601b131e24163a31e2",
+   "points": 1834,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-aad0385d46d5e4a005187b43",
+   "points": 1834,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3b988bfb9a3e2806b0548bb9",
+   "points": 1832,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9c9f2f882b71191f050e3723",
+   "points": 1832,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 4,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9f2b88239ba966498cc328f7",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cddf24893d4dc3224bc9439d",
+   "points": 1832,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e3f859c19b669307387ec710",
+   "points": 1832,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 2,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-182dea50451efc4af4105fb9",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-weighted-sieve-two-factor-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-23d037356f86b452f28e2e42",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 2,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-6ccc2f3669eee25340732962",
+    "L-goldbach-cut-f02de6d26e0c6b2129a78605"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-3668d24b82fecb1e82c39cd4",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4858e8e683e067f3f4144ae4",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-weighted-sieve-two-factor-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4decb32526afb890692d383d",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b1",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-915d5090d7d69c2dcd4ddd88",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-buchstab-reflected-limit",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9d71819fe7ab5e3668be5390",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ddcd994327b2928ec65b3f50",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-eaa7c6f7a3663216933e4981",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-local-unique",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f3e7a3e20629caa423d38d8f",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-08dc0ebd61425ffb63ee7960",
+   "points": 1829,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3f0c4d11ef4890f18736b639",
+   "points": 1829,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 6,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-47bbf76622f83f5a77fce608",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 4,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a31d1c027f364c492c7a3a4d",
+   "points": 1829,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c45444cc2cec5e1d614158c0",
+   "points": 1830,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": [
+    "L-goldbach-cut-3ec220d925a89a1af07dae38",
+    "L-goldbach-cut-98f1e6ed95f1987072b71616"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-10b256d6380f10199ff91240",
+   "points": 1828,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-11aa66b58ba95cc4cba5d9fa",
+   "points": 1828,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 2,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-192406f4b7bab180ea134527",
+   "points": 1829,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 4,
+   "track": "odd-character-interference",
+   "children": [
+    "L-goldbach-cut-157fc25fe6d5e12bf37fe630",
+    "L-goldbach-cut-39b1f12853c8fb183f9b5a49",
+    "L-goldbach-cut-5c1ada8d2dfd84e562020a68",
+    "L-goldbach-cut-5e9f8a8dd0dc91001a5656ec",
+    "L-goldbach-cut-667e6a56fecf5461fbfd3e70",
+    "L-goldbach-cut-82d71a47a596d11eddc79dd7"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-463d7d3640b3118f7baab926",
+   "points": 1828,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4852f9188fd05dfe6564b445",
+   "points": 1829,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-86d827bcc0f0442b5bdc0012",
+    "L-goldbach-cut-bb7e8f56607436e8d343744b"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-e6419b0a691b795aeef7f029",
+   "points": 1828,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 2,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-000622f7d10923c60eb4ad6a",
+   "points": 1827,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-short-window-density",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-05bda1690eb46f6f4c39f615",
+   "points": 1828,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-08063777887f268f334f94c7",
+   "points": 1827,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-short-window-density",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-15537a159dbc26b618021fcd",
+   "points": 1827,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-49fd89d1bab7eb48c2ff1ddb",
+   "points": 1828,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-318070940db26a1fa1bb5d48",
+   "points": 1825,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-late",
+   "depth": 4,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3537015d38d362618b8d74fe",
+   "points": 1824,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5187a2cd884a89005d4e0a19",
+   "points": 1826,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cd1f9bf54c9d1b43dfffad84",
+   "points": 1824,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5f14d658274c7588198982f5",
+   "points": 1824,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-603c9974b7ca5f6d53dae6f0",
+   "points": 1824,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 3,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-80a670279a79c97fd257ca60",
+   "points": 1824,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2f067999ceec29261d376f77",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3b234a66e4e0b06a599d42b7",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7b34a9c2b20ae674da6b29ba",
+   "points": 1824,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 3,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-83b992944ebbed4c398ca8a4",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-deep-weak-levels",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9e665313f511e04926555456",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-buchstab-reflected-limit",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b5fc5f9eba67ab550bcee284",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-bd2e94f11d0697b557c71513",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cc0907e33538780537f0e07f",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 5,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e8a8cefcbe533cb6484f1603",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f4519b86b2d5b3e5c8bfcc8e",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-buchstab-reflected-limit",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0101d5ad04bd8322d98f0dff",
+   "points": 1822,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5dd98d79fcdff2058340bbe5",
+   "points": 1822,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ab70c3fc1420bf39af00120b",
+   "points": 1823,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-37154c01ac66e71f8ae91ef2",
+   "points": 1821,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5ce7d6e8dca20bc66a267462",
+   "points": 1821,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b35c60d4581b1b2f19b76965",
+   "points": 1821,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c4073170396c29328645847d",
+   "points": 1822,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-320dba64af591edcec532b12",
+   "points": 1820,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 4,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-794e4a9595fd69edb85f6b7c",
+   "points": 1820,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 4,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b81c1768ce64bdae582e2fdf",
+   "points": 1820,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-dfa5d522e7a1a43fbe31bbf3",
+   "points": 1820,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-24a87d87cfb93f86aaa3a3c5",
+   "points": 1820,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 2,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-35a4a878beffaa0ef8c33956",
+   "points": 1820,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 2,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-36faa11ad302801cdcc9b0c9",
+   "points": 1819,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 3,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-497ca8c8b8c97af57983f084",
+   "points": 1819,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-bulk-binary-packet",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8a67811860395774cf021c18",
+   "points": 1819,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a27ac046d59fdce26986bd25",
+   "points": 1820,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f712104bc5855598aa3a9e09",
+   "points": 1819,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1b7711c387ddeae27ed90d18",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4cd80d5d861f6a465e889b89",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-53b64e0bcdd99f854c5a6f6e",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-cell-reflected-cancellation",
+   "depth": 4,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-56aa331fe914ad8386a38faa",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5b923299da8408ed9d9fffe7",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5c2f520d68e2f6560d3297dd",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-linnik-six-subpower-shift",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b86b547d91b79eb5f23ad6db",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b955fb4dd844f91b71bfabe2",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-bfa6109dad5ed963cec5146f",
+   "points": 1819,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-moving-window-two-factor-chen",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5e9f8a8dd0dc91001a5656ec",
+   "points": 1817,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 5,
+   "track": "odd-character-interference",
+   "children": [
+    "L-goldbach-cut-28b73832ec508c44ba7be12b",
+    "L-goldbach-cut-72857c09a80dc13f80f19f51",
+    "L-goldbach-cut-82d71a47a596d11eddc79dd7",
+    "L-goldbach-cut-dff9f0a3fa325b48ca46da42"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-a4d516a3a6c7ef90a2f3b5b7",
+   "points": 1818,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 4,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-240a83d65414bb88659e839f",
+    "L-goldbach-cut-902043ca991c5f6f0160a854"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-008ad20d4c39e8816793e4fb",
+   "points": 1816,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-antispike-shift-transfer",
+   "depth": 3,
+   "track": "frontier-moment-antispike",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-15ec6f95212970625efd9eac",
+   "points": 1816,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 4,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8474cfc34ca843832ef7743b",
+   "points": 1816,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f660bcfe79b97b8cbb00ca8e",
+   "points": 1817,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 3,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3472aa6911c3c8220f87f3de",
+   "points": 1816,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-cross-band-overlap",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7a690fd9a5ed34537d148603",
+   "points": 1816,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8038881d52c525fd58312782",
+   "points": 1816,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 6,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1a5a5cc4866aadf7924213de",
+   "points": 1815,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 2,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-46252a8123dedd6190c1fed4",
+    "L-goldbach-cut-6a69a591a70543aba2fd6a0e",
+    "L-goldbach-cut-75073aeec8255aa9da2bd567"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-500ad90de54cd094869c6a59",
+   "points": 1815,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 7,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9cf8b2b7020fc2b446e78a08",
+   "points": 1814,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 4,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-0dbbb9f3f5f0823c460d24ee",
+    "L-goldbach-cut-8f639050b49883ed15445c35"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-fa07c7207992ab5e67083656",
+   "points": 1814,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-rough-fifth-triples",
+   "depth": 3,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5f86190609bf32232d64c9a8",
+   "points": 1813,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-763ccc578a7c17c4ef193875",
+   "points": 1813,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-902043ca991c5f6f0160a854",
+   "points": 1814,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 5,
+   "track": "exceptions",
+   "children": [
+    "L-goldbach-cut-0b87ebedfa63e360be39db47",
+    "L-goldbach-cut-3d6f850c9874ab61ed1a3705"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-917e34c2ea1b2361b2f775a7",
+   "points": 1813,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-bv-three-fifths-level",
+   "depth": 3,
+   "track": "frontier-grh-and-zero-chains",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a93fcf8a93e9313dbf51d2a3",
+   "points": 1813,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b90b40306b82c88bfc92f078",
+   "points": 1813,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 2,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e4683fb8c796ebc7d5ab377e",
+   "points": 1814,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-852027f283f3bef1872f4fec",
+   "points": 1812,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-moving-window-two-factor-chen",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": [
+    "L-goldbach-cut-474cb6da608c4447edb68643",
+    "L-goldbach-cut-a3a7404c551a03644aedf00b"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-e1640339741d868d61651d3c",
+   "points": 1812,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1bb7e8435b68257f2fe7182e",
+   "points": 1812,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 4,
+   "track": "representations",
+   "children": [
+    "L-goldbach-cut-bd5f1709b71692c7d29a81f6",
+    "L-goldbach-cut-c861867c51b9e82863d0819e"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-91e4f14e4e5a3789ccdc0777",
+   "points": 1812,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 6,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-98f1e6ed95f1987072b71616",
+   "points": 1810,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 4,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-35dd9b9d87d539042e203eb4",
+   "points": 1809,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-late-positive-excess",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4ca790f7a110ece87817dbdf",
+   "points": 1809,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-moving-window-two-factor-chen",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-33968aab8b665e5361626b9d",
+   "points": 1808,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-35bcf367b07b88c3931bb6f4",
+   "points": 1808,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-late-positive-excess",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d1489cb6fd3b946138f9cbf4",
+   "points": 1808,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-two-factor-windows",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e66717d13b445cc78d43d3b5",
+   "points": 1808,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-08437a2fe7b06764506b7704",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0abe2f66ae5cfc4c9ae3e57e",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0c8eb4310de7346ff5a0dd5e",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 1,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1c8b5e305598ce5c7d3de01b",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 1,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-474cb6da608c4447edb68643",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-moving-window-two-factor-chen",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": [
+    "L-goldbach-cut-a9b3f6b28835e0e6be2be0f3",
+    "L-goldbach-cut-c298be249cbc85eb8c0d0828"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-50704961094d2c982424f4c5",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-fb8c9d71c1bef02355cc8046",
+    "L-goldbach-cut-ff33afb52859eb3c3f708d6b"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-ae39fc485b13d63edea41961",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ed413d7558e2a025ed8c5443",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f48e38de01670eb7d812c641",
+   "points": 1807,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-09d6fb92b5c26e3af402af1c",
+   "points": 1806,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-weighted-sieve-two-factor-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0d5a57782fb275866cff3678",
+   "points": 1806,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-bulk-fixed-288",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-12a4466b7af3140e43be3413",
+   "points": 1806,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-594bf94868eca25f39528d69",
+   "points": 1806,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6aff3078131fa5bf07fe800c",
+   "points": 1806,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6ce6802139a1ab466bf948e6",
+   "points": 1806,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-76ae0cf496a4da1a59c37bca",
+   "points": 1806,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-weighted-sieve-two-factor-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-bf3c3e96bac67e952d188b73",
+   "points": 1806,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-bulk-fixed-288",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-00ebf375a1d219b8ba976e18",
+   "points": 1805,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-04053f397f27a918475d3cf7",
+   "points": 1804,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-09812fc158dca46835319e50",
+   "points": 1804,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0b87ebedfa63e360be39db47",
+   "points": 1805,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 6,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-17c761e18e79f6d930e43c05",
+   "points": 1805,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b3",
+   "depth": 3,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3d6f850c9874ab61ed1a3705",
+   "points": 1805,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 6,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-97277361a9a326cfb96dfc63",
+   "points": 1804,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b0ff81cb33d2ffeff9994238",
+   "points": 1804,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b5a96839f57b8bbcb26fb308",
+   "points": 1804,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3004cc7f660effb7ab6572ac",
+   "points": 1804,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-short-window-density",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-38c428003e894a9c0c200b44",
+   "points": 1804,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-short-window-density",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6ccc2f3669eee25340732962",
+   "points": 1803,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f02de6d26e0c6b2129a78605",
+   "points": 1803,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-dyadic-band-mass",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-17b79fdbe42e257aa44251f5",
+   "points": 1803,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-late",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-22ed19e2946c10a83715eddb",
+   "points": 1802,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-3afc4d35d7c70aa383c4ad53",
+   "points": 1802,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-71569282ffd366307538181c",
+   "points": 1802,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-farey-first-hit-late",
+   "depth": 3,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a19cce8d83d1a549e6787858",
+   "points": 1803,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 5,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-fb2c441af1c9e20115063e05",
+   "points": 1803,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4cf4b6462039d74d1b38c388",
+   "points": 1802,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 7,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9e35162ccd3a887fd15c4f7e",
+   "points": 1802,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 7,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d553c5e489b135db6cb1dc5b",
+   "points": 1802,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b3",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c298be249cbc85eb8c0d0828",
+   "points": 1801,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-moving-window-two-factor-chen",
+   "depth": 4,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c861867c51b9e82863d0819e",
+   "points": 1801,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-82e959f2cea97cb4e1337dae",
+   "points": 1800,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-deep-late-levels",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9615d83b85a862104b973d50",
+   "points": 1800,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a5fdb2ff3f516c2c9921833b",
+   "points": 1800,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d448a429e8a4eb020643db3d",
+   "points": 1800,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-wheel-two-shift-floor",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-69c32d27a631ecd4a4cd9d69",
+   "points": 1799,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 6,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f43cf436fb2466e130d05cd6",
+   "points": 1799,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-central-hit",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-19193a6567225f497b2c29bd",
+   "points": 1797,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7122434e3bce94a0c7ec085d",
+   "points": 1797,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 5,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a9b2ca099f2070bb4b806fd0",
+   "points": 1797,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-af9de710fbe2647053d3ac17",
+   "points": 1797,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-c05259562c2631f07218d0d2",
+   "points": 1797,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-31b075f4e82d73510ae53b94",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 5,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-46252a8123dedd6190c1fed4",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-473131ab41c7eebffd77b641",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b3",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-63ea67f602b30f267663471d",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-65043e34c83421b410c8ad60",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6a69a591a70543aba2fd6a0e",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-75073aeec8255aa9da2bd567",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-acd9a4786a528a15f9d1673a",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 5,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-acf73c78a87c5196119039d9",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-premise-assembly",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cae381bd0714d9cb12994231",
+   "points": 1796,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-59e1c58c31d10c92ff839ba0",
+   "points": 1795,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9b2e408a744a73fb18cc85cb",
+   "points": 1795,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-a0608f5737e6db66e1856f11",
+   "points": 1795,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-b731fc55779d7b5571ba52a2",
+   "points": 1795,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2c8fb421fb8310d54f38e898",
+   "points": 1794,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-cross-band-overlap",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8f639050b49883ed15445c35",
+   "points": 1794,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-eighth-moment-support",
+   "depth": 5,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-9057c7842ab93d414494323b",
+   "points": 1794,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-shared-prime-offset",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-bb7e8f56607436e8d343744b",
+   "points": 1794,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 3,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-1237ef4b01e4e1d51b71f01b",
+   "points": 1793,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": [
+    "L-goldbach-cut-ab3668baf8aa67a36868b0f5",
+    "L-goldbach-cut-f7541ad2909711f806aae99b"
+   ]
+  },
+  {
+   "id": "L-goldbach-cut-382e4a874136edaf294b9419",
+   "points": 1793,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 6,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-49562f55ceaf3164fb89b51a",
+   "points": 1793,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-dddb9a652e1087250c72bb18",
+   "points": 1793,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b3",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-f236d8edb2e78cdbe38508ac",
+   "points": 1793,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4472257c0bbb14527effcefc",
+   "points": 1792,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-79b59cc80492c2671af897f0",
+   "points": 1792,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8bded40ba3887f762398c3e3",
+   "points": 1792,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-adfbe3186c4ed0b7492166c6",
+   "points": 1793,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cc4b15b885967ea4663d9c81",
+   "points": 1792,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b2-b2",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-387de8c368f86cf059140678",
+   "points": 1791,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5cd72398ad3afe732d32edba",
+   "points": 1791,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-central-rough-chen-mass",
+   "depth": 2,
+   "track": "farey-inverse-sieve",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-28b73832ec508c44ba7be12b",
+   "points": 1790,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 6,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-446e375b6725543eae923059",
+   "points": 1790,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-finite-minor-fixed-105-dstar",
+   "depth": 2,
+   "track": "finite-rfc-third",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4c61fe5dff45d4985e280ec6",
+   "points": 1790,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4ca2432d7da277e448146d10",
+   "points": 1790,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-worst-numerator-quadratic-mean",
+   "depth": 1,
+   "track": "vaughan-bilinear",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-72857c09a80dc13f80f19f51",
+   "points": 1790,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 6,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ec74707f0b03981c06a5f02d",
+   "points": 1790,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-shift-sextic-goldbach",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cd6eebec79ac9d46657952eb",
+   "points": 1789,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-wheel-two-shift-floor",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-109b544ec4f00fec39df3435",
+   "points": 1788,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-bulk-off-coherence",
+   "depth": 2,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-63daabae123d51b284d2d8e1",
+   "points": 1788,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-beaumont-three-target-window",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-6c1a5c776f4e091c4b7fdfe2",
+   "points": 1789,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-cf3025c3b3283fe1fd97786a",
+   "points": 1789,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-dc8dcd85c7fade37e2c4eefc",
+   "points": 1788,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-mid-range-bjv16",
+   "depth": 2,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-0bcdba874af5d18083535dda",
+   "points": 1786,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-2b3aaa7fefe7bb0145d87177",
+   "points": 1786,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-polynomial-triple-collisions",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5c1ada8d2dfd84e562020a68",
+   "points": 1787,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 5,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-61d9afdecea7af79e412160a",
+   "points": 1787,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-chen-short-target-window",
+   "depth": 4,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-667e6a56fecf5461fbfd3e70",
+   "points": 1787,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-dyadic-central-prime-mass",
+   "depth": 5,
+   "track": "odd-character-interference",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-384617b9b3f09863c358a6c7",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-frontier-type2-b1-b1",
+   "depth": 2,
+   "track": "frontier-type2-dyadic-matrix",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-4f1477444d5e0789c5e2de55",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-romanov-short-window-density",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-e94b529c1beada626a65046d",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-window-moving-prime-center",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ebf806f4f3c225d54c4bcd14",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-binary-shift-cross-band-overlap",
+   "depth": 3,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-10977f96488db8504a37009c",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-7009fae2c18e45438884b677",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-8ab6f115487f9cc799d02ba1",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 5,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-d01ea712b82c5962ce2d67a1",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-fixed-ap-bmor-psi",
+   "depth": 3,
+   "track": "representations",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-ff33afb52859eb3c3f708d6b",
+   "points": 1785,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-mertens-tail-js32",
+   "depth": 4,
+   "track": "explicit-sieve-analytic-inputs",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-5c78f3f2d7edd0d1e06ac99b",
+   "points": 1784,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-packet-long-wheel-excess",
+   "depth": 3,
+   "track": "minor-truncation",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-cut-74cce65ff2c379c937e8bb50",
+   "points": 1782,
+   "proved": false,
+   "resolved": false,
+   "parent": "L-goldbach-wheel-two-shift-floor",
+   "depth": 2,
+   "track": "exceptions",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-liouville-shifted-primes",
+   "points": 868,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-moebius-goldbach-complement",
+   "points": 382,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-li-liu-window-signed-obstruction",
+   "points": 382,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "li-liu-spectral",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-li-liu-filtered-plane-obstruction",
+   "points": 358,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "li-liu-spectral",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-shifted-prime-square-layers",
+   "points": 284,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-red-team-a-hecke-moment-shadow",
+   "points": 191,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "theta-reflection",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-red-team-b-hecke-signed-residual",
+   "points": 191,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "theta-reflection",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-red-team-b-linnik-five-shift-profile",
+   "points": 191,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "linnik-all-range",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-liouville-red2-missed-target",
+   "points": 172,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "rough-fifth-parity",
+   "children": []
+  },
+  {
+   "id": "L-goldbach-liouville-reflected-moments",
+   "points": 182,
+   "proved": false,
+   "resolved": false,
+   "parent": null,
+   "depth": 0,
+   "track": "rough-fifth-parity",
+   "children": []
+  }
+ ],
+ "parents": {
+  "L-goldbach-balanced-chen-prime-pairs": {
+   "points": 2398,
+   "proved": false,
+   "resolved": false,
+   "track": "dyadic-reflection",
+   "depth": 0,
+   "children": 9,
+   "unproved": [
+    "L-goldbach-cut-1349a7c0868e848a26b38a9b",
+    "L-goldbach-cut-447e0a57a152abe951849d7c",
+    "L-goldbach-cut-a74a5f42dcb470a86f9d4c61",
+    "L-goldbach-cut-dd027e79452c1b2684e08edd"
+   ]
+  },
+  "L-goldbach-beaumont-three-target-window": {
+   "points": 2830,
+   "proved": false,
+   "resolved": false,
+   "track": "representations",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-2f251f7e77e773215471de55",
+    "L-goldbach-cut-52a45f6635fa4bbab467b512",
+    "L-goldbach-cut-639c76531a2efc7245017b6c"
+   ]
+  },
+  "L-goldbach-binary-shift-central-hit": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 5,
+   "unproved": [
+    "L-goldbach-cut-3417d6ef5826135d54e9f53a",
+    "L-goldbach-cut-3aec08a6b4a84fa39edeaee5",
+    "L-goldbach-cut-688449931307bb674ac649ab",
+    "L-goldbach-cut-cfaea52227b74adf9a50171d"
+   ]
+  },
+  "L-goldbach-binary-shift-cross-band-overlap": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-3be71a113399988b27353280",
+    "L-goldbach-cut-657b2c9ed8353c9e3bdd4b87",
+    "L-goldbach-cut-876aa99ac7f1cce3eb556125"
+   ]
+  },
+  "L-goldbach-binary-shift-dyadic-band-mass": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-2f128e9641d9afee71cc10da",
+    "L-goldbach-cut-35d05a47eb26f61a1d223d68",
+    "L-goldbach-cut-f5cb07c6e41a9466afbf6aba"
+   ]
+  },
+  "L-goldbach-binary-shift-shared-exponent": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-3d3cc56932e2fad48139c9cc",
+    "L-goldbach-cut-72ee823cfe2a2e4bf6664048",
+    "L-goldbach-cut-7e07b37901f8cfb12fa6bb45",
+    "L-goldbach-cut-de91ed182d22bbc7baa19e0a",
+    "L-goldbach-cut-ee65927f1e161cd7bc31d1be"
+   ]
+  },
+  "L-goldbach-bulk-binary-defect": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-480343520f85fdb7ea16c578",
+    "L-goldbach-cut-48cfb5ad58c48e339f261a0e",
+    "L-goldbach-cut-b06522c5092e2c5a95de7946",
+    "L-goldbach-cut-b850be577cd3508166a1f84f",
+    "L-goldbach-cut-e684da5a734d36008895f442",
+    "L-goldbach-cut-fa6f9e6a8fc39c32f3d2b332"
+   ]
+  },
+  "L-goldbach-bulk-binary-packet": {
+   "points": 2869,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-13b3d3b4b95ca79b453fa5b1",
+    "L-goldbach-cut-9a669349a5a2ab371ac291d4",
+    "L-goldbach-cut-ff1d37b8a5b6d523f0b89178",
+    "L-goldbach-cut-ffe39d6552aa46af22f63be1"
+   ]
+  },
+  "L-goldbach-bulk-fixed-288": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-00bc78253274b8b844a9cc86",
+    "L-goldbach-cut-2a58334c15236041ecaedf8b",
+    "L-goldbach-cut-56fe4d3c93ba2d0b10e28a6b",
+    "L-goldbach-cut-722ab0786297ac8fa4092766",
+    "L-goldbach-cut-b3621b01d2715fc74ccb236d",
+    "L-goldbach-cut-f0d3b6650b74b79b8089bb85"
+   ]
+  },
+  "L-goldbach-bulk-off-coherence": {
+   "points": 2869,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-70b96866075f1791e5cd1499",
+    "L-goldbach-cut-817b293c4e99171e74127c97",
+    "L-goldbach-cut-9f1be57250cb12a50413b978",
+    "L-goldbach-cut-c1ee253ba10fa2e0fe11b059"
+   ]
+  },
+  "L-goldbach-central-rough-chen-mass": {
+   "points": 2407,
+   "proved": false,
+   "resolved": false,
+   "track": "farey-inverse-sieve",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-3b328ce00fe74dc728f17d63",
+    "L-goldbach-cut-9bf9e19d1eeade0994ffbc73",
+    "L-goldbach-cut-9ef8731225d944f621f2d871",
+    "L-goldbach-cut-a87b01bc447ef75e28a0e8b3"
+   ]
+  },
+  "L-goldbach-chen-common-prime-two-targets": {
+   "points": 2354,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-15aca350dd6927857b709c4b",
+    "L-goldbach-cut-39ed11f55ca954f1bb1e72b3",
+    "L-goldbach-cut-a9955e3141eed44abb4a93ba",
+    "L-goldbach-cut-d0d984463f073f831ca6427a",
+    "L-goldbach-cut-f00213935966e55b34c10284"
+   ]
+  },
+  "L-goldbach-chen-moving-asymmetric-band": {
+   "points": 2351,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-077956e37329beac7e64ae49",
+    "L-goldbach-cut-793d60458a7fc2ddba447acb",
+    "L-goldbach-cut-a2d7bcd1ed4aa4785486b58c",
+    "L-goldbach-cut-a4aa0b90096f417aeea1dddb",
+    "L-goldbach-cut-c324835e7d094a04dcfb958b"
+   ]
+  },
+  "L-goldbach-chen-short-target-window": {
+   "points": 2365,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-5601652dc941347701e20e9d",
+    "L-goldbach-cut-a2c25362f33d5334b70aa902",
+    "L-goldbach-cut-d3e734e8fd3a0edd50292ec1"
+   ]
+  },
+  "L-goldbach-chen-twin-on-one-side": {
+   "points": 2351,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-2e0600989fd70a19a80ea6f8",
+    "L-goldbach-cut-4d5bbdb3f87eb3047bb73a46",
+    "L-goldbach-cut-6082d8b264b7d3fe321cc883",
+    "L-goldbach-cut-934cc9cc285f18b3e60c773a",
+    "L-goldbach-cut-c5a12a9b18d31181905cf5c4"
+   ]
+  },
+  "L-goldbach-chen-two-factor-windows": {
+   "points": 2365,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 8,
+   "unproved": [
+    "L-goldbach-cut-1b8a135c5393594a8e2a54c0",
+    "L-goldbach-cut-70cbc2169ce3979d90a0dc0d",
+    "L-goldbach-cut-9f68e955d3aefcb6024f18ae",
+    "L-goldbach-cut-c4ef01351dec9446e6565ab1",
+    "L-goldbach-cut-e86457758db1fcbb2e86f899"
+   ]
+  },
+  "L-goldbach-cubic-balanced-goldbach-values": {
+   "points": 2356,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 8,
+   "unproved": [
+    "L-goldbach-cut-0ad5a18435e0ebaf3f939c32",
+    "L-goldbach-cut-62d0f8d387ee053b74b7e8c4",
+    "L-goldbach-cut-abf52b3da0528b2636c1f33d"
+   ]
+  },
+  "L-goldbach-dyadic-cell-reflected-cancellation": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "odd-character-interference",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-143692a735bfa610dec5254e",
+    "L-goldbach-cut-54125c1a9d17f89204b68c5e",
+    "L-goldbach-cut-756d10db76cd43da7f0162e7",
+    "L-goldbach-cut-8a73d1c81446287ec44b6c48"
+   ]
+  },
+  "L-goldbach-dyadic-central-prime-mass": {
+   "points": 3765,
+   "proved": false,
+   "resolved": false,
+   "track": "odd-character-interference",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-110f8ec1eedb468a4b32f7d1",
+    "L-goldbach-cut-1a9440c032dad8895d89bc0e",
+    "L-goldbach-cut-cfc4456e5e267b2e38aabc8b"
+   ]
+  },
+  "L-goldbach-farey-buchstab-reflected-limit": {
+   "points": 2361,
+   "proved": false,
+   "resolved": false,
+   "track": "farey-inverse-sieve",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-21b51220780eea057e8e46f2",
+    "L-goldbach-cut-3e18317a3892185955cc9cef",
+    "L-goldbach-cut-5165102e58c0c11ef7d94e66",
+    "L-goldbach-cut-8f40a68ff6adc92528a4a594",
+    "L-goldbach-cut-b1840caafa76e733e60a11a1",
+    "L-goldbach-cut-e43e34b9192c7154c45cd3ab"
+   ]
+  },
+  "L-goldbach-farey-first-hit-late": {
+   "points": 2963,
+   "proved": false,
+   "resolved": false,
+   "track": "farey-inverse-sieve",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-01942d2a55cdbc37092d6ac4",
+    "L-goldbach-cut-536837bd25527c621a2bef62",
+    "L-goldbach-cut-9e510890f78b98c699cd88c9",
+    "L-goldbach-cut-d523722a018d543b40d0fdbb",
+    "L-goldbach-cut-de939e786df445d4e8d0faf9"
+   ]
+  },
+  "L-goldbach-farey-first-hit-middle": {
+   "points": 2966,
+   "proved": false,
+   "resolved": false,
+   "track": "farey-inverse-sieve",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-5428934cc46d31723d80ec83",
+    "L-goldbach-cut-8cd07e5fa265841434def810",
+    "L-goldbach-cut-950a36cf6c58938f5b4fa141"
+   ]
+  },
+  "L-goldbach-farey-first-hit-middle-lower": {
+   "points": 2772,
+   "proved": false,
+   "resolved": false,
+   "track": "farey-inverse-sieve",
+   "depth": 0,
+   "children": 2,
+   "unproved": [
+    "L-goldbach-cut-98900f8e866cb9f65eed91d5"
+   ]
+  },
+  "L-goldbach-farey-late-positive-excess": {
+   "points": 2389,
+   "proved": false,
+   "resolved": false,
+   "track": "farey-inverse-sieve",
+   "depth": 0,
+   "children": 0,
+   "unproved": []
+  },
+  "L-goldbach-finite-minor-fixed-105-dstar": {
+   "points": 2963,
+   "proved": false,
+   "resolved": false,
+   "track": "finite-rfc-third",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-b73948e84c4a1fb1f5e13e54",
+    "L-goldbach-cut-e4397b0d943516c734d4fbc1"
+   ]
+  },
+  "L-goldbach-finite-weighted-sieve-two-factor-dstar": {
+   "points": 2963,
+   "proved": false,
+   "resolved": false,
+   "track": "finite-rfc-third",
+   "depth": 0,
+   "children": 0,
+   "unproved": []
+  },
+  "L-goldbach-fixed-ap-bmor-psi": {
+   "points": 3156,
+   "proved": false,
+   "resolved": false,
+   "track": "representations",
+   "depth": 0,
+   "children": 5,
+   "unproved": [
+    "L-goldbach-cut-10d8cb571e4f3e4c6642a706",
+    "L-goldbach-cut-667935a6d7527be3ee921f31",
+    "L-goldbach-cut-b1330cef5d873641de43b34d",
+    "L-goldbach-cut-d429e7b28059c4a46a93e82e"
+   ]
+  },
+  "L-goldbach-fixed-shift-sextic-goldbach": {
+   "points": 2388,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-12d3c02167c2602dbf388c6e",
+    "L-goldbach-cut-286cff235156ee4a7deeaa2c",
+    "L-goldbach-cut-2dfccb3db4c7921d4e294589"
+   ]
+  },
+  "L-goldbach-frontier-antispike-shift-transfer": {
+   "points": 3646,
+   "proved": false,
+   "resolved": false,
+   "track": "frontier-moment-antispike",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-3411fa448630d0c8dacb1773",
+    "L-goldbach-cut-598fb96fc5c6a885fcb810bb",
+    "L-goldbach-cut-b0bff4117ca08b95a747eab6"
+   ]
+  },
+  "L-goldbach-frontier-bv-three-fifths-level": {
+   "points": 3646,
+   "proved": false,
+   "resolved": false,
+   "track": "frontier-grh-and-zero-chains",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-25237e74a55328cbc8cb593f",
+    "L-goldbach-cut-41abc43041f207f79fe32397",
+    "L-goldbach-cut-b57665748e94e3a59cc01c8f",
+    "L-goldbach-cut-c84933dedc6d4ddfd47ce24b",
+    "L-goldbach-cut-ed80da70d3c644513f4027b1"
+   ]
+  },
+  "L-goldbach-frontier-type2-b1-b1": {
+   "points": 3646,
+   "proved": false,
+   "resolved": false,
+   "track": "frontier-type2-dyadic-matrix",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-06b70cb961b56615eafad36b",
+    "L-goldbach-cut-bbc0081abcf7c8039dc972f6",
+    "L-goldbach-cut-fd4f14ba76c3bb16a1f727af"
+   ]
+  },
+  "L-goldbach-frontier-type2-b1-b2": {
+   "points": 3614,
+   "proved": false,
+   "resolved": false,
+   "track": "frontier-type2-dyadic-matrix",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-5155bb69f13305670a4ad0fb",
+    "L-goldbach-cut-dd1a6d81e42ba543b36e7239",
+    "L-goldbach-cut-ef1c9219e04f076f20f9d009"
+   ]
+  },
+  "L-goldbach-frontier-type2-b1-b3": {
+   "points": 3649,
+   "proved": false,
+   "resolved": false,
+   "track": "frontier-type2-dyadic-matrix",
+   "depth": 0,
+   "children": 5,
+   "unproved": [
+    "L-goldbach-cut-5e249c393a88e877e5ed885e",
+    "L-goldbach-cut-af50fecfc4ec7e68ce281558"
+   ]
+  },
+  "L-goldbach-frontier-type2-b2-b2": {
+   "points": 3646,
+   "proved": false,
+   "resolved": false,
+   "track": "frontier-type2-dyadic-matrix",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-25227af4b08d825909a14616",
+    "L-goldbach-cut-5c3ff4bc55792cbba5684975",
+    "L-goldbach-cut-cb05175110d0b50e62ebef22"
+   ]
+  },
+  "L-goldbach-frontier-type2-b2-b3": {
+   "points": 3646,
+   "proved": false,
+   "resolved": false,
+   "track": "frontier-type2-dyadic-matrix",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-56d0ab61ccd5b0fa2ddef0d1",
+    "L-goldbach-cut-ca2db0bf80409e025099ab43",
+    "L-goldbach-cut-f33071a45165453264646efd"
+   ]
+  },
+  "L-goldbach-frontier-type2-b3-b3-parity": {
+   "points": 3646,
+   "proved": false,
+   "resolved": false,
+   "track": "frontier-type2-dyadic-matrix",
+   "depth": 0,
+   "children": 8,
+   "unproved": [
+    "L-goldbach-cut-8c2588ce9c88304b525894e5",
+    "L-goldbach-cut-ccf7b5ffa2a528df92f758d9",
+    "L-goldbach-cut-d4cbb1f294e0c1120a7e7eb9"
+   ]
+  },
+  "L-goldbach-linnik-six-subpower-shift": {
+   "points": 2375,
+   "proved": false,
+   "resolved": false,
+   "track": "linnik-all-range",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-1feea065bcff1c10dbf66986",
+    "L-goldbach-cut-7ad1ddb7038655069c8644ac",
+    "L-goldbach-cut-aaf54634e62a505ecd788efb",
+    "L-goldbach-cut-d0ca8235da31cfd96b75a04f"
+   ]
+  },
+  "L-goldbach-mertens-mid-range-bjv16": {
+   "points": 2255,
+   "proved": false,
+   "resolved": false,
+   "track": "explicit-sieve-analytic-inputs",
+   "depth": 0,
+   "children": 8,
+   "unproved": [
+    "L-goldbach-cut-3e06bb4c1f6e7be56e47fdb3",
+    "L-goldbach-cut-45d648a90cb7e15a0716df28",
+    "L-goldbach-cut-759a0ee7f6e84185be9fcd56",
+    "L-goldbach-cut-a2d150b759fafe53121927d1",
+    "L-goldbach-cut-f59822225344d48a70aa20eb"
+   ]
+  },
+  "L-goldbach-mertens-premise-assembly": {
+   "points": 2257,
+   "proved": false,
+   "resolved": false,
+   "track": "explicit-sieve-analytic-inputs",
+   "depth": 0,
+   "children": 8,
+   "unproved": [
+    "L-goldbach-cut-00d8203ec3951bd1b1ea9803",
+    "L-goldbach-cut-751981d20feb3ae25398cb5b",
+    "L-goldbach-cut-8a362d9d0893f8702fc3aac6",
+    "L-goldbach-cut-bfd05d31f16b427f2832968b",
+    "L-goldbach-cut-f76b5d2597727a3b925b510d"
+   ]
+  },
+  "L-goldbach-mertens-tail-js32": {
+   "points": 2255,
+   "proved": false,
+   "resolved": false,
+   "track": "explicit-sieve-analytic-inputs",
+   "depth": 0,
+   "children": 9,
+   "unproved": [
+    "L-goldbach-cut-000cdd76013c03af172c1ea9",
+    "L-goldbach-cut-7e2611df8d15610ba31960b9",
+    "L-goldbach-cut-873df04f1331378f9cb3b435",
+    "L-goldbach-cut-f8cbe73a92e051eca60afd81"
+   ]
+  },
+  "L-goldbach-moving-window-two-factor-chen": {
+   "points": 2408,
+   "proved": false,
+   "resolved": false,
+   "track": "farey-inverse-sieve",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-359bb4ca1af5cfe79428f711",
+    "L-goldbach-cut-89dfc7f72cb5cca004c0d14f",
+    "L-goldbach-cut-b1c4b343462f5d2e439f4764",
+    "L-goldbach-cut-bb8db5539ca5b38ddea50e89",
+    "L-goldbach-cut-f96228fcbf2bc1772a0c5efd"
+   ]
+  },
+  "L-goldbach-packet-capped-signed-floor": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-35ce59da1cb16702e342460d",
+    "L-goldbach-cut-7a5bed56b543ae675c23add4",
+    "L-goldbach-cut-a91cd63239655a5ee2fc51ea",
+    "L-goldbach-cut-b999d0899141819095741bcc",
+    "L-goldbach-cut-f0f21288724adb739eb265c5"
+   ]
+  },
+  "L-goldbach-packet-deep-late-levels": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-496645848866a7eb289ed16c",
+    "L-goldbach-cut-aca835ca02bf47154049456b"
+   ]
+  },
+  "L-goldbach-packet-deep-weak-levels": {
+   "points": 2869,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-16cba8008ee4c0d91000e047",
+    "L-goldbach-cut-446b12aa26af7a6b2d8d73a5",
+    "L-goldbach-cut-47d4a8dee02c79183f5eabce",
+    "L-goldbach-cut-87ddf48804d28d7a2bcab04f"
+   ]
+  },
+  "L-goldbach-packet-long-wheel-excess": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-0c8eb4310de7346ff5a0dd5e",
+    "L-goldbach-cut-1c8b5e305598ce5c7d3de01b",
+    "L-goldbach-cut-4884ab4a0ee99099642d4c8d",
+    "L-goldbach-cut-a92fd3e49bce06893a30b652"
+   ]
+  },
+  "L-goldbach-packet-mangoldt-resonant-energy": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-30afb4b4e2999f871e96f46f",
+    "L-goldbach-cut-3f2f51561f57b67b2ab12b17",
+    "L-goldbach-cut-4145a244a00f4619dd992c45",
+    "L-goldbach-cut-535d374c20f9a84b5b4f3fbb",
+    "L-goldbach-cut-570f5e7be1135fd81a8a3336",
+    "L-goldbach-cut-7480865088edd7b995ab2f05"
+   ]
+  },
+  "L-goldbach-polynomial-eighth-moment-support": {
+   "points": 2388,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 4,
+   "unproved": [
+    "L-goldbach-cut-5cb4c19c24e94103ef0a8f34",
+    "L-goldbach-cut-fffb7eb7e6eec207cada90da"
+   ]
+  },
+  "L-goldbach-polynomial-triple-collisions": {
+   "points": 2378,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 5,
+   "unproved": [
+    "L-goldbach-cut-792bba92cd6ba2aa675ab0a4",
+    "L-goldbach-cut-d114212d6c52bf3acc0a2d0c"
+   ]
+  },
+  "L-goldbach-romanov-local-unique": {
+   "points": 2358,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 8,
+   "unproved": [
+    "L-goldbach-cut-0f17fbe8fbeed7d7c45b05c1",
+    "L-goldbach-cut-2da7bd4977982962d08bed32",
+    "L-goldbach-cut-3bde1aa7e93ed829c1b7d486",
+    "L-goldbach-cut-594e093c23c2b1a7fff4fc16",
+    "L-goldbach-cut-84387833b0dadd93408d57d1"
+   ]
+  },
+  "L-goldbach-romanov-separated-band-support": {
+   "points": 2358,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 8,
+   "unproved": [
+    "L-goldbach-cut-452aeac690752bca491c86e9",
+    "L-goldbach-cut-d1826185c84a339cc7d86eef",
+    "L-goldbach-cut-d75fc92548dc2af6cc9fd448",
+    "L-goldbach-cut-d849e59a60a5b00625c79008",
+    "L-goldbach-cut-dbce9deb1697cb317caaf91b"
+   ]
+  },
+  "L-goldbach-romanov-short-window-density": {
+   "points": 2358,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-4d4b1ea5ca7fc3e8978f4ee3",
+    "L-goldbach-cut-6dafc22d640b1261d5451158",
+    "L-goldbach-cut-9e6934976343c25c1739f883",
+    "L-goldbach-cut-a50f0b1b950997bc62015155",
+    "L-goldbach-cut-bf1ad1e82726d356b34f8055",
+    "L-goldbach-cut-ebedc5e04774649371b73715"
+   ]
+  },
+  "L-goldbach-rough-fifth-liouville": {
+   "points": 2864,
+   "proved": false,
+   "resolved": false,
+   "track": "rough-fifth-parity",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-8f6e6732ce75849a124cdc91",
+    "L-goldbach-cut-c69e8f22cbf34272f806eb5d",
+    "L-goldbach-cut-ed8e0a1c4e021b64ab2eb18e",
+    "L-goldbach-cut-f4329697d080a9cd3944119f"
+   ]
+  },
+  "L-goldbach-rough-fifth-triples": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "rough-fifth-parity",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-1f7e2a1b7d8b31f2a6a70542",
+    "L-goldbach-cut-27f36c4f22df049dac753b0b",
+    "L-goldbach-cut-cf31ee0035dd0c15996af01a",
+    "L-goldbach-cut-e4616dff33c8318f3f093a3a"
+   ]
+  },
+  "L-goldbach-shifted-prime-pair-sieve-566": {
+   "points": 2409,
+   "proved": false,
+   "resolved": false,
+   "track": "minor-truncation",
+   "depth": 0,
+   "children": 2,
+   "unproved": [
+    "L-goldbach-cut-4f2432a65a523b33697972b7"
+   ]
+  },
+  "L-goldbach-wheel-two-shift-floor": {
+   "points": 2866,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-445c552a754032130ccae1bb",
+    "L-goldbach-cut-50a40513c436e24f66c452da",
+    "L-goldbach-cut-706b5731144bf6f030311b38",
+    "L-goldbach-cut-759995ea2af944e177ace407"
+   ]
+  },
+  "L-goldbach-window-moving-prime-center": {
+   "points": 2352,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 8,
+   "unproved": [
+    "L-goldbach-cut-4b8ea2e4456281d1a5d354a8",
+    "L-goldbach-cut-6233a0d22567b49de206b862",
+    "L-goldbach-cut-f812e9d56cbd911715431b47",
+    "L-goldbach-cut-fc5bf9f3f46458c155130af1"
+   ]
+  },
+  "L-goldbach-window-shared-prime-offset": {
+   "points": 2352,
+   "proved": false,
+   "resolved": false,
+   "track": "exceptions",
+   "depth": 0,
+   "children": 6,
+   "unproved": [
+    "L-goldbach-cut-3c8567a048a0784f50d520a9",
+    "L-goldbach-cut-5ac9409ef887eef477b2a990",
+    "L-goldbach-cut-5d52004190d92bca93be121a",
+    "L-goldbach-cut-ab872f599af50ddc9a8212ff",
+    "L-goldbach-cut-b32c1d27922c5166f260023c",
+    "L-goldbach-cut-e49204be9dc2b8e0f603dc79"
+   ]
+  },
+  "L-goldbach-worst-numerator-quadratic-mean": {
+   "points": 2383,
+   "proved": false,
+   "resolved": false,
+   "track": "vaughan-bilinear",
+   "depth": 0,
+   "children": 7,
+   "unproved": [
+    "L-goldbach-cut-4b8929eb85d42486a34efa46",
+    "L-goldbach-cut-4ca2432d7da277e448146d10",
+    "L-goldbach-cut-537846ad8751342a8dcae98d",
+    "L-goldbach-cut-acf5040112186ab9893d295d"
+   ]
+  }
+ },
+ "one_away": [
+  {
+   "parent": "L-goldbach-farey-first-hit-middle-lower",
+   "parent_points": 2772,
+   "missing": "L-goldbach-cut-98900f8e866cb9f65eed91d5",
+   "premises": 2,
+   "track": "farey-inverse-sieve",
+   "depth": 0
+  },
+  {
+   "parent": "L-goldbach-shifted-prime-pair-sieve-566",
+   "parent_points": 2409,
+   "missing": "L-goldbach-cut-4f2432a65a523b33697972b7",
+   "premises": 2,
+   "track": "minor-truncation",
+   "depth": 0
+  }
+ ]
+}
