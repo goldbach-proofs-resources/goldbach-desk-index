@@ -143,3 +143,36 @@ there (`s = 3 < β₂ ≈ 4.27`), and the "upper-bound direction has no parity o
 false for the *sum*, because the sum is a difference. That is why this family is frozen, and
 `PROJECT.md` records the plan for the one route that could still work (two-dimensional Buchstab
 asymptotics at `u = 3`).
+
+## Project conclusion (2026-12-03): the family stays frozen, and here is why, in numbers
+
+`PROJECT-CONCLUSION.md` (Chinese, ready to publish) is the write-up; the one-paragraph English
+version:
+
+> The seven tasks of the `farey-inverse-sieve` deep-sieve family (~13,000 points, including
+> `L-goldbach-farey-first-hit-middle-lower` at 2,772) ask for `FareyBrun.initial_sieve` at
+> `U = 3` where `main` proves it only for `U ≥ 4096`. **The statement is true** — exact counting
+> of the Lean definitions gives `sift/mainTerm → 1.01624 ± 5·10⁻⁵` (n up to 10¹⁰), 7.60% above the
+> required `17/18`, cross-checked in dimension 1 to four digits — **but it is out of reach in three
+> mutually independent, quantified ways**:
+>
+> 1. `s = log D/log z = 3` with `κ = 2` is below the sifting limit `β₂ = 4.266450`
+>    (Diamond–Halberstam; `4.8339866` for the β-sieve), so `f₂(3) = 0` exactly: every
+>    Bonferroni / Brun / Selberg-Λ² / β-sieve / Buchstab-iterated lower bound outputs **zero**
+>    on the whole interval.
+> 2. Pushing the error term down is *equivalent* to the full Buchstab recursion: the truncation
+>    error satisfies `|E₃| ≤ X·T(y,p)` with `T(y,p) ≍ log p` for **every** choice of `y`, hence
+>    `|E₃|/M ≳ 0.547·log²p ≥ 1`.
+> 3. The per-layer deficit of fundamental-lemma-quality estimates integrates to `10.4%·M(z)`
+>    against a budget of `1.624%·M(z)` — 6.4× over, and the ratio does not improve with `n`.
+>
+> What is missing is the κ = 2 Ankeny–Onishi function `σ₂(u)` asymptotics on `u ∈ (2,4]`, which the
+> general theory only provides for `u > 2κ = 4`. That is why this is not "research-grade so we skip
+> it": the required precision lands inside the empty interval of lower-bound sieves, and the escape
+> route needs a theorem that has not been formalised (or, for this range, established) since Brun.
+
+`p2_core.lean` (309 lines, exit 0) is the machine-checked counterpart: `layerMain_telescope` shows
+`Σ_p layerMain = M(z₀) − M(z)` exactly, `hP2_iff_sift_lower` shows `HP2` is equivalent to a *lower
+bound on the sifted count*, and `hP2_of_layer_bounds` turns per-layer bounds into `HP2`.
+`FINAL-INVENTORY.md` lists every artifact with line counts, declaration counts, olean sizes and
+compile times, marking the two files that were never compiled.
