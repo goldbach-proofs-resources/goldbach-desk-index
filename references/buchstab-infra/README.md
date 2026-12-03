@@ -62,3 +62,24 @@ Note on inventory: the Mertens material needed for (2) already exists on `main`
 (`GoldbachMertensSource.prod_one_minus_div_prime_eq`, an exact identity, and
 `E₂p.abs_le` with an explicit constant around 8.6), so (2) is a product estimate
 rather than a from-scratch Mertens development.
+
+## Why the *absolute* product constant is not needed (and where the one unavoidable number is)
+
+It is tempting to build `∏_{p≤z}(1−2/p) = 4C₂e^{−2γ}/log²z·(1+O(1/log z))` as the density
+input for the Buchstab recursion. That is unnecessary, and it is also the only place in the
+whole chain where an explicit numeric constant would be unavoidable:
+
+- Every quantity that actually appears is a **ratio at fixed `z`**: the constant base
+  (`mainTerm n √n / mainTerm n (cut n 3) = tail n → 4/9`, in `buch_g1.lean`) and each
+  recursion step (`∏_{z₀<p≤z}(1−2/p) = (log z₀/log z)²·(1+O(1/log z₀))`). In a ratio,
+  `e^{−γ}` and `C₂` cancel exactly, so neither has to be evaluated.
+- The absolute form needs Mertens' constant identity, where the approximation
+  `log(1−t) ≈ −t` contributes `Σ_p 2/p² ≈ 0.90` — not a small quantity, so it has to be
+  absorbed exactly rather than pushed into an error term. That is why the absolute chain
+  would have needed the 3,000-line `MertensSmallRangeCert` (whose olean is not built) or a
+  fresh 250–400-line Euler product for `ζ(2)`.
+
+Consequence: the recursion is fed by the **ratio** form only, which is 270–500 lines
+cheaper and avoids the single numeric dependency. The absolute form would only be needed
+for the reflected-limit task (`x1 = ∏'` over all `n`, a `tprod`), which is separately
+unreachable (it entails a pointwise Goldbach asymptotic — see `TRIAGE.md`).
