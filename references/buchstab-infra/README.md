@@ -83,3 +83,30 @@ Consequence: the recursion is fed by the **ratio** form only, which is 270–500
 cheaper and avoids the single numeric dependency. The absolute form would only be needed
 for the reflected-limit task (`x1 = ∏'` over all `n`, a `tprod`), which is separately
 unreachable (it entails a pointwise Goldbach asymptotic — see `TRIAGE.md`).
+
+## Three findings that change the shape of the work
+
+**1. The shallow sieve start is free, and `z₀ = 1` is a red herring.**
+`cut n U = ⌊n^{1/U}⌋`, so `cut n 4096 = 1` for every `n < 2^4096` — the "start at `z₀ = n^{1/4096}`" picture is
+misleading. But the assembly does not need a specific `z₀`: `initial_sieve` already states
+`∃U₀ ≥ 8, ∀U ≥ U₀, ∃N₀ ∀n ≥ N₀, P1(cut n U)`, so taking `U := U₀` gives `P1(cut n U₀)` unchanged.
+Therefore **P1 needs no work at all**, provided the Buchstab sum is stated for an arbitrary `z₀` with
+`1 ≤ z₀ ≤ cut n 3` rather than specialised to `z₀ = 1`. That removes a 100–250-line divisibility-counting
+detour.
+
+**2. `Nat` truncated subtraction will silently break the Buchstab identity.**
+Writing `sift n z = sift n z₀ − Σ …` and deriving `Σ ≤ sift n z₀` is *invalid* in `Nat`: `omega` produces the
+legitimate model `Σ > sift n z₀ ∧ sift n z = 0`. The correct primary form is additive,
+
+```lean
+theorem sift_add_buchstab : sift n z + ∑ p ∈ (good n z) \ (good n z₀), hitExact n p = sift n z₀
+```
+
+with the subtraction, `z₀ = 1`, and `2·hitLeft` forms derived from it by `omega`. The assembly then never
+needs `Nat.cast_sub`, and `(∑ … : ℕ) : ℝ` should be cast as a block rather than pushed through.
+
+**3. The absolute product constant is unnecessary (see above); the ratio only is used.**
+`buch_g2a.lean` (exit 0) gives the exact split `∏(1−2/p) = (∏(1−1/p))²·∏(1−1/(p−1)²)`, and `buch_g2c.lean`
+(exit 0) sandwiches the product between `exp(−2Σ1/p ∓ 8Σ1/p²)` via
+`|Σ_p (log(1−2/p) + 2/p)| ≤ 8·Σ_p 1/p²`. Those are what the recursion multiplies, and both are multiplicative in
+form, so repeated multiplication across ~10 recursion levels does not accumulate additive error.
