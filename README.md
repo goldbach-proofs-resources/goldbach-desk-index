@@ -82,6 +82,13 @@ Nothing here decides anything about mathematics. It indexes what the desk
 already says, so that triage and reachability checks can run offline, and so
 that "what changed since yesterday" is a `diff` instead of a sweep.
 
+## Where the board stands
+
+[`TRIAGE.md`](TRIAGE.md) is the map: every track on the desk with its zero-claim
+count, a verdict, and the specific missing piece with numbers. Read it before
+picking a target — its whole purpose is to stop the next run from re-deriving the
+same walls.
+
 ## Reachability: what is one proof away
 
 `tools/closure.py` walks the cut tree from the zero-claim pool via
