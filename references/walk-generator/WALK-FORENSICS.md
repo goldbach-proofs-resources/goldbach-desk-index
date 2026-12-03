@@ -145,7 +145,11 @@ declarations (`bp5_0 … bp15_37`, `pc5 … pc15`, `pck*/pcv*`) encode chunk bou
 and the `dl/dh/ok` flags that make `bankPart` (`875e:679`) return the digits; they are validated at
 compile time by `bankPart`'s own `Nat.beq` checks, but they must be computed from the actual histogram
 of all `562`-rough integers `≤ pCap4` by tag. **An extension atom needs a new `pCap4 = ⌊B/563⌋`, hence
-a new bank over a larger cap, hence this generator.** Number of bank segments already grows with the
+a new bank over a larger cap, hence this generator.**  UPDATE 2026-12-04: this layer has been
+reverse-engineered and reproduced — `python3 gen.py bank` regenerates the ten source lines of
+`Task875e` cell 5 byte-for-byte and decodes them to the true 21,247,036-digit histogram
+(`WALK-GENERATOR-SPEC.md` §4.4). The *original* generator is still absent, but the encoding is no
+longer a black box (remaining unknowns there are shape/kernel-speed only). Number of bank segments already grows with the
 cap: `sumSeg segExpr t len 7 21` (`875e:401`) → `7 22` (`9517ac:400`) → `7 23` (`Psi14:400`), and the
 `leafW` word cap grows `170` → `565` (`875e:380-381`, `Psi14:380-381`).
 
@@ -382,5 +386,5 @@ All in `goldbach-proofs/deploy/jenkins/` **[source]**:
 | `run_probe1.sh`, `logs/probe1.log`, `logs/probe1.mem` | the kernel-cost experiment (§4.1) |
 | `goldbach-proofs/lean/Scratch/walk_probe_defs.lean/.olean` | probe source + 424 MB artefact |
 | `WALK-GENERATOR-SPEC.md` | generator specification (state, data flow, emission, post-cut plan) |
-| `gen.py` | **validated** row generator (PART A); documented stub for the bank/emitter (PART B) |
+| `gen.py` | **validated** row generator (PART A, `validate`) + **validated** bank literal layer (PART C, `bank`); emitter stub (PART B) |
 | `notes_tables.txt` | the two 32×128-bit `logLowTable`/`logHighTable` hex literals, extracted from `Taska94:3658/:3660` |

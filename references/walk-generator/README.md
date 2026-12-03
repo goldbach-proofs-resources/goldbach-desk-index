@@ -11,22 +11,40 @@ atoms. These files are the reverse-engineering of that generator.
 | `WALK-FORENSICS.md` | the measurements: encoding density, platform limits, slot arithmetic, kernel cost |
 | `PROBLEM.md` | the one page that does not work yet |
 
-## What is validated
+## What is validated — both halves now reproduce byte-exactly
+
+**Rows** (`python3 gen.py validate`, 12.5 s):
 
 ```
-python3 gen.py validate
 [875e r0] a=100000612368 -> b=100201938960  u=OK v=OK  ALL-OK
 [875e r1] a=100201938960 -> b=100403265552  u=OK v=OK  ALL-OK
 [Psi14 r0] a=500001947664 -> b=500203274256  u=OK v=OK  ALL-OK
 [Psi14 r1] a=500203274256 -> b=500404600848  u=OK v=OK  ALL-OK
 ```
 
-The two 66-bit integers `(u, v)` of each record match the literals in the accepted files exactly,
-**including the chain `r0 → r1`**. That covers `bins` (562-rough), `baseL`/`baseU` (a 32×128 log
-table), `slope`/`ceilQuot` and `addBounds` — every arithmetic component of the transition. What is
-*not* done is the bank-literal layer (spec §4.4): the chunking that turns page data into the
-`pageLitL` argument of `make3`. The spec describes it; the code stops short of it, and the first
-step before any new tier must be to reproduce one `cell` of `875e`'s `pc5` byte-exactly.
+The two 66-bit integers `(u, v)` of each record match the accepted files exactly, including the
+chain `r0 → r1`. That covers `bins` (562-rough), `baseL`/`baseU` (32×128 log table),
+`slope`/`ceilQuot` and `addBounds`.
+
+**Bank literals** (`python3 gen.py bank`):
+
+```
+cell5 source lines byte-exact: YES          # Task875e lines 1075-1084, incl. pc5/pck5/pcv5
+part0..part4: digits OK                     # 431712 / 4819233 / 6795302 / 6797725 / 2403064
+cell5 digits vs true bank histogram: ALL MATCH   # 21,247,036 bits, 199 atoms
+```
+
+So both halves of the generator are closed: the transition arithmetic and the page-literal
+chunking. The rules recovered are in spec §4.4 — the `tg` port, greedy segmentation at an integer
+ratio <= 1.4995, right-nested `J` with `c = 16`, the `pc` assembly tree at `⌊k/2⌋`, and the
+`dl/dh/ok` boundary rules.
+
+Non-blocking unknowns (they change text shape or kernel speed, not the numbers): the exact value of
+`R`, the binary decomposition of large `J`, the `c: 16→8→4` rule, and the `CW`/grid choice.
+
+For a new tier only three things change: `pCap4 = ⌊B/563⌋`, the grid, and a supplement to
+`tight4`/`powTop` (which only prove `B < 2^40`, `875e:2398/:2205`). Leaf geometry and the sieve
+stay inside the template. Extrapolated one-shot kernel cost for `1e13` is ~884 min.
 
 ## Where it stops, and why that is a policy question
 

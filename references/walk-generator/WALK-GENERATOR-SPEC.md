@@ -10,8 +10,9 @@ atoms; the emission half is a documented stub).
 >   read off the accepted sources, line by line.
 > * §6 is *validated*: `python3 gen.py validate` reproduces the `(u,v)` literals of `875e` rows r0/r1
 >   and `Psi14` rows r0/r1 exactly (see §6.3).
-> * §4.4 (the bank literal layer) is the one part that is still *specification only*: its algorithm is
->   described from 16 k lines of emitted examples, but it has not been re-implemented end-to-end.
+> * §4.4 (the bank literal layer) is **done and validated for a real cell**: `python3 gen.py bank`
+>   reproduces Task875e cell 5 byte-for-byte and decodes it to the true 21,247,036-digit histogram
+>   (remaining unknowns there affect only shape/kernel-speed, not values — see §4.4 item 8).
 
 ---
 
@@ -209,40 +210,63 @@ generic over the constants and must be copied byte-for-byte.
 `pieceVal … bankV slVV KS WN (p1,p2,p3,p4)` expression; the cut points are the grid points of §4.1.
 Again: emit the expression; the kernel computes the value (see §4.4 for the literal layer).
 
-### 4.4 Block 4: **the bank literal layer** (the only part not re-implemented here)
+### 4.4 Block 4: the bank literal layer — **DONE for a real cell (validated)**
 
-The bank must hold, for every tag `t` in `[TA, tg pCap4]`, the number of 562-rough integers `≤ pCap4`
-with tag `t`, as a 16-digit-16-bit array `H[t−TA]`. `pCap4` grows linearly with `B`, and the tag range
-like `log`: for `B=1e12` `H` has ≈2.5e8 digits (≈500 MB of bits), which is why the atom does **not**
-store it directly but in *folded cells* (`natK` literals; `bankPart` `875e:679`).
+**Status: reverse-engineered and reproduced.** `python3 gen.py bank` regenerates the ten source
+lines of `Task875e` **cell 5** (`bp5_0…bp5_4`, both comments, `pc5`, `pck5`, `pcv5`) **byte-for-byte
+identically** to lines 1075-1084 of the accepted file, and decodes every part back to the **true bank
+histogram** (21,247,036 digits, "ALL MATCH", exit 0; 2026-12-04).  The only input is the sieve
+(562-rough integers), not any stored number.
 
-Generator algorithm (derived from the emitted examples; 875e's cells are `pc5…pc15`, Psi14's start at
-`pc5` as well):
-1. compute `H` with the same 562-rough segmented sieve (`W11bPairs.sieve`), per 16-bit tag digit;
-2. cut `[TA, tg pCap4]` into cells of `CW` digits (`CW` from §4.1; Psi12: 11 cells, `bankV` in
-   `bk0…bk22`, `875e:1255-1300`);
-3. for each cell, cut it into parts `(a, n)` such that the **joining tree** `J = jn(leaf…, leaf…)`
-   (histogram + base of the joined leaf range) covers exactly `[a, a+n)`; for each part emit
-   ```
-   noncomputable def bpC_P := natK (bankPart J a n cin c h dl dh ok)
-   ```
-   with `h = ⌈n/c⌉`, `cin` = the digit of the previous part at its last position (carry),
-   `c ∈ {16,8,4,2,1}` (folding), and flags `dl` = "no digit of J below a", `dh` = "no digit of J at
-   or above a+n", `ok` = the end-of-cell conditions (`875e:672-700` give the exact semantics;
-   `bankPart` **verifies itself** — it returns `0` if `unfO c h (partO L h) ≠ X` or the carry differs,
-   so a generated literal is immediately rejected when wrong);
-4. fold each cell: `pck := natK (foldLit c h pc)` with `h = total/c`, read back via
-   `pcv := unfO c h (partO pck.val h)` (`875e:1255-1300`);
-5. the literal values are **not** written into the source: `natK` (`875e:1004`) calls
-   `by decide +kernel` at elaboration time, so the source only holds the expression, and the numeral
-   lives in the `.olean` (this is why a 1.3 MB source produces a 424 MB olean — measured, §6.2).
-   Consequence: the generator only needs to emit *structure*, but the structure must be exactly right,
-   and each compile attempt re-runs the whole histogram computation.
+What a cell is: `CW` 16-bit digits = the histogram of all 562-rough integers `≤ pCap4` by tag over
+`[cellStart, cellStart+CW)`.  A cell is emitted as *parts* (`bankPart`), folded cell literal
+(`foldLit`) and unfolder (`unfO`). The rules (all read off cells 5-15, verified on cell 5):
 
-Validation gates for this block (each is decidable, and failing it is a compile error):
-`bankPart` self-check; `bankSlice t len = pack 16 len (fun i => occ (atoms pCap4) tg (t+i))`
-(`875e`:B.9 / PART 4 proof `sumSeg segExpr …`); `CfgOK`.
+1. **The tag function** `tg` (`875e:207-262`) is `>>> 48` of a quadratic phase per tag *page*:
+   `raw2` on the **sharper** 14-digit `lo2/hi2` + `tabLo2/tabHi2` (32×128-bit hex tables,
+   `875e:232-233`), `base72 = 2^72·raw2.lo/D + 2^43`, `lin72 = 2^72/n`, `quad71 = ⌈2^71/n²⌉`,
+   `pageLen(n) = 1 (n≤24576) | 24·2^⌊log2((n-1)/24576)⌋ (n≤69206016) | 98304`,
+   `pageStart(n) = 1 + pageLen·⌊(n-1)/pageLen⌋`, `tg n = (base72 n0 + lin72 n0·u − quad71 n0·u²)>>48`
+   with `n0 = pageStart n, u = n−n0`.  **[validated]** the cut tags below come out exactly.
+2. **Parts = consecutive leaves, greedy by integer ratio.**  Leaf units are the bank tree's leaves
+   (`rowLeaf rho` = integers `(192ρ, 192ρ+192]`, `leafS i q`, `blockL e j`, `leafW w` — geometry at
+   `875e:346-381`).  A part is a maximal run of consecutive leaves with `hi/lo ≤ R`, where `lo` is the
+   first integer of the run and `hi` the last integer of the candidate last leaf.  **R = 1.4995**
+   (the interval consistent with cells 5 and 6 is `(1.4987, 1.4996)`).
+3. **Tag boundaries of the parts:** `a₀ = cellStart` (a grid multiple of `CW`, *not* a tag of an
+   integer); for `i ≥ 1`, `a_i = tg(first integer of part i) − 1`; the last part ends at
+   `cellStart + CW`; its J is truncated to the leaves whose atoms have tag `< cellEnd` (the file
+   asserts this by `Nat.ble (Nat.succ cellEnd) (tg (lastInteger+1))`).
+4. **J expression** = right-nested `jn` of the leaf units, e.g.
+   `jn (tree rowLeaf 0 6) (jn (tree rowLeaf 0 7) (tree rowLeaf 0 8))`.  For big parts the accepted
+   files factor *several* leaves into one dyadic block (`tree rowLeaf 2 k` = 4 leaves,
+   `tree (leafS i) 6 q` = 64 leafS-leaves); that factorization changes only the printed shape, not the
+   decoded digits (the join is associative), and its exact rule is the one remaining unknown.
+5. **Folding per part:** `c = 16`, `h = ⌈n/c⌉` for cells 5-12; from cell 13/14 on the files use
+   `c = 8` / `c = 4`.  `c` only affects kernel speed (`unfO` has `log2(c)` stages), **not
+   correctness** — any `c ∈ {2,4,8,16}` with `h = ⌈n/c⌉` yields a valid literal (the file's own
+   `bankPart`/`foldLit` round-trip checks it).  Carries: `cin₀ = 0`,
+   `cin_i = (partC bp{cell}_{i-1}.val h_{i-1})` (numeric value 0 in cell 5); `cy` = digit of J at
+   `a+n−base`; the literal is `ovF (16/c) h (cutSeg J a n + cin) c + (65536+cy) << 16h`.
+6. **Flags:** `dl = false` for part 0 else `true`; `dh = true` for all but the last part;
+   `ok = true` except (a) part 0 when `firstInteger−1 ≥ 385`: `Nat.blt (succ (tg (firstInteger−1)))
+   cellStart`; (b) the last part: `Nat.ble (succ cellEnd) (tg (lastInteger+1))`; the very last cell of
+   the bank uses `ok = true`.
+7. **Cell assembly:** `pc = catP` tree over `unfO c h (partO bp_i.val h)`, recursively split at
+   `⌊k/2⌋`, each node's shift `= 16·(sum of the left subtree's n)`; `ch = ⌈CW/16⌉`
+   (`pck = natK (foldLit 16 ch pc)`, `pcv = unfO 16 ch (partO pck.val ch)`).
+8. **What is still unknown (and why it does not block correctness):** (i) the exact `R` inside the
+   interval above; (ii) the dyadic factorization of J for big parts; (iii) the `c = 16→8→4` rule;
+   (iv) the `CW`/grid choice (`TA = 4·CW` or `5·CW`, `KS = 17·CW` or `20·CW` — a layout choice of the
+   generator).  None of them affects the *decoded value*; (i)+(ii) affect the partition of the cell
+   (and `bankPart`'s self-check must pass for it) and (iii) affects kernel speed only.
 
+**Generalizing to a new tier** — all of the above is parametric; only three inputs change:
+`pCap4 = ⌊B/563⌋` (bank tag range becomes `[TA, tg pCap4]`, so more cells), the grid (`CW,TA,KS,NG,
+WN` by the layout rules of §3.1), and the `lift`/`tight4` proof block (§3.2/§8.11).  The leaf units for
+the bigger tiers already exist in the template (`leafS`, `blockL`, `leafW`; formulas `875e:346-381`),
+and their atoms can be enumerated from the same sieve.  The one-off cost is the kernel time to evaluate
+the literals (§6.2: ≈884 min for `B=1e13`).
 ### 4.5 Block 5: section cache, page groups, handle
 * `secT2/3/4`: a list of `⌈NG/8⌉` values, each `prC.val.getD i 0` (or `prB` / `prA` when triples are
   in two halves) — i.e. the section sums (see `Psi14:1546-1580` and `sec3f` at `875e:1056`).

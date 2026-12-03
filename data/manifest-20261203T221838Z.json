@@ -1,0 +1,28 @@
+{
+  "base": "https://www.goldbach.tech",
+  "generated_at": "20261203T221838Z",
+  "catalogue_revision": "2ba35ceefe4174302cc564c9f3b8bd14ba76667f",
+  "catalogue_entries": 5022,
+  "proved": 2588,
+  "resolved": 2689,
+  "refuted": 96,
+  "available": 1256,
+  "tasks": 1256,
+  "zero_claim": 475,
+  "pending_verifications": 3,
+  "whitelist_modules": 6654,
+  "files": {
+    "catalogue-20261203T221838Z.json": {
+      "bytes": 1215270,
+      "sha256": "45488c87672c1323dcc11646e45c1ea5c1397255e592d4aad73bc813cdcf914a"
+    },
+    "tasks-20261203T221838Z.json": {
+      "bytes": 544131,
+      "sha256": "3c0436e36a2e6ea6fa8a627644be388a700991d13b678aee71c22f5130089ebf"
+    },
+    "verified-imports-20261203T221838Z.json": {
+      "bytes": 773068,
+      "sha256": "34d2e0df94367714cd026c1a6a47e2a8441f7d9c58f4dbd3084371f4d184317e"
+    }
+  }
+}

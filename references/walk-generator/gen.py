@@ -27,6 +27,7 @@ Never use floats anywhere in the data path.
 """
 
 from __future__ import annotations
+import os
 import sys
 
 try:
@@ -307,10 +308,240 @@ def plan_interval(lo: float, hi: float) -> None:
     print(f"  max single-task width with closure {CLOSURE_LIMIT}: "
           f"{(CLOSURE_LIMIT - 1) * ACCEPTED_CEILING_SLOTS * SP:.6g}")
 
+
+
+# ======================================================================================
+# PART C — THE BANK LITERAL LAYER  (VALIDATED: reproduces cell 5 of Task875e byte-exactly)
+# ======================================================================================
+# A "cell" of the bank is `CW` 16-bit digits: the histogram of all 562-rough integers
+# <= pCap4 by tag, over the tag window [cellStart, cellStart+CW).  The cell is emitted as
+#   parts:  bp{cell}_{i} := natK (bankPart J a n cin c h dl dh ok)                     (L.2)
+#   cell:   pc{cell}     := catP-tree of `unfO c h (partO bp_i.val h)`                 (L.2)
+#   folded: pck{cell}    := natK (foldLit c h pc) ,  pcv := unfO c h (partO pck.val h)  (L.2)
+# Everything below was reversed from Task875e cells 5..15 and is checked against cell 5.
+# --------------------------------------------------------------------------------------
+import re as _re
+
+NS = 24576                    # tag pages: n <= NS, one integer per page
+NH = 69206016
+LO2 = 693147180559940000000000000000      # Task875e:224
+HI2 = 693147180559950000000000000000      # Task875e:225
+TWO72, TWO71, TWO43 = 1 << 72, 1 << 71, 1 << 43
+
+def _load_tabs(src_path=os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     "src", "Task875e5842896d193009aad8d8.lean")):
+    txt = open(src_path, encoding="utf-8").read()
+    lo = int(_re.search(r"def tabLo2 : .*?0x([0-9a-f]+)", txt).group(1), 16)
+    hi = int(_re.search(r"def tabHi2 : .*?0x([0-9a-f]+)", txt).group(1), 16)
+    return lo, hi
+
+_TAB_LO2, _TAB_HI2 = (None, None)
+
+def _tabs():
+    global _TAB_LO2, _TAB_HI2
+    if _TAB_LO2 is None:
+        _TAB_LO2, _TAB_HI2 = _load_tabs()
+    return _TAB_LO2, _TAB_HI2
+
+def raw2(n: int):
+    """Task875e:237 raw2 (14-digit lo2/hi2, the sharper 2^24*log table)."""
+    b = max(0, n.bit_length() - 1 - 5); d = 1 << b; m = n // d; t = n % d
+    idx = max(0, m - 32); tlo, thi = _tabs()
+    return (b * LO2 + table_entry(tlo, idx) + log_inc_lo(m * d, t),
+            b * HI2 + table_entry(thi, idx) + log_inc_hi(m * d, t))
+
+def base72(n: int) -> int:
+    """Task875e:242: lower value of 2^72*log n moved up by 2^43."""
+    return TWO72 * raw2(n)[0] // D + TWO43
+
+def lin72(n): return TWO72 // n
+def quad71(n):
+    nn = n * n
+    return (TWO71 + nn - 1) // nn
+
+def phase(n0, u): return base72(n0) + lin72(n0) * u - quad71(n0) * u * u
+
+def page_len(n):
+    if n <= NS: return 1
+    if n <= NH: return 24 << ((n - 1) // NS).bit_length() - 1
+    return 98304
+
+def page_start(n):
+    L = page_len(n); return 1 + L * ((n - 1) // L)
+
+def tg(n):
+    """THE TAG FUNCTION, Task875e:262: tg n - 1/32 <= 2^24 log n < tg n + 1 (385 <= n < 2^31)."""
+    return phase(page_start(n), n - page_start(n)) >> 48
+
+# ---- leaves of the bank tree: (integer range), base = pred (tg firstInteger) ----
+def leaf_unit(kind, idx):
+    if kind == "rowLeaf":       # row rho: integers (192 rho, 192 rho + 192]
+        lo = 192 * idx; hi = lo + 192; expr = f"(tree rowLeaf 0 {idx})"
+    elif kind == "leafS":       # leafS i q: 24*2^i integers  (unit = tree (leafS i) 6 q)
+        raise NotImplementedError("leafS/blockL/leafW unit geometry: see SPEC 4.4")
+    else:
+        raise NotImplementedError(kind)
+    return dict(kind=kind, idx=idx, lo=lo, hi=hi, base=tg(lo + 1) - 1, expr=expr)
+
+def rough_atoms(lo, hi):
+    """562-rough integers in (lo, hi] (for the small ranges of a cell that is cheap)."""
+    out = []
+    for n in range(max(2, lo + 1), hi + 1):
+        if all(n % p for p in PRIMES_562 if p <= n):
+            out.append(n)
+    return out
+
+def unit_digits(u):
+    d = 0
+    for a in rough_atoms(u["lo"], u["hi"]):
+        d += 1 << (16 * (tg(a) - u["base"]))
+    return d
+
+def join_units(units):
+    """Join consecutive leaf histograms; the *expression* is right-nested
+    `jn u0 (jn u1 (jn u2 ...))` -- the shape printed by the accepted files."""
+    digits, base, lo = units[0]["digits"], units[0]["base"], units[0]["lo"]
+    for u in units[1:]:
+        digits = digits + (u["digits"] << (16 * (u["base"] - base)))
+    expr = units[-1]["expr"]
+    for u in reversed(units[:-1]):
+        expr = f'(jn {u["expr"]} {expr})'
+    return dict(kind="jn", lo=lo, hi=units[-1]["hi"], base=base, digits=digits, expr=expr)
+
+# ---- cut rule (reversed): greedy parts of consecutive leaves with hi/lo <= R ----
+RATIO = 1.4995
+
+def plan_parts(units, ratio=RATIO):
+    parts, i = [], 0
+    while i < len(units):
+        lo = units[i]["lo"] + 1; j = i
+        while j + 1 < len(units) and units[j + 1]["hi"] / lo <= ratio:
+            j += 1
+        parts.append(units[i:j + 1]); i = j + 1
+    return parts
+
+# ---- exact port of bankPart and its friends (Task875e:657-700) ----
+def qs(x, s, a, n): return (x >> (s * a)) & ((1 << (s * n)) - 1)
+def low_mask(n): return (1 << n) - 1
+
+def cut_seg(x, base, t, ln):
+    if base <= t: return (x >> (16 * (t - base))) & low_mask(16 * ln)
+    return (x & low_mask(16 * (t + ln - base))) << (16 * (base - t))
+
+def ov_f(b, h, X, c): return sum(qs(X, 16, j * h, h) << (b * j) for j in range(c))
+
+def unf_s(Y, H, f, pat):
+    A = Y & ((pat << (16 * H)) // 65535)
+    return A + ((Y - A) << ((16 * H) - f))
+
+def unf_o(c, h, O):
+    if c == 16: return unf_s(unf_s(unf_s(unf_s(O, h, 1, 21845), 2 * h, 2, 13107), 4 * h, 4, 3855), 8 * h, 8, 255)
+    if c == 8:  return unf_s(unf_s(unf_s(O, h, 2, 13107), 2 * h, 4, 3855), 4 * h, 8, 255)
+    if c == 4:  return unf_s(unf_s(O, h, 4, 3855), 2 * h, 8, 255)
+    if c == 2:  return unf_s(O, h, 8, 255)
+    return O
+
+def part_o(l, h): return l & low_mask(16 * h)
+def part_c(l, h): return (l >> (16 * h)) & 65535
+
+def bank_part(J, base, a, n, cin, c, h, dl, dh, ok):
+    X = cut_seg(J, base, a, n) + cin
+    cy = qs(J, 16, a + n - base, 1)
+    L = ov_f(16 // c, h, X, c) + ((65536 + cy) << (16 * h))
+    cond = (ok and (not dl or (J & low_mask(16 * (a - base))) == 0)
+            and (not dh or (J >> (16 * ((a + n + 1) - base))) == 0)
+            and unf_o(c, h, part_o(L, h)) == X and part_c(L, h) == cy)
+    return (L if cond else 0), cy
+
+def emit_catp(leaf_exprs, ns, lo=0, hi=None):
+    """catP tree of a part list; split at floor(k/2) (the shape in the accepted files)."""
+    if hi is None: hi = len(leaf_exprs)
+    if hi - lo == 1: return leaf_exprs[lo]
+    mid = (lo + hi) // 2
+    return "(catP %s %s %d)" % (emit_catp(leaf_exprs, ns, lo, mid),
+                                emit_catp(leaf_exprs, ns, mid, hi), 16 * sum(ns[lo:mid]))
+
+def cell5(TA=106235180, CW=21247036):
+    """Generate the 10 source lines of Task875e cell 5 (`pc5`).  Returns list[str]."""
+    units = [leaf_unit("rowLeaf", r) for r in range(2, 11)]
+    for u in units: u["digits"] = unit_digits(u)
+    parts = plan_parts(units)
+    a = [TA]
+    for p in parts[1:]:
+        a.append(tg(p[0]["lo"] + 1) - 1)
+    end = TA + CW
+    n = [a[i + 1] - a[i] for i in range(len(a) - 1)] + [end - a[-1]]
+    js = [join_units(p) for p in parts]
+    cinx, lines = ["0"], []
+    for i in range(1, len(parts)):
+        cinx.append("(partC bp5_%d.val %d)" % (i - 1, -(-n[i - 1] // 16)))
+    for i, ni in enumerate(n):
+        c, h = 16, -(-ni // 16)
+        dl = "false" if i == 0 else "true"
+        if i == len(parts) - 1:
+            dh, ok = "false", "(Nat.ble (Nat.succ %d) (tg (Nat.succ %d)))" % (end, js[i]["hi"])
+        else:
+            dh, ok = "true", "true"
+            if i == 0 and js[0]["lo"] - 1 >= 385:
+                ok = "(Nat.blt (Nat.succ (tg %d)) %d)" % (js[0]["lo"] - 1, TA)
+        lines.append("noncomputable def bp5_%d := natK (bankPart %s %d %d %s %d %d %s %s %s)"
+                     % (i, js[i]["expr"], a[i], ni, cinx[i], c, h, dl, dh, ok))
+    ue = ["(unfO 16 %d (partO bp5_%d.val %d))" % (-(-ni // 16), i, -(-ni // 16))
+          for i, ni in enumerate(n)]
+    ch = -(-CW // 16)
+    lines.append("/-- cell 5 of the bank from its parts: the digits of the tags `[106235180, 127482216)` -/")
+    lines.append("noncomputable def pc5 : ℕ := " + emit_catp(ue, n))
+    lines.append("noncomputable def pck5 := natK (foldLit 16 %d pc5)" % ch)
+    lines.append("/-- cell 5 of the bank, read from one folded literal -/")
+    lines.append("noncomputable def pcv5 : ℕ := unfO 16 %d (partO pck5.val %d)" % (ch, ch))
+    return lines, a, n, js
+
+def validate_bank():
+    """Byte-compare the generated cell 5 with Task875e lines 1075-1084, then
+    decode every part and compare with the true histogram of the cell (21,247,036 digits)."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src",
+                       "Task875e5842896d193009aad8d8.lean")
+    lines, a, n, js = cell5()
+    actual = open(src, encoding="utf-8").read().split("\n")[1074:1085]
+    ok = True
+    for gen_line, act in zip(lines, actual):
+        same = gen_line == act
+        ok &= same
+        print(("OK  " if same else "DIFF") + " | " + gen_line[:110])
+        if not same: print("     actual | " + act[:110])
+    print("cell5 source lines byte-exact:", "YES" if ok else "NO")
+    TA, CW = 106235180, 21247036
+    Hb = bytearray(2 * CW)
+    for m in rough_atoms(1, 2600):
+        t = tg(m)
+        if TA <= t < TA + CW:
+            k = t - TA
+            Hb[2 * k:2 * k + 2] = (int.from_bytes(Hb[2 * k:2 * k + 2], "little") + 1).to_bytes(2, "little")
+    prev = None
+    for i, (j, ni) in enumerate(zip(js, n)):
+        c, h = 16, -(-ni // 16)
+        cl = 0 if i == 0 else part_c(prev[0], prev[1])
+        dl = (i != 0); dh = not (i == len(js) - 1); goodc = True
+        if i == 0: goodc = (j["lo"] - 1 < 385) or ((tg(j["lo"] - 1) + 1) < a[0])
+        if i == len(js) - 1: goodc = (TA + CW + 1) <= tg(j["hi"] + 1)
+        L, cy = bank_part(j["digits"], j["base"], a[i], ni, cl, c, h, dl, dh, goodc)
+        ok &= (L != 0)
+        X = unf_o(c, h, part_o(L, h)) & low_mask(16 * ni)
+        got = X.to_bytes(2 * ni, "little")
+        exp = Hb[2 * (a[i] - TA): 2 * (a[i] - TA + ni)]
+        same = got == exp
+        ok &= same
+        print(f"  part{i}: digits {'OK' if same else 'MISMATCH'} (n={ni}, cy={cy})")
+        prev = (L, h)
+    print("cell5 digits vs true bank histogram:", "ALL MATCH" if ok else "FAIL")
+    return ok
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "validate"
     if cmd == "validate":
         sys.exit(0 if all(validate(k) for k in ("875e", "Psi14")) else 1)
+    if cmd == "bank":
+        sys.exit(0 if validate_bank() else 1)
     if cmd == "plan":
         plan_interval(float(sys.argv[2]), float(sys.argv[3]))
     else:
