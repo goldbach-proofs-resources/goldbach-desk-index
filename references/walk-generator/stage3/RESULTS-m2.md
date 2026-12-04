@@ -201,3 +201,44 @@ Cell 13 (the last cell, integers 8.68e8 .. 1.794e9): the chain module `walk_spli
 20.1-20.8 GB (peak RSS 7.64-7.86 GB).  Even the smallest 2-part slice of cell 13 exceeds the
 box's swap budget, so cell 13 is a **>16 GB-machine** item (the six generated cell-13 modules
 `walk_split13_m0..m4` and `walk_split13_asm` are left ready, self-checked).
+
+## 10. M4a (rows data) — DONE, fully cross-checked (2026-12-05 00:40Z)
+
+`stage3/m4data.py` -> `bins_smalltier.u8` (3179 slots) + `rows_smalltier.json`.
+* all 3179 slots' bins match the **complete** `.cache/r7/bins` shard set (shard 7 appeared
+  during the run) — 0 mismatches, interleaved mapping `slot s+8k = full_<s>.bin block k`;
+* `t1 ∈ [277,899, 278,503]` (sum 884,375,880), `t2 ∈ [4,552,013,811, 4,563,521,080]`;
+* 50 records from the accepted predecessor state, end state at B:
+  `l = 59,882,245,508,641,174,004`, `h = 59,882,246,323,597,189,973`;
+* exact key window read by the walk: `[463,571,656, 463,738,600]` (span 166,944, margins
+  exactly 1 against the file's `K0 = 463,571,655`, `K1 = 463,738,601`); needed **pages
+  1466..1486**, i.e. **groups 45, 46** only.
+
+Plan/section feasibility and the M4c cost estimate: `stage3/M4-FEASIBILITY.md`.
+
+## 11. cell 13 single-part attempt — STOPPED (16 GB item), M4c blocked (2026-12-05 01:12Z)
+
+The lead approved one attempt with *single-part* modules of cell 13 (parts 0..2 of the maxd=2e6
+partition, 0.110/0.123/0.138e9 integers).  `walk_split13p_m0` (part 0 alone, 0.110e9 integers,
+tags [345.3M, 349.4M)) was killed by the watchdog after **74 s at swap 20,755 MB** (peak RSS
+7.58 GB) — same failure mode as the two earlier 2-part attempts.  So **even a single part of
+cell 13 is beyond this box**; per the lead's rule the cell-13 work stops here and M4c is marked
+a **>= 16 GB machine** item.
+
+Consequence for M4c: `PlanOK` needs the sum window `[451,582,883, 463,879,603)` and with
+`U0 = TA = 4·CW` the first left piece forces `b >= 357,624,807`, i.e. bank tags 345.3M..357.5M —
+exactly cell 13's data.  **M4c cannot be assembled without a 16 GB machine.**  What remains
+valuable and machine-independent: the M4b plan synthesis (pure Python) and the product-layer
+prototype (green: 49 s / 6.69 GB / swap 5.68 GB).
+
+### M4b forced cuts (computed from `CfgOK`, all with `CW = 26,563,699`)
+
+* `w2 : KS+WN <= 2·TM` => **TM >= 231,939,802** => TM ∈ {9·CW = 239,073,291, 10·CW, ...};
+* `w3 : KS+WN <= 2·TP+TA` => **TP >= 178,812,404**; `sAA..sCC` give `2·(third) <= NM <= 67,108,864`
+  => each third <= 33,554,432 => `TP - TA <= 100,663,296` => **TP <= 206,818,092**;
+  the only cell boundary in `[178.8M, 206.8M]` is **TP = 7·CW = 185,945,893**, and the thirds of
+  `[TA, TP]` are exactly the cells 4, 5, 6 (`HP1 = 5·CW`, `HP2 = 6·CW`);
+* `u4 : KS+WN <= UQ+2·TA` => **UQ >= 251,370,011** (pair-sum domain), and the quads' thirds of
+  `[TA, TQ)` are `HQ1 ~ 119.16M`, `HQ2 ~ 132.07M` (TQ = 144,971,967);
+* the certificate constraint from the prototype (`#left atoms × max right digit < 4096`) applies
+  to every plan entry and must be checked on the chosen slices.

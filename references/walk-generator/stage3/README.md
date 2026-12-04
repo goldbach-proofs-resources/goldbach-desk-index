@@ -158,3 +158,44 @@ bank digits, all recomputed by the kernel.
 the watchdog; two attempts both breached the 20 GB swap budget. It is a **≥16 GB RAM** item. Its six
 files (`walk_split13_m0..m4`, `_asm`) are generated, pass the data self-check, and are listed in
 `ROADMAP.md §2.5` with the exact compile order.
+
+## M4 (2026-12-05 01:15): the product layer is affordable; the last cell is the hard 16 GB boundary
+
+Two measurements settled what M4c needs.
+
+**A single product prototype passes.** `walk_m4_proto.lean` (81 lines) builds the real worst-case
+shape — left = cell 5 digits (CW = 26,563,699 digits, ~563 atoms), right = cell 11 ++ `WN` digits of
+cell 12 (CW+WN = 38.8M digits) — evaluates `pwin mhi msel left right CW 0 WN 1` on `[KS, KS+WN)`,
+and `1 ≤ m4prod` passes by `decide +kernel`:
+
+```
+EXIT=0   49 s   PEAK_RSS 6,685,432 KB (6.69 GB)   PEAK_SWAP 5,683 MB   (available 8255)
+```
+
+So the 13 products cost about 3–5 minutes of kernel time together; the product literal layer is not
+the obstacle.
+
+**Cell 13 is.** `PlanOK` requires the sum window `[451,582,883, 463,879,603)` to be covered, and
+`U0 = TA = 4·CW` forces `b ≥ 357,624,807`; the compiled bank only reaches `13·CW = 345,328,087`, so
+M4c needs cell 13's tags `345.3M … 357.5M`. A single part of cell 13 (`maxd = 2e6` partition,
+0.110e9 integers) was attempted on its own and was killed by the watchdog after 74 s:
+
+```
+WATCHDOG_KILL avail=420   swap_used=20756 MB   ELAPSED=74 s   PEAK_RSS 7.58 GB
+```
+
+So even one part of the last cell exceeds this machine's swap budget: **cell 13 (and therefore M4c's
+assembly) is a ≥16 GB RAM item**, joining the pre-split B1b/B2 files in the "big machine" list.
+
+**Two M4 constraints found by the prototype.**
+1. The certificate forces the left slice to be sparse: with cell 6 (~2.2e3 atoms) as the left piece,
+   the product digits exceed 2^12 and `m4prod = 0`; with cell 5 (~560 atoms) it passes. Every plan
+   entry must satisfy `#left_atoms × max_right_digit < 4096`.
+2. The `CfgOK` cut points are nearly forced: `w2` gives `TM ≥ 231,939,802` (so `TM = 9·CW =
+   239,073,291`), `w3` gives `178,812,404 ≤ TP ≤ 206,818,092` (the only cell boundary being
+   `TP = 7·CW = 185,945,893`, whose thirds `[TA,TP]` are exactly cells 4/5/6), and `u4` gives
+   `UQ ≥ 251,370,011`.
+
+**Remaining work.** M4b (plan/grid/section/page data, pure Python) is being produced; M4c's assembly
+is the ≥16 GB item. The complete "what this box can do / what needs 16 GB / what needs the cut
+channel" split will be published as `WORK-BOUNDARY.md`.
