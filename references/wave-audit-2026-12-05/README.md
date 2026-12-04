@@ -50,7 +50,8 @@ relative to that baseline (policy-permitted; `Main`'s footprint is the standard 
   * `n ≤ 10^12` → `route1plus_tail_five LFunction_ne_zero_of_half_lt_re …`, i.e. the **GRH theorem**
     `DirichletLNonvanishingRightOfHalf` from `GRHSource/Main.lean` (`:= New.grh`);
   * `n > 10^12` → `Conjectures.Cuts.Task0d2e6d8fd3e18d583d02444d …`, a task-carried large-`n`
-    bound.
+    bound (verified: `proved=true`, statement `3 ≤ x1 ≤ 10`, `x3 > 10^12`, same `x/(840 log x)`),
+    so the two cases together cover the whole tail.
 
   So below `10^12` the "certificate" rests on GRH; the kernel-checked tiles and the frozen tail
   cover the remaining range. Formally this is fine (GRH is a theorem in this repository), but the
