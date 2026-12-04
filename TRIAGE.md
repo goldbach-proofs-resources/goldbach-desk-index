@@ -136,3 +136,20 @@ this interval, by any method"). That is the same error as the one recorded in
 problem. The check that would have caught it: for every "unreachable" verdict, ask **which
 single component made it unreachable**, then ask whether that component is the *only* way to
 satisfy the task.
+
+## UPDATE 2026-12-04 — the rough-fifth family is Goldbach-strength (machine-checked)
+
+The ten free `rough-fifth-parity` cuts (≈24k points) are **not** finite counting exercises. The
+already-proved `Conjectures.Goldbach.RoughFifthBridge` gives the exact identity
+`2·Cprime = |Cand| − lamSum − 2·|Ck 3|`, so bounding the three-factor candidates at `0.19|C|` (or
+`0.3|C|`) together with a weak parity budget forces a positive number of genuine Goldbach
+representations. The implication is now a compiled module,
+`Conjectures.Goldbach.RoughFifthParityBudget` (`EXIT=0`, axioms only `propext/choice/Quot.sound`,
+recompiled independently), with `goldbach_of_task_shape` usable as an acceptance test.
+
+There is no Ω=3 upper-bound sieve in `Conjectures/`, in the `Main` closure, or in the whitelist; the
+proved Ω=4 bound works only because its leftover needs no prime structure. Closing any of these
+tasks therefore needs a new two-dimensional upper-bound sieve (5–10k lines, ≥1–2 weeks) or Goldbach
+itself. Do not budget them as "a few hundred lines".
+
+Full write-up, numbers and certificate: [`references/rough-fifth/`](references/rough-fifth/README.md).

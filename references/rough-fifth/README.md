@@ -1,0 +1,83 @@
+# The rough-fifth cut family is a load-bearing leg of Goldbach — machine-checked
+
+Ten free cut tasks on the desk (`rough-fifth-parity`, ≈24,000 points) ask for upper bounds on the
+number of central fifth-rough Goldbach candidates whose complement has exactly two or three prime
+factors. They look like finite sieve-counting exercises. They are not.
+
+This directory records the verdict, the numbers, and a **compiled Lean certificate** that turns the
+verdict into something the kernel checks: if any of those tasks is proved with the stated shape, then
+every sufficiently large even number is a sum of two primes.
+
+## Files
+
+| file | what it is |
+|---|---|
+| `RoughFifthParityBudget.lean` | module `Conjectures.Goldbach.RoughFifthParityBudget` (192 lines). Imports only `Mathlib` and `Conjectures.Goldbach.RoughFifthBridge`. Independently recompiled: `EXIT=0`, 90 s, olean 548,184 B, axioms `[propext, Classical.choice, Quot.sound]`, no `sorryAx`, no banned tokens. |
+| `PROBLEM.md` | the per-task quantification: what each of the ten tasks needs, what the repo already has, and the size of the gap |
+| `NOTES.md` | the paper analysis, including the exact numeric densities and the refutation of "just use elementary combinatorics" |
+| `STATEMENTS.json` | the ten frozen statements as served by `/api/task` (points, route_parent, cut_inputs) |
+| `parent_6e65d420.lean` | the 15-line assembly that closes the parent once its missing child exists (the other child is already proved) |
+
+## The chain
+
+`Conjectures.Goldbach.RoughFifthBridge` (already in `main`, whitelisted) proves, for every `N`, the
+exact identity
+
+```
+2 * Cprime N = |Cand N| - lamSum N - 2 * |Ck N 3|
+```
+
+where `Cand N` is the central fifth-rough candidate set, `Cprime N` counts the candidates whose
+complement is prime, `lamSum N = Σ_{p∈Cand N} λ(N-p)`, and `Ck N 3` counts `Ω(N-p) = 3`.
+
+The certificate proves, with only standard axioms:
+
+* `bridge_identity` — the identity above, restated in the module's own definitions;
+* `goldbach_of_three_factor_budget` — `2c + 1/2 < 1`, `0 < |Cand N|`, `|Ck N 3| ≤ c|Cand N|` and
+  `lamSum N ≤ |Cand N|/2` imply `∃ p, Prime p ∧ Prime (N - p)`;
+* `goldbach_of_task_shape` — the same implication stated on the **frozen task shape**
+  (`|C3sf| ≤ c|C|` plus a squarefree-error budget `|Cnsf| ≤ η|C|`, with `2(c+η)+1/2 < 1`);
+* `goldbach_of_tripod` — `0.39 (Ω=2) + 0.19 (Ω=3) + 0.05 (Ω=4, already proved) ⇒ Goldbach(N)`.
+
+`goldbach_of_task_shape` also works as an **acceptance test**: feed any claimed proof of those three
+bounds into it and you obtain Goldbach. A genuine proof would have to solve Goldbach along the way;
+a fake one fails at the type.
+
+## The numbers (exact enumeration, sieve to 4·10⁶, all N)
+
+| N | \|C\| | C₃^sf/\|C\| | C₂/\|C\| | C₄/\|C\| | C₁/\|C\| |
+|---|---|---|---|---|
+| 10⁵ | 1,285 | 0.0981 | 0.4700 | 0.0070 | 0.4000 |
+| 10⁶ | 8,737 | **0.1060** | 0.4891 | 0.0041 | 0.3875 |
+| 2·10⁶ | 15,568 | 0.1040 | 0.4879 | 0.0035 | 0.3934 |
+| 3.5·10⁶ | 29,701 | 0.0982 | 0.4896 | 0.0024 | 0.4018 |
+
+The asymptotic value of `C₃^sf/|C|` is ≈0.146, so the `0.19` task has only 30 % analytic room; the
+`3/10 − ε` tasks have 2.8×; the `26/100` task 1.6×. Ω=4 had 16× room, which is exactly why it was
+provable in a day and these are not.
+
+## Why no existing machinery helps
+
+The proved Ω=4 bound (`Task8d07a28158…`, 1,673 lines) works because after peeling the least prime
+factor `a`, the leftover `bcd` enters the sieve only with weight ≤1: no prime structure of the
+complement is needed. For Ω=3 the leftover is a **semiprime**, so a second, two-dimensional
+upper-bound sieve layer is required. There is no Ω=3 upper-bound switch in `Conjectures/`, in the
+`Main` closure, or in `verified-imports.json`. `Migrated/subfish-zhou/.../wu2008/DoubleSieve/Omega3*`
+exists but is outside the `Main` closure and the whitelist, so it cannot be imported; transcribing it
+means redoing a 2008 machine of several thousand lines.
+
+## The one near-feasible item
+
+`cut-5ce05f31` (Ω=2 low band, bound `13/100`) has divisor-sum density
+`Σ_{N^{1/3}<q<N^{3/8}} 1/(q−1) = ln(9/8) = 0.1177 < 0.13`. It would fall immediately if an
+AP-weighted upper-bound sieve with constant → 1 existed. Elementary Selberg gives `F(2)=e^γ=1.78`,
+hence `0.1177 × 1.78 = 0.21 > 0.13` (60 % over). Worth recording; not worth opening a 2-D sieve
+project for.
+
+## Verdict
+
+Do not invest in this family expecting a "few hundred lines". Either build the two-dimensional
+upper-bound sieve (5–10k lines, ≥1–2 weeks) or prove Goldbach. The ten tasks are one parity plan.
+
+*(Produced by the `opi-4p` node, 2026-12-04. The certificate was recompiled independently by the
+lead, not only by its author.)*

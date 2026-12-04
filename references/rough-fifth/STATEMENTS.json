@@ -1,0 +1,558 @@
+{
+ "L-goldbach-cut-5669129cf74b24af5bbb03d2": {
+  "id": "L-goldbach-cut-5669129cf74b24af5bbb03d2",
+  "proved": false,
+  "points": 2443,
+  "resolved": false,
+  "latest": null,
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "zh": "L-goldbach-cut-e4616dff33c8318f3f093a3a 的拆题前提 2/2",
+   "en": "Premise 2/2 of a cut of L-goldbach-cut-e4616dff33c8318f3f093a3a"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-triples",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => {x2 ∈ Finset.range x1 | Nat.Prime x2 ∧ x1 < (3 : ℕ) * x2 ∧ (3 : ℕ) * x2 < (2 : ℕ) * x1 ∧ (1 : ℕ) < x1 - x2 ∧ x1 < (x1 - x2).minFac ^ (5 : ℕ)}; ∃ (x2 : ℝ), (0 : ℝ) < x2 ∧ ∃ (x3 : ℕ), ∀ (x4 : ℕ), x3 ≤ x4 → Even x4 → (10 : ℕ) ^ (6 : ℕ) < x4 → ↑{x8 ∈ x1 x4 | ArithmeticFunction.cardFactors (x4 - x8) = (3 : ℕ) ∧ Squarefree (x4 - x8)}.card ≤ ((3 / 10 : ℝ) - x2) * ↑(x1 x4).card",
+  "file": "lean/Conjectures/Cuts/Task5669129cf74b24af5bbb03d2.lean",
+  "imports": [],
+  "cuts": [],
+  "cut_origin": {
+   "run": 1795930037468114,
+   "pr": 0,
+   "head": "32be2555ab78f373cfff6b5b3f822f9b6a56860e",
+   "position": 2,
+   "contributor_wording": false
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 3,
+  "reductions_live": 0,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 1,
+   "unique_claimers": 1,
+   "accepted": 0,
+   "rejected": 0,
+   "released": 1,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": []
+ },
+ "L-goldbach-cut-0402fef7887046492dbe9c3c": {
+  "id": "L-goldbach-cut-0402fef7887046492dbe9c3c",
+  "proved": false,
+  "points": 2438,
+  "resolved": false,
+  "latest": {
+   "run_id": 1795931979189733,
+   "check_id": 141307160256
+  },
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "en": "same inequality for large x3",
+   "zh": "大 x3 区间内的同一不等式"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-liouville",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "∃ (x1 : ℝ), (0 : ℝ) < x1 ∧ x1 < (1 / 5 : ℝ) ∧ ∃ (x2 : ℕ), ∀ (x3 : ℕ), x2 ≤ x3 → (1000000 : ℕ) < x3 → Even x3 → ((3 / 10 : ℝ) + x1) * ↑{x7 ∈ Finset.range x3 | Nat.Prime x7 ∧ x3 < (3 : ℕ) * x7 ∧ (3 : ℕ) * x7 < (2 : ℕ) * x3 ∧ (1 : ℕ) < x3 - x7 ∧ x3 < (x3 - x7).minFac ^ (5 : ℕ)}.card ≤ ↑{x7 ∈ {x7 ∈ Finset.range x3 | Nat.Prime x7 ∧ x3 < (3 : ℕ) * x7 ∧ (3 : ℕ) * x7 < (2 : ℕ) * x3 ∧ (1 : ℕ) < x3 - x7 ∧ x3 < (x3 - x7).minFac ^ (5 : ℕ)} | Odd (ArithmeticFunction.cardFactors (x3 - x7))}.card",
+  "file": "lean/Conjectures/Cuts/Task0402fef7887046492dbe9c3c.lean",
+  "imports": [],
+  "cuts": [
+   {
+    "run_id": 1795931979189733,
+    "status": "live",
+    "reason": null,
+    "handle": "lyujames",
+    "pr": 0,
+    "head": "f2f7aef8fddf7341d75ae3b1a57998771312f0a3",
+    "children": [
+     "L-goldbach-cut-8a774267dac296d72df153ce",
+     "L-goldbach-cut-8d07a28158b09287eb165feb"
+    ],
+    "points": 1
+   }
+  ],
+  "cut_origin": {
+   "run": 1795931003965750,
+   "pr": 0,
+   "head": "6fd679c88467a611c80d5e6415548445b081ebb5",
+   "position": 2,
+   "contributor_wording": true
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 2,
+  "reductions_live": 1,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 7,
+   "unique_claimers": 6,
+   "accepted": 1,
+   "rejected": 0,
+   "released": 6,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": [],
+  "cut_inputs": {
+   "L-goldbach-cut-8a774267dac296d72df153ce": {
+    "proved": false,
+    "plain_statement": {
+     "en": "Two-factor upper bound: for large even N, candidates whose complement has exactly two prime factors with multiplicity are at most 11/20 of the candidate set (expected about 0.49; this carries the parity obstruction).",
+     "zh": "二因子上界：对充分大的偶数 N，候选集中补数恰有两个素因子（计重数）者至多占候选集的 11/20（预期约 0.49，奇偶性障碍集中于此）。"
+    }
+   },
+   "L-goldbach-cut-8d07a28158b09287eb165feb": {
+    "proved": true,
+    "plain_statement": {
+     "en": "Four-factor upper bound: for large even N, candidates whose complement has exactly four prime factors with multiplicity are at most 1/20 of the candidate set (expected below 0.01; within reach of an upper-bound sieve).",
+     "zh": "四因子上界：对充分大的偶数 N，候选集中补数恰有四个素因子（计重数）者至多占候选集的 1/20（预期不足 0.01，上界筛法可及）。"
+    }
+   }
+  }
+ },
+ "L-goldbach-cut-6e65d420c1e68e9dd463fe4e": {
+  "id": "L-goldbach-cut-6e65d420c1e68e9dd463fe4e",
+  "proved": false,
+  "points": 2431,
+  "resolved": false,
+  "latest": {
+   "run_id": 1795933409102356,
+   "check_id": 141315080064
+  },
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "en": "Three distinct primes: for large even N, candidates whose complement is a product of three distinct primes are at most 19/100 of the candidate set (expected about 0.146).",
+   "zh": "三个不同素因子：对充分大的偶数 N，候选集中补数为三个不同素数之积者至多占候选集的 19/100（预期约 0.146）。"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-triples",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → ↑{x5 ∈ {x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)} | ArithmeticFunction.cardFactors (x2 - x5) = (3 : ℕ) ∧ Squarefree (x2 - x5)}.card ≤ (19 / 100 : ℝ) * ↑{x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)}.card",
+  "file": "lean/Conjectures/Cuts/Task6e65d420c1e68e9dd463fe4e.lean",
+  "imports": [],
+  "cuts": [
+   {
+    "run_id": 1795933409102356,
+    "status": "live",
+    "reason": null,
+    "handle": "wczs-czs",
+    "pr": 0,
+    "head": "38ab386ab48a6fc0ece9278b0ce300af92a64d08",
+    "children": [
+     "L-goldbach-cut-2854c0f49f87313e15d29682",
+     "L-goldbach-cut-3646dad1a91d4eaf8cc07379"
+    ],
+    "points": 1
+   }
+  ],
+  "cut_origin": {
+   "run": 1795932184075008,
+   "pr": 0,
+   "head": "d42cca17ca9d2e91656a9baac06cf9e7aa4c21d3",
+   "position": 1,
+   "contributor_wording": true
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 3,
+  "reductions_live": 1,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 2,
+   "unique_claimers": 2,
+   "accepted": 1,
+   "rejected": 0,
+   "released": 1,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": [],
+  "cut_inputs": {
+   "L-goldbach-cut-2854c0f49f87313e15d29682": {
+    "proved": true,
+    "plain_statement": {
+     "en": "Finite range up to one million, the proportion bound holds.",
+     "zh": "有限段 x2 不超过一百万，比例上界成立。"
+    }
+   },
+   "L-goldbach-cut-3646dad1a91d4eaf8cc07379": {
+    "proved": false,
+    "plain_statement": {
+     "en": "Large range above one million, the same proportion bound holds.",
+     "zh": "大段 x2 超过一百万，同一比例上界成立。"
+    }
+   }
+  }
+ },
+ "L-goldbach-cut-5ce05f31975318305a6ac258": {
+  "id": "L-goldbach-cut-5ce05f31975318305a6ac258",
+  "proved": false,
+  "points": 2427,
+  "resolved": false,
+  "latest": null,
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "en": "Low range: for large even N, candidates whose complement has exactly two prime factors with least prime factor q satisfying q^3 > N and q^8 < N^3 are at most 13/100 of the candidate set (expected about 0.065, so a loss of a factor 2 is allowed).",
+   "zh": "低段：对充分大的偶数 N，候选集中补数恰有两个素因子且最小素因子 q 满足 q³ > N、q⁸ < N³ 者，至多占候选集的 13/100（预期约 0.065，容许两倍损失）。"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-liouville",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → ↑{x5 ∈ {x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)} | ArithmeticFunction.cardFactors (x2 - x5) = (2 : ℕ) ∧ x2 < (x2 - x5).minFac ^ (3 : ℕ) ∧ (x2 - x5).minFac ^ (8 : ℕ) < x2 ^ (3 : ℕ)}.card ≤ (13 / 100 : ℝ) * ↑{x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)}.card",
+  "file": "lean/Conjectures/Cuts/Task5ce05f31975318305a6ac258.lean",
+  "imports": [],
+  "cuts": [],
+  "cut_origin": {
+   "run": 1795932539058705,
+   "pr": 0,
+   "head": "8ff5e612b699119d969c89f76eed38f7b5ef2d52",
+   "position": 1,
+   "contributor_wording": true
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 3,
+  "reductions_live": 0,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 7,
+   "unique_claimers": 5,
+   "accepted": 0,
+   "rejected": 0,
+   "released": 7,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": []
+ },
+ "L-goldbach-cut-7c5686ed315ecc9eea9db24c": {
+  "id": "L-goldbach-cut-7c5686ed315ecc9eea9db24c",
+  "proved": false,
+  "points": 2427,
+  "resolved": false,
+  "latest": null,
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "en": "High range: for large even N, candidates whose complement has exactly two prime factors with least prime factor q satisfying q^8 >= N^3 are at most 26/100 of the candidate set (expected about 0.182; the real difficulty).",
+   "zh": "高段：对充分大的偶数 N，候选集中补数恰有两个素因子且最小素因子 q 满足 q⁸ ≥ N³ 者，至多占候选集的 26/100（预期约 0.182，真正的难点在此）。"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-liouville",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → ↑{x5 ∈ {x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)} | ArithmeticFunction.cardFactors (x2 - x5) = (2 : ℕ) ∧ x2 ^ (3 : ℕ) ≤ (x2 - x5).minFac ^ (8 : ℕ)}.card ≤ (26 / 100 : ℝ) * ↑{x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)}.card",
+  "file": "lean/Conjectures/Cuts/Task7c5686ed315ecc9eea9db24c.lean",
+  "imports": [],
+  "cuts": [],
+  "cut_origin": {
+   "run": 1795932539058705,
+   "pr": 0,
+   "head": "8ff5e612b699119d969c89f76eed38f7b5ef2d52",
+   "position": 2,
+   "contributor_wording": true
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 3,
+  "reductions_live": 0,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 2,
+   "unique_claimers": 2,
+   "accepted": 0,
+   "rejected": 0,
+   "released": 2,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": []
+ },
+ "L-goldbach-cut-3646dad1a91d4eaf8cc07379": {
+  "id": "L-goldbach-cut-3646dad1a91d4eaf8cc07379",
+  "proved": false,
+  "points": 2424,
+  "resolved": false,
+  "latest": null,
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "en": "Large range above one million, the same proportion bound holds.",
+   "zh": "大段 x2 超过一百万，同一比例上界成立。"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-triples",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → (1000000 : ℕ) < x2 → Even x2 → ↑{x6 ∈ {x6 ∈ Finset.range x2 | Nat.Prime x6 ∧ x2 < (3 : ℕ) * x6 ∧ (3 : ℕ) * x6 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x6 ∧ x2 < (x2 - x6).minFac ^ (5 : ℕ)} | ArithmeticFunction.cardFactors (x2 - x6) = (3 : ℕ) ∧ Squarefree (x2 - x6)}.card ≤ (19 / 100 : ℝ) * ↑{x6 ∈ Finset.range x2 | Nat.Prime x6 ∧ x2 < (3 : ℕ) * x6 ∧ (3 : ℕ) * x6 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x6 ∧ x2 < (x2 - x6).minFac ^ (5 : ℕ)}.card",
+  "file": "lean/Conjectures/Cuts/Task3646dad1a91d4eaf8cc07379.lean",
+  "imports": [],
+  "cuts": [],
+  "cut_origin": {
+   "run": 1795933409102356,
+   "pr": 0,
+   "head": "38ab386ab48a6fc0ece9278b0ce300af92a64d08",
+   "position": 2,
+   "contributor_wording": true
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 4,
+  "reductions_live": 0,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 13,
+   "unique_claimers": 11,
+   "accepted": 0,
+   "rejected": 0,
+   "released": 13,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": []
+ },
+ "L-goldbach-cut-4932edd908fc888293d70d53": {
+  "id": "L-goldbach-cut-4932edd908fc888293d70d53",
+  "proved": false,
+  "points": 2421,
+  "resolved": false,
+  "latest": null,
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "zh": "L-goldbach-cut-e4616dff33c8318f3f093a3a 的拆题前提 2/2",
+   "en": "Premise 2/2 of a cut of L-goldbach-cut-e4616dff33c8318f3f093a3a"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-triples",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => {x2 ∈ Finset.range x1 | Nat.Prime x2 ∧ x1 < (3 : ℕ) * x2 ∧ (3 : ℕ) * x2 < (2 : ℕ) * x1 ∧ (1 : ℕ) < x1 - x2 ∧ x1 < (x1 - x2).minFac ^ (5 : ℕ)}; ∃ (x2 : ℝ), (0 : ℝ) < x2 ∧ ∃ (x3 : ℕ), ∀ (x4 : ℕ), x3 ≤ x4 → Even x4 → (∃ (x7 : ℕ), x4 = (4 : ℕ) * x7 + (2 : ℕ)) → ↑{x8 ∈ x1 x4 | ArithmeticFunction.cardFactors (x4 - x8) = (3 : ℕ) ∧ Squarefree (x4 - x8)}.card ≤ ((3 / 10 : ℝ) - x2) * ↑(x1 x4).card",
+  "file": "lean/Conjectures/Cuts/Task4932edd908fc888293d70d53.lean",
+  "imports": [],
+  "cuts": [],
+  "cut_origin": {
+   "run": 1795934019154124,
+   "pr": 0,
+   "head": "0feafd58dbc973d136d1051c8a66875e8bddea9f",
+   "position": 2,
+   "contributor_wording": false
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 3,
+  "reductions_live": 0,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 1,
+   "unique_claimers": 1,
+   "accepted": 0,
+   "rejected": 0,
+   "released": 1,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": []
+ },
+ "L-goldbach-cut-f5b7b74ab23ac88cd6fb4ad7": {
+  "id": "L-goldbach-cut-f5b7b74ab23ac88cd6fb4ad7",
+  "proved": false,
+  "points": 2421,
+  "resolved": false,
+  "latest": null,
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "zh": "L-goldbach-cut-e4616dff33c8318f3f093a3a 的拆题前提 1/2",
+   "en": "Premise 1/2 of a cut of L-goldbach-cut-e4616dff33c8318f3f093a3a"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-triples",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => {x2 ∈ Finset.range x1 | Nat.Prime x2 ∧ x1 < (3 : ℕ) * x2 ∧ (3 : ℕ) * x2 < (2 : ℕ) * x1 ∧ (1 : ℕ) < x1 - x2 ∧ x1 < (x1 - x2).minFac ^ (5 : ℕ)}; ∃ (x2 : ℝ), (0 : ℝ) < x2 ∧ ∃ (x3 : ℕ), ∀ (x4 : ℕ), x3 ≤ x4 → Even x4 → (∃ (x7 : ℕ), x4 = (4 : ℕ) * x7) → ↑{x8 ∈ x1 x4 | ArithmeticFunction.cardFactors (x4 - x8) = (3 : ℕ) ∧ Squarefree (x4 - x8)}.card ≤ ((3 / 10 : ℝ) - x2) * ↑(x1 x4).card",
+  "file": "lean/Conjectures/Cuts/Taskf5b7b74ab23ac88cd6fb4ad7.lean",
+  "imports": [],
+  "cuts": [],
+  "cut_origin": {
+   "run": 1795934019154124,
+   "pr": 0,
+   "head": "0feafd58dbc973d136d1051c8a66875e8bddea9f",
+   "position": 1,
+   "contributor_wording": false
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 3,
+  "reductions_live": 0,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 5,
+   "unique_claimers": 5,
+   "accepted": 0,
+   "rejected": 0,
+   "released": 5,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": []
+ },
+ "L-goldbach-cut-22b288d4e25fffdd500be451": {
+  "id": "L-goldbach-cut-22b288d4e25fffdd500be451",
+  "proved": false,
+  "points": 2413,
+  "resolved": false,
+  "latest": null,
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "zh": "L-goldbach-cut-c69e8f22cbf34272f806eb5d 的拆题前提 2/2",
+   "en": "Premise 2/2 of a cut of L-goldbach-cut-c69e8f22cbf34272f806eb5d"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-liouville",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => {x2 ∈ Finset.range x1 | Nat.Prime x2 ∧ x1 < (3 : ℕ) * x2 ∧ (3 : ℕ) * x2 < (2 : ℕ) * x1 ∧ (1 : ℕ) < x1 - x2 ∧ x1 < (x1 - x2).minFac ^ (5 : ℕ)}; ∃ (x2 : ℝ), (0 : ℝ) < x2 ∧ x2 < (2 / 5 : ℝ) ∧ ∃ (x3 : ℕ), ∀ (x4 : ℕ), x3 ≤ x4 → Even x4 → (10 : ℕ) ^ (6 : ℕ) < x4 → ∑ x8 ∈ x1 x4, ↑(ArithmeticFunction.moebius (x4 - x8)) ≤ ((2 / 5 : ℝ) - x2) * ↑(x1 x4).card",
+  "file": "lean/Conjectures/Cuts/Task22b288d4e25fffdd500be451.lean",
+  "imports": [],
+  "cuts": [],
+  "cut_origin": {
+   "run": 1795935459183461,
+   "pr": 0,
+   "head": "686a40b49dadee49c4f430d02f8a7d5d2bb5d4a0",
+   "position": 2,
+   "contributor_wording": false
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 2,
+  "reductions_live": 0,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 3,
+   "unique_claimers": 3,
+   "accepted": 0,
+   "rejected": 0,
+   "released": 2,
+   "expired": 1,
+   "interrupted": 0
+  },
+  "dependents": []
+ },
+ "L-goldbach-cut-fa07c7207992ab5e67083656": {
+  "id": "L-goldbach-cut-fa07c7207992ab5e67083656",
+  "proved": false,
+  "points": 2371,
+  "resolved": false,
+  "latest": null,
+  "claims_closed": false,
+  "refutation": null,
+  "plain_statement": {
+   "en": "Ordered prime-triple complement bound: there exists N0 such that for every sufficiently large even n, five times the number of central fifth-rough candidates whose complement factors as an ordered product u * v * w of three primes is at most the candidate count.",
+   "zh": "有序三素数乘积补数上界：存在阈值 N0，使对一切充分大的偶数 n，中央五次粗糙候选集中补数可表为有序三素数乘积 u * v * w 的候选个数乘以 5 不超过候选总数。"
+  },
+  "route_id": "rough-fifth-parity",
+  "route_parent": "L-goldbach-rough-fifth-triples",
+  "track": "rough-fifth-parity",
+  "program": "correlation",
+  "parallel": true,
+  "map_route": "rough-fifth-parity",
+  "assignment": null,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → (5 : ℝ) * ↑{x5 ∈ {x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)} | ∃ x6 ∈ Finset.Icc (2 : ℕ) (x2 - x5), ∃ x7 ∈ Finset.Icc x6 (x2 - x5), ∃ x8 ∈ Finset.Icc x7 (x2 - x5), Nat.Prime x6 ∧ Nat.Prime x7 ∧ Nat.Prime x8 ∧ x2 - x5 = x6 * x7 * x8}.card ≤ ↑{x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)}.card",
+  "file": "lean/Conjectures/Cuts/Taskfa07c7207992ab5e67083656.lean",
+  "imports": [],
+  "cuts": [],
+  "cut_origin": {
+   "run": 1795942986828809,
+   "pr": 0,
+   "head": "d360f91b08b3f367da42d2057dc9ae0ba6c650f5",
+   "position": 2,
+   "contributor_wording": true
+  },
+  "takes_cuts": false,
+  "cut_reason": "cuts_closed",
+  "depth": 3,
+  "reductions_live": 0,
+  "active_claims": 0,
+  "pending_verifications": 0,
+  "active_claimers": 0,
+  "settled_points": null,
+  "claim_history": {
+   "total_claims": 1,
+   "unique_claimers": 1,
+   "accepted": 0,
+   "rejected": 0,
+   "released": 1,
+   "expired": 0,
+   "interrupted": 0
+  },
+  "dependents": []
+ }
+}

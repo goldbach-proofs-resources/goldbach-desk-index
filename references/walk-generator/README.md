@@ -64,3 +64,12 @@ So: with the cut channel reopened, `WALK-GENERATOR-SPEC.md` §7 is the recipe (3
 `[10¹²,10¹³]`, three-way top split, each leaf ≈300 KB and ≤79,552 slots, one tier handle per leaf
 set, assembly 20–60 lines reusing `lift_nat_upper`), and the remaining engineering is the bank layer.
 Without it, the band above `10¹²` stays budget-blocked no matter how good the generator is.
+
+## Stage 3 (2026-12-04): the proof scripts are generated too
+
+`stage3/` answers the next question after byte-exact literals: can the generator also emit the
+per-cell **proof scripts**, and do they denote the same numbers? M1 says yes — `walk_m1_cell5.lean`
+compiles (`EXIT=0`, 48 s, 5.37 GB), `walk_m1_verify.lean` proves by `decide +kernel` that the
+generated `bp5_i/pc5/pck5/pcv5` equal the accepted ones, and `gencell.py check` matches all
+21,247,036 decoded digits. See `stage3/README.md` for the three build quirks and the measured
+100–130 min cost of the next tier.
