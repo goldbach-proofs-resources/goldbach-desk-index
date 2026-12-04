@@ -81,3 +81,27 @@ upper-bound sieve (5–10k lines, ≥1–2 weeks) or prove Goldbach. The ten tas
 
 *(Produced by the `opi-4p` node, 2026-12-04. The certificate was recompiled independently by the
 lead, not only by its author.)*
+
+
+## Update 2026-12-04: the box machinery can carry half-prime weights — but only one layer
+
+Follow-up feasibility reading (`B-FEASIBILITY.md`) settled the question that decides whether a
+2k-line patch suffices. The answer is no, and the measurement is clean:
+
+* the box interface is *designed* for arbitrary weights — `BoundingSieve.weights` is a Mathlib field
+  (`Mathlib/NumberTheory/SelbergSieve.lean:63`), `siftedSum` sums any weight over the support
+  (`:171`), and the upper-bound theorem holds for every weight (`:216`). The half-prime switch
+  already exists in the proved `Taske724…` module (`TSw_alpha`/`TSw_beta`/`TSw_sieve`, lines
+  13577/13581/13744). So "same sieve, different weight" is supported.
+* but the assembled bound needs `massConst < θ·log(29/20) = 0.3716·θ`; the proved Ω=4 case uses
+  `massConst = 9/500 = 0.018` against a budget of `0.0186`, i.e. only 3.2 % slack. Measuring the
+  half-prime layer with the source definitions gives **0.29** (vs 0.005 for the triple layer, a
+  factor ≈58, consistent with the observed `C₃/C₄ ≈ 49`).
+* hence a single-layer swap yields `C₃ ≤ 0.78|C|` (worthless), and even pushing the lower-sieve
+  amplitude to its optimum leaves `0.21|C|` — 1.4× short of the `0.30` target and 4.1× short of
+  `0.19`. That 1.4–4× is exactly what a second sieve layer buys.
+
+So the platform's phrase "the two-dimensional upper-bound sieve" is a real mathematical requirement,
+not a formality. A genuine second layer is 5–8k lines (two-level box distribution ≈800, second
+chamber count 1.5–2.5k, copies ≈400, assembly ≈300) and carries a real risk: the second-layer mass
+slack would have to be <1.4×, where the Ω=4 layer used 3.6×.

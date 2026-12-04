@@ -81,8 +81,43 @@
 (a) 用 §3 的表 **碰运气**：只做那些"前提已证、只差装配"的父题（要我列全 5022 条 gaps 里所有 `proved` 组合的装配机会，可以再做一轮，1 小时）；
 (b) 或者**一次投入把二维上界筛模块建出来** —— 它同时是 rough-fifth Ω=3（3×2.4k）、`f75e3abab42a3088dd3b7aa6`（2393）、`8a774267`（2444，二因子 11/20）的缺口，一次建成解锁 ≥10k 分。这是唯一"投入一次、收益面广"的选项。
 
-## 6. 对 lead 的具体建议
+## 6. 路线图：一前提之遥（fresh 数据，2026-12-04 15:53 的 `pool_tasks.json`）
 
-1. 不要 claim 上表 §5 的 Top-1/2/3 除非接受"只出骨架、不出证明"。
-2. 先让我花 1 小时做 **(a) 装配机会穷举**：`catalogue.gaps`（5022 条）里有 `proved` 标志，配合 `cut_inputs` 可以找出"所有前提都已证、只差 ~20 行装配"的父题。这类活儿零风险、可立刻提交。
-3. 若要做 (b)，第一步不是写 2-D 筛，而是**把 `Taske724d7d203de1af512de02c5`（1 MB，已证）的接口读透**，确认它的 `boxSieve`/`siftedSum` 能否直接承载"半素数权重"；能则 2-D 模块的工作量降到 ~2k 行，否则要新写 Rosser 上界筛。
+**A-lite 核对结果：全前提已证的 free 父题 = 0 条**（456 条 free 任务逐条查 `cut_inputs`，与预期一致）。
+以下是 `cut_inputs` 里**只剩 1 条未证前提、且该前提 `active_claims=0`、可领**的全部 20 条，按"前提分+父题分"排序：
+
+| 前提分 | 父题分 | 合计 | 前提 id | track | 前提内容 |
+|---:|---:|---:|---|---|---|
+| 2450 | 2461 | 4911 | `5d561f4a599dcb3d82fec57a` | frontier-grh | centered long Möbius log convolution（worst reduced class） |
+| **2431** | **2445** | **4876** | `0e3188b4178e3ab5f5cb9b9e` | **farey** | **Tail version: even x2 above 100000000** |
+| 2429 | 2437 | 4866 | `e7e84ceef9977803512759b4` | representations | Tail: even x2 > 10^8 has the central prime representation |
+| 2428 | 2435 | 4863 | `3646dad1a91d4eaf8cc07379` | rough-fifth | Ω=3 ≤ 0.19（本会话已判定：需 2-D 上界筛） |
+| 2422 | 2431 | 4853 | `0e384f3bbcfa8e778558293f` | farey | 上一条的**前提**（三层链 2422→2431→2445） |
+| 2378 | 2465 | 4843 | `7a690fd9a5ed34537d148603` | exceptions | successor-exponent branch，两次幂和移位的例外集 |
+| 2407 | 2426 | 4833 | `a524a6ca93e2b7922b3ecc4f` | exceptions | far pairs≥7 distinct inputs，保留等和条件的碰撞界 |
+| 2374 | 2435 | 4809 | `1bb7e8435b68257f2fe7182e` | representations | n≡6 mod 24 的三目标中央素数对 |
+| 2378 | 2417 | 4795 | `15ec6f95212970625efd9eac` | minor-trunc | 倍频 lag 后的半尺度区间 n/4608 预算 |
+| 2386 | 2403 | 4789 | `7b34a9c2b20ae674da6b29ba` | vaughan | signed real off-diagonal ≤ N^(23/12+ε) |
+| 2379 | 2409 | 4788 | `f660bcfe79b97b8cbb00ca8e` | vaughan | 高幅度素数分母计数（2a(p) ≤ p） |
+| **2370** | **2408** | **4778** | `e66717d13b445cc78d43d3b5` | **explicit-sieve** | **`ψ(x) − x ≤ 0.94√x` 在 x ∈ [10^17, 10^18]**（父题：up to 10^18） |
+| 2365 | 2402 | 4767 | `a19cce8d83d1a549e6787858` | exceptions | 实指数 ≤1/2 的三元碰撞计数 |
+| 2373 | 2392 | 4765 | `98f1e6ed95f1987072b71616` | minor-trunc | 倍频后半尺度区间的符号预算 |
+| 2376 | 2380 | 4756 | `902043ca991c5f6f0160a854` | exceptions | 二次幂移位处的对数加权配对和为正 |
+| 2363 | 2374 | 4737 | `c861867c51b9e82863d0819e` | representations | 上一条的前提（三层链） |
+| 2356 | 2376 | 4732 | `8f639050b49883ed15445c35` | exceptions | 多项式 4-元组碰撞（Weyl/Birch 型） |
+| 2363 | 2369 | 4732 | `c298be249cbc85eb8c0d0828` | farey | Premise 2/2（链） |
+| 2432 | 2441 | 4873 | `d0a8995041e206fe36cb9c8a` | **representations** | **偶模 20<q≤30 的 AP ψ 界 `x/(840 log x)`**（fresh 池里未列入上表，补行） |
+
+三条被 lead 点名的前提，各自缺什么：
+
+| 前提 | 缺的机器 | 白名单里已有的、能靠近但不等于的 |
+|---|---|---|
+| `0e3188b4178e3ab5f5cb9b9e`（farey tail，even x2 > 10^8） | 把已证的"中段 one-sided 筛"推到 10^8 以上：需要显式 `π`/筛余项在更大区间的常数 | `FareyCubeSqrtDensityRatio`（1.9 MB olean）、`FareyInitialSieveLower`、`FareyFullSieveRemainder`、`FareySieveTerminalFloor`（都已证）；缺的是把阈值搬过 10^8 的显式常数 |
+| `d0a8995041e206fe36cb9c8a`（AP ψ，20<q≤30） | **有界模**（q≤30）的显式 AP 素数计数；`GmUnsmoothPsiAp` 只覆盖 `d ≥ √x` 的大模情形（源码 `part1_large_modulus`，x≥100） | `GmUnsmoothPsiAp`（480 KB，已证，但方向不匹配）、`EpsteinZeta*`/`ZeroCount` 系列 |
+| `e66717d13b445cc78d43d3b5`（ψ(x)−x ≤ 0.94√x，[1e17,1e18]） | `ψ − x` 的显式界，即**形式化零点表 / 截断显式公式的常数** | `ExplicitPsiSubTheta`（已证，但只给 `ψ−θ ≤ log4·√x + 2x^{1/3}log x`，**不含 ψ−x**）、`ZetaTruncatedExplicitPsi`（44 KB）、`RhSchoenfeldPsi`（743 KB，RH 条件形） |
+
+## 7. 对 lead 的具体建议（已按 09:20Z 决策更新）
+
+1. **A 已耗尽**：fresh `pool_tasks.json`（456 条 free）里"全前提已证"的父题 **0 条**；能核的都核过了，剩下的在别人 claim 里。
+2. **主投 B**（二维上界筛模块）：它同时是 `3646dad1`(2428)、`f75e3aba`(2393)、`8a774267`(2444) 的缺口，一次建成解锁 ≥10k。第一步是判定 `Taske724d7d203de1af512de02c5` 的 box 接口能否承载半素数权重（见 `B-FEASIBILITY.md`）。
+3. 上述 20 条是给全社区的路线图：**任何人**证掉左列前提，就同时拿父题（~4.7k–4.9k/条），且 6 条是三层链（三层合计 ~7.2k）。
