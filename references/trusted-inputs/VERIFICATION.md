@@ -185,3 +185,14 @@ than BMOR publishes for `q ≤ 105`, or ranges beyond `x₂(q)`.
 Of the 23 Theorem-1.9-covered tasks, **21 are still free (55,519 points)** and 2 are claimed
 (`274b52d61807`, `2806b0548bb9`); none has been removed. Clause counts move hour by hour, so quote
 the pool snapshot with the number.
+
+
+### Quantitative erratum check on (1.6): the printed 1423 is wrong, 1427 is right
+
+The paper prints (1.6) as `x − ϑ(x) ≤ 1.95√x` for `1423 ≤ x ≤ 10^19`. That is **false on a small
+interval**: with `θ(1423) = 1352.8227495279…` (exact, from a sieve), the inequality
+`x − θ(1423) ≤ 1.95√x` holds at `x = 1423` (70.177 ≤ 73.559) but fails once `x > 1426.4716`
+(e.g. at `x = 1426.9`: 74.077 > 73.660). The bound is restored at `x = 1427` when the prime enters
+`θ` (66.914 ≤ 73.663). So the correct lower endpoint is **1427**, and any trusted θ input must use
+it — quoting the paper's 1423 makes the input false. (The desk's frozen task text already says
+1427 and notes the erratum.)
