@@ -53,16 +53,15 @@ Constraint: every 16-bit digit of `p = x·y` below `2^EX = 4096` (`p & hiMask 12
 |---|---|---|---|---|---|
 | 0 | 4 | 298 | **2832** | YES | 378 |
 | 1 | 5 | 1185 | **2408** | YES | 834 |
-| 2 | 6 | (in progress) | — | — | > 1800 |
-| 3 | 7 | (pending) | — | — | — |
-| 4 | 8 | (pending) | — | — | — |
+| 2 | 6 | 4,916 | **2134** | YES | 1515 |
+| 3 | 7 | 20,855 | **1860** | YES | 2230 |
+| 4 | 8 | 102,801 | **1782** | YES | 2659 |
 
-Entries 0 and 1 pass with a margin of only 1.4x / 1.7x (the tier's right slices are much denser
-than 875e's: tags up to 357.5M correspond to integers up to 1.8e9).  Entries 2-4 have 4x-400x
-more left atoms and are the real risk; the script is still running (its results are appended to
-`cert4.json`).  If one of them exceeds 4096, the fix is to shift that entry's right slice one or
-two cells *down* (`a` smaller ⇒ fewer atoms per tag): `gridQ`/`gridB` have spare points, and the
-coverage equality `b+u = KS+WN` is preserved by moving `u` down in step with `a` (the diagonal).
+**All five `pl2` products pass.** The trend is the opposite of the feared one: more left atoms
+make the product *sparser* per digit (2832 → 2408 → 2134 → 1860 → 1782), so the certificate
+constraint is not the risk it looked like — the first two entries, the *sparsest*, are the
+tightest (1.4x / 1.7x margin). Results: `cert4.json` (0,1), `cert4b.json` (2,3), `cert4c.json`
+(4), merged in `cert_pl2_all.json`.
 
 **Triples / quads (8 entries)**: their right arrays are `slQ` (pair-sum histogram) and `slQ2`
 (quad-sum histogram), which exist only as the *products* of the M4c literal layer.  A Python

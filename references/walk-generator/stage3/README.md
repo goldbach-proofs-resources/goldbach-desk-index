@@ -235,3 +235,21 @@ pair/quad sum histograms, so only M4c's product layer can test them with the ker
 is the single remaining unverified item and is labelled as such.
 
 See `M4B-PLAN-CHECK.md`, `WORK-BOUNDARY.md` (three lists: this box / ≥16 GB / cut channel).
+
+
+### pl2 certificate fully checked (2026-12-05 04:35)
+
+All five `pl2` products were recomputed exactly and all satisfy the `certOK` digit bound:
+
+| entry | left cell | left atoms | product max digit (< 4096) |
+|---|---|---|---|
+| 0 | 4 | 298 | 2832 |
+| 1 | 5 | 1185 | 2408 |
+| 2 | 6 | 4,916 | 2134 |
+| 3 | 7 | 20,855 | 1860 |
+| 4 | 8 | 102,801 | 1782 |
+
+The margin *grows* with the number of left atoms (the products spread out), so the feared
+"high-atom entries" are the safest. The 8 trines/quads remain the only unverified plan item;
+they can only be tested by M4c's kernel `certOK` because their right arrays (`slQ`/`slQ2`) exist
+only as products of the literal layer.
