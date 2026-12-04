@@ -142,3 +142,24 @@ The interface file `pair-switch/RoughFifthPairInterface.lean` fixes the three in
 (`PairMassBound`, `PairDistribution`, `PairSiftedSumUpper`) and the assembly contract
 `ThreeFactorAssembly theta c k density scale` with the budget inequality `c·(k/θ) < k`, so M1's
 acceptance test is mechanical. It compiles (`EXIT=0`, 91 s).
+
+
+## Final verdict (2026-12-04 19:00): unreachable by this route, not "hard"
+
+The feasibility reading ended in a hard negative, and the reason is two proved-side constraints, not a
+constant that could be optimized:
+
+* `A2Upper.upper_general` (`chen.lean:6645–6648`), the only proved source of the "upper-density
+  constant = A/s" used by the reflected sieve, requires **`s ≤ 3`**;
+* `RoughFifthMass:32826` gives the lower identity only for **`2 ≤ s ≤ 4`**;
+* so the joint feasible range is `s ∈ [2,3]`, and at the right endpoint the budget is
+  `0.30·log 2 = 0.2079`, while the measured mass is **0.29** — **1.39× over with zero slack**;
+* the 0.29 is an *exact* triple count `mass_j = #{m = bc}·π(box_j)`, hence a lower bound for any
+  "exact pair count + one-dimensional upper-bound sieve" scheme: nesting a second box layer rewrites
+  the same count and cannot lower it.
+
+Consequences: delete `3646dad1` and its parent `6e65d420` (also independently impossible for θ=0.19,
+which would need s > 5.6) and the three `3/10−ε` cuts (`5669129c`, `f5b7b74a`, `4932edd9`) and
+`fa07c720`. **The two two-factor cuts (`5ce05f31`, `7c5686ed`) are not covered by this argument** —
+their weight layer is a single prime indicator, so their mass is a different (likely much smaller)
+quantity; they stay open. One-page version: `B-NEGATIVE-PUBLIC.md`.
