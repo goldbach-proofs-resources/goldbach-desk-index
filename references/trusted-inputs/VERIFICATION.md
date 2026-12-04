@@ -101,3 +101,20 @@ so a θ-bound citation would have been suspect. Reading the paper (ar5iv full te
 The exact four table entries (`1.93378e-8`, `1.09073e-8`, `1.11990e-9`, `2.45299e-12`) are inside the
 appendix table, which the page fetch truncates; this note therefore confirms the citation's
 structure and location, **not** the four printed digits. No mis-citation was found.
+
+
+## 5. Addendum: Theorem 1.1's own constants (verbatim), not just the tables
+
+The ar5iv full text of arXiv:1802.00085 was read for Theorem 1.1 itself. It states (1.9)–(1.11):
+
+```
+|ψ(x;q,a) − x/φ(q)| < c_ψ(q) · x/log x        for all x ≥ x_ψ(q)
+c_ψ(q) ≤ c₀(q) = { 1/840,  3 ≤ q ≤ 10^4
+                 { 1/160,  q > 10^4
+x_ψ(q) ≤ x₀(q) = { 8·10^9,                3 ≤ q ≤ 10^5
+                 { exp(0.03 √q log³q),    q > 10^5
+```
+
+So the proposed blanket (`3 ≤ q ≤ 10^4`, `x ≥ 8·10^9`, constant `1/840`) is **literally the paper's
+own (1.10)/(1.11) specialisation**, not merely a table-consistent weakening. The table check in §2
+is then a consistency check on top of a verbatim match.
