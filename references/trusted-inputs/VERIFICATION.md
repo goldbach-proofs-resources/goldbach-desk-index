@@ -166,3 +166,22 @@ that are currently blocked without any published source being acknowledged, whil
 tasks correspond to the already-proposed `bmobr_thm1_1_blanket`. The 16 remaining tasks ask for
 constants *stronger* than either published theorem (1/3360 etc.) or ranges beyond `x₂(q)`, and would
 need a different input.
+
+### Robustness check on the "neither" class (per-modulus constants)
+
+The 16 uncovered tasks were re-checked against BMOR's **per-modulus** constants (not just the uniform
+`c₀(q)`), using the authors' `c_all_rounded.txt` for `3 ≤ q ≤ 105`:
+
+* `max c_ψ(q) = 0.0009591` at `q = 104` (`max c_θ = 0.000973`);
+* `1/1680 = 0.000595`: 85 of 103 moduli satisfy it, but the universal-`q` tasks also quantify over
+  `q = 104`, which does not — so the 1/1680 tasks are **not** covered;
+* `1/3360 = 0.000298` and `1/6720 = 0.000149`: **zero** moduli `q ≤ 105` satisfy either.
+
+So the "neither" class survives the per-modulus refinement; those 16 tasks need constants stronger
+than BMOR publishes for `q ≤ 105`, or ranges beyond `x₂(q)`.
+
+### Current-pool state (2026-12-05 02:28 snapshot)
+
+Of the 23 Theorem-1.9-covered tasks, **21 are still free (55,519 points)** and 2 are claimed
+(`274b52d61807`, `2806b0548bb9`); none has been removed. Clause counts move hour by hour, so quote
+the pool snapshot with the number.
