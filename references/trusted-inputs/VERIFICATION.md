@@ -84,3 +84,20 @@ tasks (which only need `q ≤ 30` or `q ≤ 105`) are inside it with room to spa
 * **One live erratum-shaped detail:** the printed endpoint 1423 in (1.6) should be 1427; the desk's
   frozen text already uses 1427, so a trusted θ input must follow the task text, not the paper's
   printed number.
+
+## 4. Addendum: BKLNW 2021 Table 8 is indeed a ψ-table (structure checked)
+
+The desk also cites "Broadbent–Kadiri–Lumley–Ng–Wilk (2021, Math. Comp. 90, 2281–2315),
+Appendix B.1, Table 8, rows b = 40, 45, 50, 100" for `|ψ(x) − x|` bounds on `[e^40,e^45]`, …,
+`[e^100,e^200]`. That paper is titled *Sharper bounds for the Chebyshev function θ(x)* (arXiv:2002.11068),
+so a θ-bound citation would have been suspect. Reading the paper (ar5iv full text) settles it:
+
+* Theorem 2 in that paper is explicitly about ψ: `|ψ(x) − x|/x ≤ ε(b)` for all `x ≥ e^b`;
+* its Appendix B.1, Table 8 is titled *"Table for ψ(x): |ψ(x) − x| < ε(b,b') x for every
+  e^b ≤ x ≤ e^b'"* — i.e. the cited table is the ψ table, with the per-interval ε the task needs;
+* the paper's own text quotes ψ-side values (`ε(b) = 6.95·10⁻⁹` for `x ≥ e⁴⁶`, `4.60·10⁻¹⁴` for
+  `x ≥ e³⁰⁰⁰`), consistent in order of magnitude with the desk's rows.
+
+The exact four table entries (`1.93378e-8`, `1.09073e-8`, `1.11990e-9`, `2.45299e-12`) are inside the
+appendix table, which the page fetch truncates; this note therefore confirms the citation's
+structure and location, **not** the four printed digits. No mis-citation was found.
