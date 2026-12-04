@@ -45,13 +45,17 @@ relative to that baseline (policy-permitted; `Main`'s footprint is the standard 
 * The engine's dependency `Taskc76ab08e…` contains lemmas that apply `riemannHypothesis` (lines
   9603/9630/9631: `zeroSumW_le_of_RH'`, `psi_sub_le_of_RH`, `sub_psi_le_of_RH`); those lemmas are
   in the mod-3 sections of that module.
-* **Refinement (06:30):** the mod-5 engine file itself contains **no** `riemannHypothesis` /
-  `_of_RH` reference (`grep` finds none). Its assembly is
-  `ModFiveGridExactAssembly.tail := ModFiveAnalyticTail.frozen_on_tail …`,
-  `.long := ModFiveGridLongAdapter.long_input`, and the short side is a table of
-  `by decide +kernel` tile checks (`ModFiveShortTerm.words`, 59 tiles). The analytic tail
-  (`frozen_on_tail`) is still an opaque dependency here — whether *it* uses RH was not resolved;
-  so "uses RH" vs "certificate" is not yet decided for the mod-5 path.
+* **Resolved (06:40): the mod-5 engine is GRH-conditional.** `ModFiveAnalyticTail.frozen_on_tail`
+  (engine line 3041) is proved by a case split:
+  * `n ≤ 10^12` → `route1plus_tail_five LFunction_ne_zero_of_half_lt_re …`, i.e. the **GRH theorem**
+    `DirichletLNonvanishingRightOfHalf` from `GRHSource/Main.lean` (`:= New.grh`);
+  * `n > 10^12` → `Conjectures.Cuts.Task0d2e6d8fd3e18d583d02444d …`, a task-carried large-`n`
+    bound.
+
+  So below `10^12` the "certificate" rests on GRH; the kernel-checked tiles and the frozen tail
+  cover the remaining range. Formally this is fine (GRH is a theorem in this repository), but the
+  method is **not** an RH-free zero-free-region computation — it is a GRH-based proof with a
+  computational tail.
 
 Net: the AP certificates are RH-structured; in this repository RH is a theorem, so they are
 formally unconditional — the distinction that matters is "uses RH" vs "does not", not "uses an
