@@ -49,9 +49,14 @@ relative to that baseline (policy-permitted; `Main`'s footprint is the standard 
   (engine line 3041) is proved by a case split:
   * `n ≤ 10^12` → `route1plus_tail_five LFunction_ne_zero_of_half_lt_re …`, i.e. the **GRH theorem**
     `DirichletLNonvanishingRightOfHalf` from `GRHSource/Main.lean` (`:= New.grh`);
-  * `n > 10^12` → `Conjectures.Cuts.Task0d2e6d8fd3e18d583d02444d …`, a task-carried large-`n`
-    bound (verified: `proved=true`, statement `3 ≤ x1 ≤ 10`, `x3 > 10^12`, same `x/(840 log x)`),
-    so the two cases together cover the whole tail.
+  * `n > 10^12` → `Conjectures.Cuts.Task0d2e6d8fd3e18d583d02444d …` — checked (statement matches,
+    279 = 279 chars), and **its own proof is `Task0d2e6d8fAux.main_of_grh
+    LFunction_ne_zero_of_half_lt_re`**, i.e. GRH again.
+
+  So **both branches of `frozen_on_tail` use the GRH theorem**; the kernel-checked tiles
+  (`by decide +kernel`) verify the grid/data, not the analytic input. The mod-5 path is therefore
+  GRH-based over the whole range — the "zero-free-region certificate" is the data layer, and the
+  analytic inequality comes from GRH.
 
   So below `10^12` the "certificate" rests on GRH; the kernel-checked tiles and the frozen tail
   cover the remaining range. Formally this is fine (GRH is a theorem in this repository), but the
