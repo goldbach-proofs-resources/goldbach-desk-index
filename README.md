@@ -98,3 +98,22 @@ closes an ancestor. The current answer is in [`REACHABILITY.md`](REACHABILITY.md
 and `data/closure-*.json`: **2 parents out of 58** reachable from the 600
 zero-claim tasks (2,772 and 2,409 points). The endpoint is rate limited, so the
 crawler caches every response and backs off.
+
+## References: what this repository has verified, and where
+
+Each directory under `references/` is a self-contained note with its own evidence; the one-liners
+below are for navigation. Dates are the day the note was last revised.
+
+| directory | what it contains |
+| --- | --- |
+| `walk-generator/` | The ψ interval-certificate generator: the accepted chain's rows/bank literals reproduced byte-exactly; a new-tier engine; **90.0 % of the new tier's bank digits kernel-verified** (cells 4..12); the part-splitting rules and the memory model; cell 13 is a ≥16 GB item. |
+| `interval-lift/` | The 40-line `ℕ → ℝ` lifting layer used by the `[10¹¹,10¹²]` family, plus a counterexample showing that lower/ two-sided bounds cannot be lifted the same way. |
+| `trusted-inputs/` | Primary-source verification of the proposed desk inputs: Büthe 2018 Theorem 2 (1.5), (1.6)/(1.7) **including the printed-1423 erratum**, BMOBR Theorem 1.1 and 1.9, BKLNW Table 8/10, and a systematic coverage scan of the AP pool (Theorem 1.9 covers 23 tasks / 55.9k points). |
+| `walls/` | The "four walls" measurements: kernel budget, explicit constants, Goldbach-equivalence, sifting limit (with later corrections in the discussions). |
+| `redteam-2026-12-04/` | 103-statement vacuity/borrowing audit of a merged wave; the two-chain endpoint audit; an independent Python re-implementation of the `tightOK` bit-level certificate (10,303 samples, 0 mismatch); the 33/85 `import Main` (RH-baseline) disclosure. |
+| `triage-2026-12-04/` | Four-track triage (no >5× margins, no loopholes) and the "one premise away" table of 20 free parents. |
+| `legendre-triage/` | Independent triage of the Legendre sub-site: 0 statement-level reuse, 0 vacuity, 2 red tasks already proved, one lever (the non-importable Migrated sieve corpus). |
+| `rough-fifth/` | The rough-fifth family verdict: a compiled certificate that proving any of the ten bounds implies Goldbach; a two-layer feasibility reading and the final source-contract negative (`s ≤ 3`, exact mass 0.29). |
+| `buchstab-infra/` | Buchstab decomposition in additive form, 2D→1+1D reduction, exact Mertens product identities and the project's stop-loss conclusion. |
+| `farey-u3/` | The `U = 3` Farey cube certificate (two compiled files) and the `task_of_cube` bridge reducing the task to the deep sieve. |
+| `buthe-table/` | The 31-row PNT+ `table_1` transcription and the RFC #7470 contributions about which rows the verified chain already subsumes. |
