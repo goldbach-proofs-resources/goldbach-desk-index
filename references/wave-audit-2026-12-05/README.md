@@ -32,13 +32,23 @@ file on `main` and the API reports `proved=false`.
 whose `riemannHypothesis` is a theorem of the repo. So those two accepted proofs are formally
 relative to that baseline (policy-permitted; `Main`'s footprint is the standard three axioms).
 
-**Correction (2026-12-05 06:05): the split is not clean.** `fd554c12` does not import `Main`
-directly, but its shared engine `Conjectures.Cuts.Taskdda15d2a3c0302f0daf61302` (704,859 B,
-9,526 lines, 0 banned tokens) **does** `import Main` (one line), and the engine has the same shape
-(`|ψ(x;q,a) − x/φ(q)| ≤ x/(840 log x)` for `3 ≤ q ≤ 5`, `x ≥ 8·10^9`, proved as
-`ModFiveGridExactAssembly.dda15d2a_of_short ModFiveShortTerm.words …`). So all of this wave's
-accepted AP proofs transitively reach `Main`; whether the RH baseline is *semantically* used (rather
-than imported for convenience) needs a line-by-line read of the assembly, which was not done here.
+**Correction (2026-12-05 06:05, refined 06:15):**
+
+* `fd554c12` does not import `Main` directly, but its shared engine
+  `Conjectures.Cuts.Taskdda15d2a3c0302f0daf61302` (704,859 B, 9,526 lines, 0 banned tokens) **does**
+  `import Main`; the engine's proof is `ModFiveGridExactAssembly.dda15d2a_of_short
+  ModFiveShortTerm.words …`.
+* `Main` is the real thing, not an assumption: `lean/ResearchSupport/GRHSource/Main.lean` contains
+  `theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh` (the proof is
+  Levent Alpöge's, with Claude) plus the Dirichlet-L analogues. So importing it and applying
+  `psi_sub_le_of_RH riemannHypothesis …` is a legitimate use of a proved theorem, not a hidden axiom.
+* The engine's dependency `Taskc76ab08e…` contains lemmas that apply `riemannHypothesis` (lines
+  9603/9630/9631: `zeroSumW_le_of_RH'`, `psi_sub_le_of_RH`, `sub_psi_le_of_RH`); whether the
+  engine's own proof path (`dda15d2a_of_short`) invokes exactly those lemmas was **not traced**.
+
+Net: the AP certificates are RH-structured; in this repository RH is a theorem, so they are
+formally unconditional — the distinction that matters is "uses RH" vs "does not", not "uses an
+axiom".
 
 ## Caveats
 
