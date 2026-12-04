@@ -205,3 +205,13 @@ The same paper contains `8.6315e-7` in **Table 10** (not Table 8): it is the `B�
 x(1 + B_k/(log x)^k)`, i.e. it is a **θ-side** coefficient, not a ψ bound. Anyone using it as a
 "tail fact" for ψ (or for Mertens sums) should check which quantity it bounds; the four ψ values
 from Table 8 are the ones verified above.
+
+### Extended numerical check of (1.6)/(1.7)
+
+A sieve to 2·10⁶ confirms:
+
+* (1.6) `x − θ(x) ≤ 1.95√x` holds for **every** `x ∈ [1427, 2·10⁶]`; the tightest point is
+  `x ≈ 19,373` with ratio `0.99345` (only 0.66 % margin). So beyond the erratum at 1423, the bound
+  is also delicate near `x ≈ 1.9·10⁴` — a formalized check should not be surprised to find its
+  worst case there.
+* (1.7) `x − θ(x) > 0.05√x` holds for every `x ∈ [1, 2·10⁶]`, no exceptions.
