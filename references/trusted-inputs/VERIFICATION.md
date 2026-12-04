@@ -98,9 +98,9 @@ so a θ-bound citation would have been suspect. Reading the paper (ar5iv full te
 * the paper's own text quotes ψ-side values (`ε(b) = 6.95·10⁻⁹` for `x ≥ e⁴⁶`, `4.60·10⁻¹⁴` for
   `x ≥ e³⁰⁰⁰`), consistent in order of magnitude with the desk's rows.
 
-The exact four table entries (`1.93378e-8`, `1.09073e-8`, `1.11990e-9`, `2.45299e-12`) are inside the
-appendix table, which the page fetch truncates; this note therefore confirms the citation's
-structure and location, **not** the four printed digits. No mis-citation was found.
+The four table entries were then read directly from the paper HTML (`ar5iv`, Table 8):
+**b=40: 1.93378e-8, b=45: 1.09073e-8, b=50: 1.11990e-9, b=100: 2.45299e-12** — all four match the
+desk's frozen task text exactly. So the citation is right in both structure and digits.
 
 
 ## 5. Addendum: Theorem 1.1's own constants (verbatim), not just the tables
@@ -196,3 +196,12 @@ interval**: with `θ(1423) = 1352.8227495279…` (exact, from a sieve), the ineq
 `θ` (66.914 ≤ 73.663). So the correct lower endpoint is **1427**, and any trusted θ input must use
 it — quoting the paper's 1423 makes the input false. (The desk's frozen task text already says
 1427 and notes the erratum.)
+
+
+### The `8.6315e-7` value used in the Mertens-tail thread
+
+The same paper contains `8.6315e-7` in **Table 10** (not Table 8): it is the `B₁(b,b')` entry at
+`b = 19`, `b' = log 10^19`. In that table `B_k` are the Theorem-1 coefficients for `θ(x) ≤
+x(1 + B_k/(log x)^k)`, i.e. it is a **θ-side** coefficient, not a ψ bound. Anyone using it as a
+"tail fact" for ψ (or for Mertens sums) should check which quantity it bounds; the four ψ values
+from Table 8 are the ones verified above.
