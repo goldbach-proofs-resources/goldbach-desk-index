@@ -148,3 +148,21 @@ wrong: BMOR's **Theorem 1.9** is exactly a √x bound. From arXiv:1802.00085v3 (
 So a **published source exists** for this family: the missing piece is only whether the platform accepts
 Theorem 1.9 as a trusted input (the same policy decision as Theorems 1.1/2(a)). The earlier
 "no published source" line in our triage and in the RFC should be corrected.
+
+### Coverage scan of the AP-ψ pool (systematic, reproducible)
+
+`ap_coverage.py` classifies every free AP-ψ cut task in the 2026-12-04 pool
+(`pool_tasks-2026-12-04.json`, 55 tasks with `route_parent = L-goldbach-fixed-ap-bmor-psi`)
+against the two published bounds. Result:
+
+| covered by | tasks | points | shape |
+|---|---:|---:|---|
+| **Theorem 1.9** (`1.745√x`, x ≤ x₂(q) ≥ 1e13) | **23** | **55,890** | ψ, √x constants ≥ 1.745, q ≤ 105, x3 ≤ 1e13 |
+| Theorem 1.1 (`1/840 · x/log x`) | 16 | 38,710 | ψ, 1/840, q ≤ 105, x ≥ 8·10⁹ |
+| neither | 16 | 38,647 | 1/3360, 1/1680, 1/6720 constants; θ-with-correction; θ up to 1e19 |
+
+So adding **Theorem 1.9's ψ part** to a trusted bundle would unlock ≈ **23 tasks / 55.9k points**
+that are currently blocked without any published source being acknowledged, while the 16 Theorem-1.1
+tasks correspond to the already-proposed `bmobr_thm1_1_blanket`. The 16 remaining tasks ask for
+constants *stronger* than either published theorem (1/3360 etc.) or ranges beyond `x₂(q)`, and would
+need a different input.
