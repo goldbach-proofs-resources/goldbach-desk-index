@@ -50,7 +50,7 @@
 | **2422** | **2477** | `809443f05dd96b1004378037` | exceptions | 多项式 4-元组碰撞计数（Weyl/Birch 型） | `cut-c1964a55…` |
 | **2432** | **2441** | `d0a8995041e206fe36cb9c8a` | representations | 偶数模 `20<q≤30` 的 AP ψ 界 `x/(840 log x)` | `cut-6cbdaf97…` |
 | **2420** | **2457** | `5d7f06e0f956869b5150d5cd` | minor-trunc | 六次二幂和移位后的例外集 `< x4·log⁶n`（`x1≤1` 段） | `cut-c57899ac…` |
-| **2415** | **2429** | `0e3188b4178e3ab5f5cb9b9e` | farey | tail version: even x2 > 10^8 | `cut-9b7f7e6a…` |
+| ~~2415~~ | ~~2429~~ | ~~`0e3188b4178e3ab5f5cb9b9e`~~ | farey | **见 §6.1 CORRECTION：二维 Buchstab 下界筛渐近，round-5 已判死，不可做** | `cut-9b7f7e6a…` |
 | **2412** | **2419** | `3646dad1a91d4eaf8cc07379` | rough-fifth | Ω=3 ≤ 0.19（我的原目标） | `cut-6e65d420…` |
 
 （另有多条前提已被领走，见上表"已被人领"三行。`8a774267`、`e4616dff`、`c69e8f22` 亦已被领。）
@@ -74,8 +74,7 @@
 2. **`2849aa4dee3ad31925618bd9`**（前提 1856 / 解锁父题 **2464**，finite-rfc-third）
    陈述：`x3 ∈ (10^18, 10^19]`（**有限段**）且 `30|x3` 时，Möbius 模型 − 3n/20 ≤ `Σ_{x≤n} Λ(x)Λ(n−x)`。
    * 为什么：有限段 + "no integral left"（模型项已化成显式和），只需把一个显式积分与 Λ 卷积比较；`finite-rfc-third` 是 29 条的小 track，基础设施集中。
-3. **`0e3188b4178e3ab5f5cb9b9e`**（前提 2415 / 解锁父题 2429，farey）
-   * 为什么：Farey 是仓库最厚的一支（已证 olean 最多的 track），tail version 只是把已证的中段结果推到 `x2 > 10^8`。
+3. ~~`0e3188b4178e3ab5f5cb9b9e`~~ **已撤销推荐**（见 §6.1 CORRECTION）：它是二维 Buchstab 下界筛的渐近，与 `farey-first-hit-middle-lower` 同族、round-5 已判死。替代候选：`d0a8995041e206fe36cb9c8a`（偶模 20<q≤30 的 AP ψ 界，前提 2432 / 父 2441；缺显式 AP 素数计数，`GmUnsmoothPsiAp` 只覆盖 d ≥ √x）。
 
 **但请注意（这是本轮最重要的判断）**：以上三条都只是"骨架 1 天"，**完整证明都不是 1 天**。若目标是"拿到分"，路线不是挑一条硬啃，而是
 (a) 用 §3 的表 **碰运气**：只做那些"前提已证、只差装配"的父题（要我列全 5022 条 gaps 里所有 `proved` 组合的装配机会，可以再做一轮，1 小时）；
@@ -89,7 +88,7 @@
 | 前提分 | 父题分 | 合计 | 前提 id | track | 前提内容 |
 |---:|---:|---:|---|---|---|
 | 2450 | 2461 | 4911 | `5d561f4a599dcb3d82fec57a` | frontier-grh | centered long Möbius log convolution（worst reduced class） |
-| **2431** | **2445** | **4876** | `0e3188b4178e3ab5f5cb9b9e` | **farey** | **Tail version: even x2 above 100000000** |
+| **2431** | **2445** | **4876** | `0e3188b4178e3ab5f5cb9b9e` | **farey** | ~~Tail version: even x2 above 100000000~~ **见 §6.1 CORRECTION：同 `farey-first-hit-middle-lower` 族，round-5 已判死** |
 | 2429 | 2437 | 4866 | `e7e84ceef9977803512759b4` | representations | Tail: even x2 > 10^8 has the central prime representation |
 | 2428 | 2435 | 4863 | `3646dad1a91d4eaf8cc07379` | rough-fifth | Ω=3 ≤ 0.19（本会话已判定：需 2-D 上界筛） |
 | 2422 | 2431 | 4853 | `0e384f3bbcfa8e778558293f` | farey | 上一条的**前提**（三层链 2422→2431→2445） |
@@ -112,7 +111,7 @@
 
 | 前提 | 缺的机器 | 白名单里已有的、能靠近但不等于的 |
 |---|---|---|
-| `0e3188b4178e3ab5f5cb9b9e`（farey tail，even x2 > 10^8） | 把已证的"中段 one-sided 筛"推到 10^8 以上：需要显式 `π`/筛余项在更大区间的常数 | `FareyCubeSqrtDensityRatio`（1.9 MB olean）、`FareyInitialSieveLower`、`FareyFullSieveRemainder`、`FareySieveTerminalFloor`（都已证）；缺的是把阈值搬过 10^8 的显式常数 |
+| `0e3188b4178e3ab5f5cb9b9e`（farey tail，even x2 > 10^8） | **CORRECTION（lead 核 `/api/task` 原文后修正）：不是「把已证中段推到 1e8 的显式常数」问题，而是与 `L-goldbach-farey-first-hit-middle-lower` 同族的二维 Buchstab 下界筛的渐近，round-5 已定量判死：β₂≈4.27 > s=3 ⇒ f₂(3)=0；`FareyInitialSieveLower` 只到 U≥4096，误差 n^10.67 vs 预算 n/log²n。** | 同族已证件只能覆盖 U≥4096 的中段，**缺的是二维 Buchstab 下界筛本身，不是常数** |
 | `d0a8995041e206fe36cb9c8a`（AP ψ，20<q≤30） | **有界模**（q≤30）的显式 AP 素数计数；`GmUnsmoothPsiAp` 只覆盖 `d ≥ √x` 的大模情形（源码 `part1_large_modulus`，x≥100） | `GmUnsmoothPsiAp`（480 KB，已证，但方向不匹配）、`EpsteinZeta*`/`ZeroCount` 系列 |
 | `e66717d13b445cc78d43d3b5`（ψ(x)−x ≤ 0.94√x，[1e17,1e18]） | `ψ − x` 的显式界，即**形式化零点表 / 截断显式公式的常数** | `ExplicitPsiSubTheta`（已证，但只给 `ψ−θ ≤ log4·√x + 2x^{1/3}log x`，**不含 ψ−x**）、`ZetaTruncatedExplicitPsi`（44 KB）、`RhSchoenfeldPsi`（743 KB，RH 条件形） |
 
@@ -122,16 +121,10 @@
 2. **主投 B**（二维上界筛模块）：它同时是 `3646dad1`(2428)、`f75e3aba`(2393)、`8a774267`(2444) 的缺口，一次建成解锁 ≥10k。第一步是判定 `Taske724d7d203de1af512de02c5` 的 box 接口能否承载半素数权重（见 `B-FEASIBILITY.md`）。
 3. 上述 20 条是给全社区的路线图：**任何人**证掉左列前提，就同时拿父题（~4.7k–4.9k/条），且 6 条是三层链（三层合计 ~7.2k）。
 
----
+## 6.1 CORRECTION（2026-12-04 11:15Z，lead 核 `/api/task` 原文后修正）
 
-## CORRECTION (lead, 2026-12-04 18:00)
+`L-goldbach-cut-0e3188b4178e3ab5f5cb9b9e`（2,431→2,476 分）**不是**「把已证中段单向筛推到 1e8」的显式常数问题：
 
-The row for `0e3188b4178e3ab5f5cb9b9e` in §6 says the missing machine is "explicit constants to
-push the proved middle-section sieve past 10^8". That is wrong. Its `route_parent` is
-`L-goldbach-farey-first-hit-middle-lower`, and the statement quantifies over **all** even
-`x2 > 10^8` with no upper bound (`778558293f` is the same inequality for `x2 > 10^9`). It is
-therefore the same two-dimensional Buchstab lower-bound sieve as the parent family, which was
-already declared dead quantitatively: `β₂ ≈ 4.27 > s = 3` gives `f₂(3) = 0`, and
-`FareyInitialSieveLower` covers only `U ≥ 4096` with error `n^10.67` against a budget of
-`n/log²n`. Proving the "tail" versions needs the missing 2-D lower-bound sieve, not a bigger
-explicit constant. Do not budget these two tasks (`2,476 + 2,466`) as a short computation.
+* 其 `route_parent` 是 **`L-goldbach-farey-first-hit-middle-lower`**，陈述是「对**所有** even `x2 > 1e8`，两个筛计数之差 ≤ 主项 − 尾项」，`x2` **无界**（只有下界 1e8）；同链 `L-goldbach-cut-0e384f3bbcfa8e778558293f` 是同一不等式在 `x2 > 1e9`。
+* 因此它落在 round-5 已定量判死的那条线上：**二维 Buchstab 下界筛的渐近**——β₂ ≈ 4.27 > s = 3 ⇒ f₂(3) = 0；`FareyInitialSieveLower` 只覆盖 U ≥ 4096，误差 n^10.67 对预算 n/log²n。
+* **结论：与 `farey-first-hit-middle-lower` 同族、不可做。** 不要把它当成「花几百行拿 7.3k」的机会；§6 表中该行的分值合计（2422 + 2431 + 2445）应视为**不可得**。
