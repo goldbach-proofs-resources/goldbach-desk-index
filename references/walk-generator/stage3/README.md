@@ -125,3 +125,36 @@ bash stage3/build_file.sh Scratch/walk_smalltier_bank.lean  stage3/bank.build.lo
 The watchdog in `build_file.sh` is `available < 150 MB` or `swap used > 20 GB`; the per-file hard
 stop is the third argument (minutes). Details and the M3 plan (rows / plan-grid / section-page
 literals, including the interleaved `bins` shards and the 397 missing slots) are in `ROADMAP.md`.
+
+## M3 (2026-12-05 00:05): part-level splitting takes coverage from 80.0 % to 90.0 %, and finds the hard boundary
+
+The memory wall was attacked by splitting a **bank cell across files at part boundaries** (not by
+splitting cells). Three facts make it work and were verified by compilation:
+
+1. the carry `cin = partC <previous part>.val h` is a pure projection, so a later file can take it
+   from an imported earlier file without recomputing anything;
+2. `catP` is a pure function of the segments, so the cell can be assembled from parts that live in
+   different modules;
+3. `dl/dh/ok` are per-part flags fixed by the generator; a split point does not change them.
+
+Cell 9 split in two compiles (`split9a` 56 s / 5.87 GB, `split9b` 49 s / 6.00 GB with the carry
+imported), the assembly compiles (33 s / 5.48 GB), and the kernel proves the split result equals the
+single-file definition (`PsiT9.pc9s = Psi12.pc9`, `PsiT9.pck9s.val = Psi12.pck9.val`).
+
+**New rule: every split module needs its own namespace** — the first attempt failed because A and
+B1a both defined `Psi12.pCap4`, so no file could import both. A and B1a were regenerated as
+`PsiB48` / `PsiB911` and recompiled (200 s / 6.70 GB and 227 s / 7.90 GB + 8.75 GB swap).
+
+Cell 12 (three part-chain modules, `maxd = 2e6`): m0 178 s / 7.96 GB / 10.7 GB swap, m1
+1325 s / 8.06 GB / 15.3 GB swap, m2 934 s / 8.10 GB / 18.3 GB swap, assembly 29 s / 5.54 GB. The
+final `walk_all.lean` (imports the three independent-namespace modules) compiles in 22 s / 4.14 GB
+and proves `cells4_12_pos` (every cell's folded literal is non-zero).
+
+**Coverage: cells 4..12 = 9 of 10 cells = 239,073,291 / 265,636,990 = 90.0 %** of the new tier's
+bank digits, all recomputed by the kernel.
+
+**Cell 13 (the true last cell, integers 8.68e8 … 1.794e9) is the boundary.** Even the minimal
+2-part chain (0.233e9 integers) reached swap 20.07 GB after 69 s (peak RSS 7.86 GB) and was killed by
+the watchdog; two attempts both breached the 20 GB swap budget. It is a **≥16 GB RAM** item. Its six
+files (`walk_split13_m0..m4`, `_asm`) are generated, pass the data self-check, and are listed in
+`ROADMAP.md §2.5` with the exact compile order.

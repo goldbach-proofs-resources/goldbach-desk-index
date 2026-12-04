@@ -168,3 +168,36 @@ Bugs found and fixed while getting here (all recorded in SPEC/ROADMAP):
 3. part cut rule `a_i = max (tg lo_i) (tg (lo_i+1) - 1)` (carry semantics).
 4. split modules must pass the *global* `last_bank_cell` (13), not `cells[-1]`.
 5. compile budget formula and the box's ceiling (ROADMAP §2.4, SPEC).
+
+## 9. M3 — splitting a cell across part modules: cells 4..12 now at 100% (2026-12-05 00:06Z)
+
+Mechanism (proved in `SPLIT-FEASIBILITY.md`, validated on cell 9): the parts of a cell are
+independent literals except the carry `cin = partC <prev part>.val h`, which a module can read
+from an imported module; `catP` only concatenates the part values; `dl/dh/ok` are per-part and
+unaffected by the file split.  Modules of one cell form a chain (each loads the previous one)
+and the assembly builds `pc` with `catP`, `pck` with `foldLit`, `pcv` with `unfO`.
+
+**New rule:** every generated bank module must use its **own namespace** (A = `PsiB48`,
+B1a = `PsiB911`, cell 12 = `PsiB12`), because they all define `pCap4`/the engine; otherwise no
+single file can load two of them.  A = `walk_smalltier_bankA` and B1a = `walk_smalltier_bankB1a`
+were regenerated and recompiled under the new namespaces.
+
+| module | content | result |
+|---|---|---|
+| `walk_split9a` / `9b` / `9asm` | cell 9 parts 0..3 / 4..7 / assembly | **EXIT=0**: 56 s / 5.87 GB; 49 s / 6.00 GB (cross-file cin); 33 s / 5.48 GB + **`PsiT9.pc9s = Psi12.pc9`** and `pck9s.val = pck9.val` by `decide +kernel` |
+| `walk_split12_m0` | cell 12 parts 0..7 (0.258e9 ints) | **EXIT=0**, 178 s, peak 7.96 GB, swap 10.7 GB |
+| `walk_split12_m1` | cell 12 parts 8..11 (0.258e9) | **EXIT=0**, 1325 s, peak 8.06 GB, swap 15.3 GB |
+| `walk_split12_m2` | cell 12 parts 12..13 (0.179e9) | **EXIT=0**, 934 s, peak 8.10 GB, swap 18.3 GB |
+| `walk_split12_asm` | cell 12 assembly (`pc12s`, `pck12s`, `pcv12s`, `pck12s_pos`) | **EXIT=0**, 29 s, peak 5.54 GB |
+| `walk_smalltier_bankA` (PsiB48) | cells 4..8 | **EXIT=0**, 200 s, peak 6.70 GB |
+| `walk_smalltier_bankB1a` (PsiB911) | cells 9..11 | **EXIT=0**, 227 s, peak 7.90 GB, swap 8.75 GB |
+| `walk_all` | coverage theorem for cells 4..12 | **EXIT=0**, 22 s, peak 4.14 GB |
+
+**Coverage: cells 4..12 = 9 of the 10 cells = 239,073,291 / 265,636,990 = 90.0% of the bank
+digits, all kernel-computed and with the cell fold proved non-zero.**
+
+Cell 13 (the last cell, integers 8.68e8 .. 1.794e9): the chain module `walk_split13_m0`
+(parts 0..1, 0.233e9 integers) was killed by the watchdog **twice** after 69-74 s at swap
+20.1-20.8 GB (peak RSS 7.64-7.86 GB).  Even the smallest 2-part slice of cell 13 exceeds the
+box's swap budget, so cell 13 is a **>16 GB-machine** item (the six generated cell-13 modules
+`walk_split13_m0..m4` and `walk_split13_asm` are left ready, self-checked).

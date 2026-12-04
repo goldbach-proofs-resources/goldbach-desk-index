@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Bitwise
 import Mathlib.Tactic.NormNum.Prime
 import Conjectures.Cuts.Task205278aa2a17617033c3bd76
 
-namespace Psi12
+namespace PsiB911
 open Finset W11bKnots W11bMoment W11bDirichlet W11bAltRoom W11bPack W11bCDF
 open ChebyshevRangeA94d ChebyshevRangeA94d.PsiHybrid
 open scoped Classical
@@ -753,4 +753,4 @@ theorem pcv11_eq (cell_of : {c h v x : ℕ} → (hv : v = foldLit c h x) → (h1
     catP x y s = bankSlice a n) : pcv11 = bankSlice 292200689 26563699 :=
   (cell_of pck11.sound pck11_pos).trans (pc11_eq p6f_block p6f_word p6f_jn p6f_hi p6f_up p6f_lo p6f_mid p6f_last p6f_cat)
 
-end Psi12
+end PsiB911

@@ -161,3 +161,21 @@ assembly; nothing in our tier file depends on it.
 | big tier bank layer (5.6e9) | ~280 min | ~8 GB |
 | big tier rows data (8 shards) | ~2.1 h | 8×100 MB bitmaps |
 | big tier 9 row files | 3-6 h | 7-8 GB each |
+
+### 2.5 Part-level splitting (2026-12-05): cells 4..12 done, cell 13 needs 16 GB
+
+When a cell is too big for one compile, its **parts** can be spread over a chain of modules:
+each module defines a consecutive run of parts (`bp<c>_<i> := natK (bankPart ... cin ...)`), the
+first part of module `i+1` takes its `cin` from the last part of module `i` (cross-file
+`partC`), and an assembly module loads the chain and builds `pc` with `catP`, `pck` with
+`foldLit`, `pcv` with `unfO` (`stage3/gensplit.py`).  Requirements: every module of the chain uses
+its **own namespace** (all of them define `pCap4`/the engine), and the assembly must know the
+cell's part list (c/h per part, `last_bank_cell`).
+
+Measured (single process, relaxed watchdog):
+`walk_split12_m0` 178 s / 7.96 GB / swap 10.7 GB; `m1` 1325 s / 8.06 / 15.3; `m2` 934 s /
+8.10 / 18.3; assembly 29 s / 5.54.  Cell 9 split: 56 s / 49 s / 33 s (cross-file equality proved
+by `decide +kernel` against the single-file `pc9`).
+Cell 13's smallest 2-part slice was killed twice at swap 20 GB after ~70 s ⇒ cell 13 needs
+`>= 16 GB` physical memory even with part splitting; the six files are generated and
+self-checked (`walk_split13_m0..m4`, `walk_split13_asm`).
