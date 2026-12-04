@@ -199,3 +199,39 @@ assembly) is a ≥16 GB RAM item**, joining the pre-split B1b/B2 files in the "b
 **Remaining work.** M4b (plan/grid/section/page data, pure Python) is being produced; M4c's assembly
 is the ≥16 GB item. The complete "what this box can do / what needs 16 GB / what needs the cut
 channel" split will be published as `WORK-BOUNDARY.md`.
+
+## M4b machine check (2026-12-05 02:15): the hand-derived plan had two errors; both fixed
+
+A predicate evaluator (`plan4.py`) implementing `GridOK / PlanOK / OnGrid / CfgOK` from
+`Task875e:709–737` was run over the hand-derived plan. It found **two real errors**:
+
+* `pl3a`'s right slice starts at `(16−j)·CW`, not `(12−j)·CW` (the hand version made `p3a`/`g3a`
+  false);
+* `gridQ2` must contain `7·CW` (the quad entry `(9CW,10CW,7CW,…)`), i.e. `[7,8,9,10]·CW`.
+
+After the fixes, **`CfgOK` reports 39/39 predicates true**. The verified plan data:
+`TM = 9·CW`, `TP = 7·CW`, `HP1/HP2 = 5/6·CW`, `UQ = 10·CW`, `HQ1/HQ2 = 119,160,519/132,066,243`;
+`gridB = [4..9]CW ∪ [TT] ∪ [10..12]CW`, `gridQ = [7..12]CW`, `gridQ2 = [7..10]CW`; the four lists
+`pl2` (5), `pl3a` (3), `pl3b` (3), `pl4` (2) satisfy `u+a = 16·CW`, `b+u = KS+WN`,
+`(v−u)+(b−a) = 65,424,118 ≤ NM` and `KS ≤ u+a+33,554,424`.
+
+**Certificate pre-check (exact `CW×(CW+WN)` big-integer products).** `cert4.py` recomputes the
+`pl2` products and tests every 16-bit digit against `2^12`:
+
+| entry | left cell | left atoms | product max digit | < 4096 |
+|---|---|---|---|---|
+| 0 | 4 | 298 | **2832** | yes (1.4× margin) |
+| 1 | 5 | 1185 | **2408** | yes (1.7× margin) |
+| 2 | 6 | — | running (`cert4b.py`) | — |
+| 3 | 7 | — | running | — |
+| 4 | 8 | — | running | — |
+
+Entries 2–4 use left cells with 4×–400× more atoms and are the real risk; if one exceeds 4096 the
+fix is to move that entry's right slice down one or two cells (`a` smaller, atoms sparser) while
+keeping `b+u = KS+WN`, and `gridQ/gridB` still have room.
+
+**The trines/quads (8 entries) are not pre-checked in Python**: their right arrays are the `slQ`/`slQ2`
+pair/quad sum histograms, so only M4c's product layer can test them with the kernel's `certOK`. This
+is the single remaining unverified item and is labelled as such.
+
+See `M4B-PLAN-CHECK.md`, `WORK-BOUNDARY.md` (three lists: this box / ≥16 GB / cut channel).
