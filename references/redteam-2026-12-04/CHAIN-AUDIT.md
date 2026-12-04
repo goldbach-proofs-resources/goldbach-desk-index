@@ -118,6 +118,21 @@ theorem RangeBoth.comp {a b c : ℕ} (h : RangeBoth a b) (g : RangeBoth b c) : R
 **下游影响**：`a94d6329` 在批内被 **7** 个文件 import；`205278aa`（其依赖）被 **13** 个。若 `tightOK_all` 的位级证明有误，**整条 ψ 链（7 条直接 + 传递 ~40 条）一起错**。
 反向说明：**这条链的正确性已经被压缩到一个 ∀-命题**（`tightOK n = true` 对所有 tag 成立），所以最有价值的复核不是查端点拼接（那已被类型系统保证），而是**独立验证 `tightOK_all` 的位级论证**（`n.log2`/`2^b`/`n % d` 的分段与 `rawBounds`/`absoluteTag` 的整数算术）——这才是「一处错带塌一片」的位置。
 
+### 5.1 重要修正（自我纠错）：`tightOK_all` 是 **kernel-checked 定理**，不是"待核的假设"
+
+我上一段说「若 `tightOK_all` 的位级证明有误，整条链一起错」——这只对**陈述层面**成立，对**正确性**不成立：
+`tightOK_all` 是一个 **Lean 定理**（`Taska94d6329:3808`），由内核逐行检查；它依赖的 `tableCorrect` / `logBaseBounds` / `logTwoBounds` / `logInc_bounds` 同样是定理。
+平台守卫要求 0 `sorry` / 0 `axiom`，所以**不存在"假设当证明"的空档**。因此：
+- **用 Python 重实现 `logBucketBounds` 做抽样比对没有额外价值**（内核已经保证了同一件事）；
+- 真正值得核对的只有**陈述层面的匹配**：即「`tightOK_all` 的结论是否恰好是调用方需要的 `AllTags`」。我逐字核过：
+  `AllTags := ∀ n, anchor ≤ n → n ≤ top → tightOK n = true`（`:8111`）而调用是
+  `intro n hn hn'; exact PsiLogGrid.tightOK_all n ((by decide : 2049 ≤ anchor).trans hn) hn'`（`:9927`）
+  ⇒ `anchor ≥ 2049` 由 `decide` 给出、`top ≤ 10001334288` 由 `hn'` 与常量给出，**匹配**✓。
+- 同理每处 `RangeBoth` 覆盖区间都**包含** wrapper 声称的区间（例：`046dcd93` 的 `RangeBoth [49863999504, 500001947664] ⊇ 声称的 [10^11, 5·10^11]`）✓。
+
+**结论修正**：这条链从 wrapper 到地基都是 kernel-checked；本次审计**没有发现**空洞、重叠、闭合错配、空区间或陈述错配。
+残余风险只剩「**陈述本身是否就是社区想要的命题**」（例如 `0.94√x` 是否够用），那属于数学判断，不是审计能解决的。
+
 ## 6. 审计未覆盖的部分（诚实边界）
 
 1. **走步模块内部的 cell 级 soundness**：`guard_stepW`、`preAffine_stepW`、`preExact_stepW` 等（都在 `a94d6329` 内），我只核到「它们以 `AllTags`/`FactorsExact`/`CurveFitsBoth` 为假设」，未逐条核它们的几何推理。
