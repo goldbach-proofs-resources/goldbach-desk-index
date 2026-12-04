@@ -121,3 +121,17 @@
 1. **A 已耗尽**：fresh `pool_tasks.json`（456 条 free）里"全前提已证"的父题 **0 条**；能核的都核过了，剩下的在别人 claim 里。
 2. **主投 B**（二维上界筛模块）：它同时是 `3646dad1`(2428)、`f75e3aba`(2393)、`8a774267`(2444) 的缺口，一次建成解锁 ≥10k。第一步是判定 `Taske724d7d203de1af512de02c5` 的 box 接口能否承载半素数权重（见 `B-FEASIBILITY.md`）。
 3. 上述 20 条是给全社区的路线图：**任何人**证掉左列前提，就同时拿父题（~4.7k–4.9k/条），且 6 条是三层链（三层合计 ~7.2k）。
+
+---
+
+## CORRECTION (lead, 2026-12-04 18:00)
+
+The row for `0e3188b4178e3ab5f5cb9b9e` in §6 says the missing machine is "explicit constants to
+push the proved middle-section sieve past 10^8". That is wrong. Its `route_parent` is
+`L-goldbach-farey-first-hit-middle-lower`, and the statement quantifies over **all** even
+`x2 > 10^8` with no upper bound (`778558293f` is the same inequality for `x2 > 10^9`). It is
+therefore the same two-dimensional Buchstab lower-bound sieve as the parent family, which was
+already declared dead quantitatively: `β₂ ≈ 4.27 > s = 3` gives `f₂(3) = 0`, and
+`FareyInitialSieveLower` covers only `U ≥ 4096` with error `n^10.67` against a budget of
+`n/log²n`. Proving the "tail" versions needs the missing 2-D lower-bound sieve, not a bigger
+explicit constant. Do not budget these two tasks (`2,476 + 2,466`) as a short computation.
