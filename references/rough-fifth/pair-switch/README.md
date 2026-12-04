@@ -45,3 +45,13 @@ acceptance test requires it to compile.
    state the sum with explicit `Finset.sum` and the instance arguments.
 2. The intuitive inequality "box mass ≤ count × count" (`pairBoxWeight_le_mass`) is **false** in
    Lean as stated; the correct statement is the equality `pairBoxMass_eq_card_mul_card`.
+
+## Status of the companion files in this directory
+
+* `RoughFifthPairInterface.lean` — compiles (`EXIT=0`, 91 s); it only needs this module plus
+  `Mathlib`. It fixes the three M1 input Props and the assembly contract.
+* `RoughFifthPairSwitchLinked.lean` — a **draft**, not yet compiled. It states the `rfl`-level
+  correspondence between the self-contained definitions and the proved modules
+  (`Taske724…`, `RoughFifthMass`). It cannot elaborate from a clean tree because those two source
+  modules are 1 MB / 2 MB and have no .olean in the local build; building them takes ~2–2.5 h and
+  is scheduled separately. Do not cite it as checked before that compile.
