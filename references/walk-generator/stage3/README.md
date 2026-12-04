@@ -42,3 +42,31 @@ runs each shell in its own PID namespace, so it cannot see another session's Lea
 
 See `RESULTS-bank-validation.md` for the bank layer and `../../WALK-GENERATOR-SPEC.md` for the
 engine.
+
+
+## M2: the new-tier bank literals are accepted by the kernel (2026-12-04 19:40)
+
+* `walk_smalltier_bankA.lean` (cells 4..8, 1,015 lines / 87,688 B) — **EXIT=0, 210 s, peak 5.99 GB**,
+  olean 34.7 MB. Full per-cell proofs: `bp*_pos` (`decide +kernel`), `pc*_eq`/`pck*_pos`/`pcv*_eq`
+  as conditional theorems with the `p6f_*` statements as verbatim hypotheses.
+* `walk_smalltier_bankB.lean` (cells 9..13, 969 lines / 116,257 B) — self-check ALL MATCH; compile
+  pending (85–95 min, ~6.3 GB).
+* Tier: `A0 = 1,000,002,830,352`, `B = 1,010,003,099,664`, `pCap4 = 1,793,966,429`,
+  `CW = 26,563,699`, `TA = 4·CW`, `KS = 17·CW`, `NG = 47`, `WN = 12,296,720`, cells 4..13.
+* Data: 158,763,133 atoms, 265,636,990 digits, all 76 parts pass the `bankPart` conditions and decode
+  to the true `H` slices.
+
+### A second layout rule, and a non-obvious failure mode
+
+The generator had to choose the fold width **per part**: a `c`-fold is lossless iff every digit is
+`< 2^(16/c)`, so the accepted files' `c = 16 → 8 → 4` switching happens exactly where the digits
+reach 2/4/16 (the top part needs `c = 2`). Hard-coding `c = 16` makes `bankPart` return 0 from the
+first digit ≥ 2 onward.
+
+When the bank is split into two files, the split must be told the **global** last cell
+(`last_bank_cell = 13`). Taking `cells[-1]` makes the last cell of the first half believe it is the
+bank's last cell, so it emits `ok = true`; `p6f_hi` then expects the shape
+`Nat.ble (succ b) (tg (succ hi))`, cannot unify it with `true`, and the failing higher-order
+unification burns the elaboration recursion budget. The symptom (`maximum recursion depth`) looks
+like a size problem; the cause is a wrong `ok` flag. (Raising `maxRecDepth` does not fix it: a
+separate attempt with `maxRecDepth 1000000` still failed at 230 s / 7.0 GB.)

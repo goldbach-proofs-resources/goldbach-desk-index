@@ -47,11 +47,15 @@ RATIO = gen.RATIO                 # the accepted cut ratio (1.4995)
 # data
 # ----------------------------------------------------------------------------------------
 def load_data(pcap):
-    a = np.load(os.path.join(HERE, 'atoms_%d.npz' % pcap))
-    N = a['n']
-    T = a['tag']
+    """atoms + histogram of a cap: the streamed form (bank_hist2) or the npz form."""
+    nb = os.path.join(HERE, 'atoms_%d_n.bin' % pcap)
+    tb = os.path.join(HERE, 'atoms_%d_t.bin' % pcap)
     H = np.load(os.path.join(HERE, 'H_%d.npy' % pcap), mmap_mode='r')
-    return N, T, H
+    if os.path.exists(nb) and os.path.exists(tb):
+        # in RAM: `np.searchsorted` on a memmap re-reads the whole file (5 s per lookup)
+        return (np.fromfile(nb, dtype=np.uint64), np.fromfile(tb, dtype=np.uint32), H)
+    a = np.load(os.path.join(HERE, 'atoms_%d.npz' % pcap))
+    return a['n'], a['tag'], H
 
 
 def row_leaf(rho):
@@ -61,12 +65,22 @@ def row_leaf(rho):
 
 
 def unit_digits(u, N, T):
-    """Digits of the 562-rough atoms of (lo, hi] at 16-bit offsets tag - base."""
-    i0 = np.searchsorted(N, u['lo'], side='right')
-    i1 = np.searchsorted(N, u['hi'], side='right')
+    """Digits of the 562-rough atoms of (lo, hi] at 16-bit offsets tag - base.
+
+    Only the offsets that occur are touched (a leaf's tag span can be millions of digits
+    even when it holds a handful of atoms); the 16-bit buffer is the part's digit span.
+    """
+    # NB: a Python-int key makes numpy cast the 1.27 GB uint64 array on every call (2 s);
+    # pass a matching numpy scalar instead.
+    i0 = np.searchsorted(N, np.uint64(u['lo']), side='right')
+    i1 = np.searchsorted(N, np.uint64(u['hi']), side='right')
     off = T[i0:i1].astype(np.int64) - u['base']
-    cnt = np.bincount(off, minlength=int(off.max()) + 1).astype('<u2')
-    return int.from_bytes(cnt.tobytes(), 'little')
+    if len(off) == 0:
+        return 0
+    uni, cnt = np.unique(off, return_counts=True)
+    buf = np.zeros(int(off.max()) + 1, dtype='<u2')
+    buf[uni] = cnt
+    return int.from_bytes(buf.tobytes(), 'little')
 
 
 def units_for_window(TA, end):
@@ -86,16 +100,143 @@ def units_for_window(TA, end):
 
 
 # ----------------------------------------------------------------------------------------
+# the bank tree's leaf units (the granularity of a cell's J), canonical order
+# ----------------------------------------------------------------------------------------
+WORD = 3145728
+
+
+def unit_leafS(i, leaf):
+    w = 24 << i
+    lo = w * leaf
+    hi = lo + w * 64
+    return dict(kind='leafS', i=i, leaf=leaf, lo=lo, hi=hi, base=tg(lo + 1) - 1,
+                expr='(tree (leafS %d) 6 %d)' % (i, leaf // 64))
+
+
+def unit_blockL(e, j):
+    w = 196608 << e
+    lo = w * j
+    hi = lo + w
+    return dict(kind='blockL', e=e, j=j, lo=lo, hi=hi, base=tg(lo + 1) - 1,
+                expr='(blockL %d %d)' % (e, j))
+
+
+def unit_leafW(w):
+    lo = WORD * w
+    hi = lo + WORD
+    return dict(kind='leafW', w=w, lo=lo, hi=hi, base=tg(lo + 1) - 1,
+                expr='(leafW %d)' % w)
+
+
+def canonical_units(cap):
+    """all leaves of the bank tree from integer 384 to the cap, in order.
+
+    rowLeaf 2..127 (integers 384..24576), the seven octaves of `tree (leafS i) 6 q`
+    (24576..3145728), blockL e j for e<4 (3145728..50331648), then leafW w (50331648..).
+    """
+    us = [row_leaf(r) for r in range(2, 128)]
+    for i in range(7):
+        for q in range(16):
+            us.append(unit_leafS(i, 1024 + 64 * q))
+    for e in range(4):
+        for j in range(16, 32):
+            us.append(unit_blockL(e, j))
+    W = cap // WORD
+    for w in range(16, W + 1):
+        u = unit_leafW(w)
+        if u['lo'] < cap < u['hi']:
+            u['hi'] = cap              # the leaf's histogram is cut at the cap (`wbits`)
+        us.append(u)
+    assert us[0]['lo'] == 384 and us[-1]['hi'] == cap, (us[0], us[-1], cap)
+    for a, b in zip(us, us[1:]):
+        assert a['hi'] == b['lo'], ('gap', a, b)
+    for u in us:
+        assert u['lo'] < cap
+    return us
+
+
+def cells_of(cap, CW, TA):
+    """cell windows [c*CW, (c+1)*CW) that cover the tags [TA, tg cap]."""
+    assert TA % CW == 0
+    c0 = TA // CW
+    c1 = tg(cap) // CW
+    return list(range(c0, c1 + 1))
+
+
+def units_of_cell(units, cell_start, cell_end):
+    """the units whose tag-digit range intersects [cell_start, cell_end)."""
+    idx = [k for k, u in enumerate(units)
+           if u['base'] + 1 < cell_end
+           and (units[k + 1]['base'] + 1 if k + 1 < len(units) else 1 << 62) > cell_start]
+    assert idx, (cell_start, cell_end)
+    assert idx == list(range(idx[0], idx[-1] + 1)), ('non-consecutive units', idx)
+    return units[idx[0]:idx[-1] + 1]
+
+
+# ----------------------------------------------------------------------------------------
 # our partition of one cell (free choice; the accepted ratio lands on the accepted cuts)
 # ----------------------------------------------------------------------------------------
+def _max_digit(X, n):
+    if X == 0:
+        return 0
+    a = np.frombuffer(X.to_bytes(2 * n, 'little'), dtype='<u2')
+    return int(a.max()) if len(a) else 0
+
+
+def choose_c(maxdigit):
+    """the fold `c` is lossless iff every digit is `< 2^(16//c)`: 16 -> 1, 8 -> 3, 4 -> 15."""
+    if maxdigit <= 1:
+        return 16
+    if maxdigit <= 3:
+        return 8
+    if maxdigit <= 15:
+        return 4
+    if maxdigit <= 255:
+        return 2
+    return 1
+
+
+def cell_parts(us, cell_start, cell_end, maxd):
+    """OUR partition: runs of consecutive units with digit width <= maxd.
+
+    The partition is a free choice (soundness is per-part via `IsBank`/`bankPart`); this rule
+    is uniform over all cells and only bounds the kernel cost of one literal.  A part starts at
+    the generated cut `a_i = tg(first integer of the run + 1) - 1` (a_0 = cell start).
+    """
+    for u in us:
+        assert 'digits' in u
+
+    def cut(k):
+        # cut tag of the boundary integer lo_k: `max(tg lo, base of the next unit)`.
+        # Low n: the tag of `lo` is far below `tg(lo+1)-1`, so the cut is the unit base (875e's
+        # cell 5).  High n: consecutive integers share their tag, so the tag of `lo` itself is
+        # one above the base and the digit at it travels to the next part as the carry.
+        if k == len(us):
+            return cell_end
+        if k == 0:
+            return cell_start
+        lo = us[k]['lo']
+        return max(tg(lo), tg(lo + 1) - 1)
+
+    groups, i = [], 0
+    while i < len(us):
+        e = i + 1
+        while e < len(us) and cut(e + 1) - cut(i) <= maxd:
+            e += 1
+        groups.append(us[i:e])
+        i = e
+    return groups
+
+
 def plan_cell(units, TA, end, N, T, ratio=RATIO):
+    """M1 path: the accepted ratio partition (used only to reproduce 875e cell 5 byte-exactly)."""
     for u in units:
         u['digits'] = unit_digits(u, N, T)
     groups = gen.plan_parts(units, ratio)
     parts = []
     for i, g in enumerate(groups):
-        j = gen.join_units(g)                     # right-nested jn, digits, base, lo, hi
-        a = TA if i == 0 else tg(g[0]['lo'] + 1) - 1
+        j = gen.join_units(g)
+        a = TA if i == 0 else max(tg(g[0]['lo']), tg(g[0]['lo'] + 1) - 1)
         parts.append(dict(idx=i, units=g, J=j, a=a))
     for i, p in enumerate(parts):
         p['n'] = (parts[i + 1]['a'] if i + 1 < len(parts) else end) - p['a']
@@ -114,6 +255,47 @@ def plan_cell(units, TA, end, N, T, ratio=RATIO):
                 lo0 = p['units'][0]['lo']
                 p['ok_lean'] = '(Nat.blt (Nat.succ (tg %d)) %d)' % (lo0, p['a'])
                 p['ok'] = tg(lo0) + 1 < p['a']
+    return parts
+
+
+def parts_of_cell(us, cell_start, cell_end, maxd, last_cell=False):
+    """parts with the fold `c` chosen from the actual digit size (the accepted files' 16/8/4 rule).
+
+    In the last cell of a bank the window runs past `tg pCap4`, so its last part uses `ok = true`.
+    """
+    groups = cell_parts(us, cell_start, cell_end, maxd)
+    parts = []
+    for i, g in enumerate(groups):
+        j = gen.join_units(g)
+        a = cell_start if i == 0 else max(tg(g[0]['lo']), tg(g[0]['lo'] + 1) - 1)
+        parts.append(dict(idx=i, units=g, J=j, a=a))
+    cin = 0
+    for i, p in enumerate(parts):
+        last = (i == len(parts) - 1)
+        p['n'] = (parts[i + 1]['a'] if not last else cell_end) - p['a']
+        X = gen.cut_seg(p['J']['digits'], p['J']['base'], p['a'], p['n']) + cin
+        p['c'] = choose_c(_max_digit(X, p['n']))
+        p['h'] = -(-p['n'] // p['c'])
+        p['dl'] = i != 0
+        p['dh'] = not last
+        if last:
+            if last_cell:
+                p['ok_lean'] = 'true'
+                p['ok'] = True
+            else:
+                p['ok_lean'] = '(Nat.ble (Nat.succ %d) (tg (Nat.succ %d)))' % (cell_end, p['J']['hi'])
+                p['ok'] = (cell_end + 1) <= tg(p['J']['hi'] + 1)
+        else:
+            p['ok_lean'] = 'true'
+            p['ok'] = True
+            if i == 0 and p['units'][0]['lo'] > 384:
+                lo0 = p['units'][0]['lo']
+                p['ok_lean'] = '(Nat.blt (Nat.succ (tg %d)) %d)' % (lo0, p['a'])
+                p['ok'] = tg(lo0) + 1 < p['a']
+        L, cy = bank_part(p['J']['digits'], p['J']['base'], p['a'], p['n'], cin,
+                          p['c'], p['h'], p['dl'], p['dh'], p['ok'])
+        assert L != 0, ('bankPart failed', cell_start, i, p['n'], p['c'], p['ok'])
+        cin = cy
     return parts
 
 
@@ -153,35 +335,41 @@ def check_cell(parts, TA, end, H):
 # ----------------------------------------------------------------------------------------
 # emission: the literal declarations (same text as the accepted file, `q` prefix)
 # ----------------------------------------------------------------------------------------
-def emit_defs(parts, TA, end, prefix=PREFIX):
-    cell = prefix + 'bp%d' % CELL
+def emit_defs(parts, cell_id, TA, end, prefix=PREFIX):
+    name = prefix + 'bp%d' % cell_id
     out = []
     for i, p in enumerate(parts):
-        cin = '0' if i == 0 else '(partC %s_%d.val %d)' % (cell, i - 1, parts[i - 1]['h'])
+        cin = '0' if i == 0 else '(partC %s_%d.val %d)' % (name, i - 1, parts[i - 1]['h'])
         out.append('noncomputable def %s_%d := natK (bankPart %s %d %d %s %d %d %s %s %s)'
-                   % (cell, i, p['J']['expr'], p['a'], p['n'], cin,
+                   % (name, i, p['J']['expr'], p['a'], p['n'], cin,
                       p['c'], p['h'], 'true' if p['dl'] else 'false',
                       'true' if p['dh'] else 'false', p['ok_lean']))
-    ue = ['(unfO %d %d (partO %s_%d.val %d))' % (p['c'], p['h'], cell, p['idx'], p['h'])
+    ue = ['(unfO %d %d (partO %s_%d.val %d))' % (p['c'], p['h'], name, p['idx'], p['h'])
           for p in parts]
     ns = [p['n'] for p in parts]
-    pc = prefix + 'pc%d' % CELL
+    pc = prefix + 'pc%d' % cell_id
     ch = -(-(end - TA) // 16)
     out.append('/-- cell %d of the bank from its parts: the digits of the tags `[%d, %d)` -/'
-               % (CELL, TA, end))
+               % (cell_id, TA, end))
     out.append('noncomputable def %s : ℕ := %s' % (pc, gen.emit_catp(ue, ns)))
-    out.append('noncomputable def %spck%d := natK (foldLit 16 %d %s)' % (prefix, CELL, ch, pc))
-    out.append('/-- cell %d of the bank, read from one folded literal -/' % CELL)
+    out.append('noncomputable def %spck%d := natK (foldLit 16 %d %s)' % (prefix, cell_id, ch, pc))
+    out.append('/-- cell %d of the bank, read from one folded literal -/' % cell_id)
     out.append('noncomputable def %spcv%d : ℕ := unfO 16 %d (partO %spck%d.val %d)'
-               % (prefix, CELL, ch, prefix, CELL, ch))
+               % (prefix, cell_id, ch, prefix, cell_id, ch))
     return out
 
 
-# ----------------------------------------------------------------------------------------
-# emission: the proof script
-# ----------------------------------------------------------------------------------------
 def _atom(u):
-    return 'p6f_row 0 %d %d %d (by decide)' % (u['rho'], u['lo'], u['hi'])
+    k = u['kind']
+    if k == 'rowLeaf':
+        return 'p6f_row 0 %d %d %d (by decide)' % (u['rho'], u['lo'], u['hi'])
+    if k == 'leafS':
+        return 'p6f_oct %d %d %d %d (by decide)' % (u['i'], u['leaf'] // 64, u['lo'], u['hi'])
+    if k == 'blockL':
+        return 'p6f_block %d %d %d %d (by decide)' % (u['e'], u['j'], u['lo'], u['hi'])
+    if k == 'leafW':
+        return 'p6f_word %d %d %d (by decide)' % (u['w'], u['lo'], u['hi'])
+    raise ValueError(k)
 
 
 def _jn(us):
@@ -206,18 +394,21 @@ def _cat(parts, lo, hi):
 
 def pack_names(parts):
     """the p6f_* facts the generated script uses, in signature order."""
-    names = ['p6f_row', 'p6f_jn', 'p6f_hi', 'p6f_up']
+    kinds = set(u['kind'] for p in parts for u in p['units'])
+    names = [n for k, n in (('rowLeaf', 'p6f_row'), ('leafS', 'p6f_oct'),
+                            ('blockL', 'p6f_block'), ('leafW', 'p6f_word')) if k in kinds]
+    names += ['p6f_jn', 'p6f_hi', 'p6f_up']
     names.append('p6f_bottom' if parts[0]['units'][0]['lo'] <= 384 else 'p6f_lo')
     names += ['p6f_mid', 'p6f_last', 'p6f_cat']
     return names
 
 
-def proof_body(parts, TA, end, prefix=PREFIX):
+def proof_body(parts, cell_id, TA, end, prefix=PREFIX):
     """the text of the proof, identical in shape to the accepted file's cell block."""
-    cell = prefix + 'bp%d' % CELL
+    cell = prefix + 'bp%d' % cell_id
     k = len(parts)
     assert k >= 2, 'single-part cells use p6f_lo2/p6f_hi2: not implemented yet'
-    pc = prefix + 'pc%d' % CELL
+    pc = prefix + 'pc%d' % cell_id
     out = []
     for i, p in enumerate(parts):
         out.append('  have U%d := %s' % (i, _jn(p['units'])))
@@ -245,12 +436,12 @@ def _pack_binders(names, hyps):
     return ' '.join('(%s : %s)' % (n, hyps[n]) for n in names)
 
 
-def emit_proofs(parts, TA, end, hyps, prefix=PREFIX):
+def emit_proofs(parts, cell_id, TA, end, hyps, prefix=PREFIX):
     """signatures with the p6f_* statements as explicit hypotheses + the generated body."""
-    cell = prefix + 'bp%d' % CELL
-    pc = prefix + 'pc%d' % CELL
+    cell = prefix + 'bp%d' % cell_id
+    pc = prefix + 'pc%d' % cell_id
     k = len(parts)
-    body = proof_body(parts, TA, end, prefix)
+    body = proof_body(parts, cell_id, TA, end, prefix)
     names = pack_names(parts)
     out = []
     for i in range(k):
@@ -259,21 +450,21 @@ def emit_proofs(parts, TA, end, hyps, prefix=PREFIX):
     out.append('theorem %s_eq %s : %s = bankSlice %d %d := by'
                % (pc, _pack_binders(names, hyps), pc, TA, end - TA))
     out.extend(body)
-    out.append('theorem %spck%d_pos : 1 ≤ %spck%d.val := by' % (prefix, CELL, prefix, CELL))
+    out.append('theorem %spck%d_pos : 1 ≤ %spck%d.val := by' % (prefix, cell_id, prefix, cell_id))
     out.append('  decide +kernel')
     out.append('theorem %spcv%d_eq (cell_of : %s) %s : %spcv%d = bankSlice %d %d :='
-               % (prefix, CELL, hyps['cell_of'], _pack_binders(names, hyps),
-                  prefix, CELL, TA, end - TA))
+               % (prefix, cell_id, hyps['cell_of'], _pack_binders(names, hyps),
+                  prefix, cell_id, TA, end - TA))
     out.append('  (cell_of %spck%d.sound %spck%d_pos).trans (%s_eq %s)'
-               % (prefix, CELL, prefix, CELL, pc, ' '.join(names)))
+               % (prefix, cell_id, prefix, cell_id, pc, ' '.join(names)))
     return out
 
 
 # ----------------------------------------------------------------------------------------
 # the p6f_* lemma statements, verbatim from the accepted source, as section hypotheses
 # ----------------------------------------------------------------------------------------
-HYP_NAMES = ['p6f_row', 'p6f_jn', 'p6f_hi', 'p6f_up', 'p6f_bottom', 'p6f_mid',
-             'p6f_last', 'p6f_cat', 'p6f_lo', 'cell_of']
+HYP_NAMES = ['p6f_row', 'p6f_oct', 'p6f_block', 'p6f_word', 'p6f_jn', 'p6f_hi', 'p6f_up',
+             'p6f_bottom', 'p6f_mid', 'p6f_last', 'p6f_cat', 'p6f_lo', 'cell_of']
 
 
 def _split_top(text):
@@ -362,7 +553,178 @@ def norm_tokens(lines, strip_prefix=True):
 
 
 # ----------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------
+# M2: the bank literal layer of a whole tier (standalone module)
+# ----------------------------------------------------------------------------------------
+ACCEPTED_SRC = os.path.join(WALK, 'src', 'Task875e5842896d193009aad8d8.lean')
+
+
+def engine_subset(cap, sumseg_last):
+    """875e lines 119-402 (B.1 lanes, B.2 tag, B.3 bank) with the tier edits."""
+    L = open(ACCEPTED_SRC, encoding='utf-8').read().split('\n')
+    e = '\n'.join(L[118:402])
+    old_leafw = '(cond (Nat.blt w 170) (wordH w) (0, 4294967296))'
+    assert old_leafw in e
+    bound = cap // WORD + 1
+    e = e.replace(old_leafw, '(cond (Nat.blt w %d) (wordH w) (0, 4294967296))' % bound)
+    old_seg = 'sumSeg segExpr t len 7 21'
+    assert old_seg in e
+    e = e.replace(old_seg, 'sumSeg segExpr t len 7 %d' % sumseg_last)
+    return e, bound, sumseg_last
+
+
+def literal_helpers():
+    """875e L.1: the Memo/Pm wrappers and `natK` (the literal of a number)."""
+    L = open(ACCEPTED_SRC, encoding='utf-8').read().split('\n')
+    i0 = next(i for i, l in enumerate(L) if l.startswith('structure LMem '))
+    i1 = next(i for i, l in enumerate(L) if l.startswith('noncomputable def listK '))
+    return '\n'.join(L[i0:i1])
+
+
+def emit_bank_module(cap, CW, TA, cells, out_path, maxd, prefix='', log=print, data_pcap=532864747,
+                     last_bank_cell=None):
+    N, T, H = load_data(data_pcap)      # the atoms are valid for every integer <= their cap
+    us = canonical_units(cap)
+    L = open(ACCEPTED_SRC, encoding='utf-8').read().split('\n')
+    segs = [k for k in range(7, 40) if 3 * (1 << k) <= cap]
+    sumseg_last = segs[-1]
+    assert sumseg_last == 29, segs
+    eng, bound, _ = engine_subset(cap, sumseg_last)
+    helpers = literal_helpers()
+    B10 = '\n'.join(L[651:692])
+    hyps = extract_hypotheses(ACCEPTED_SRC)
+
+    import time as _t
+    cell_parts_all = {}
+    ok_all = True
+    t_cells = _t.time()
+    for c in cells:
+        cs, ce = c * CW, (c + 1) * CW
+        fus = units_of_cell(us, cs, ce)
+        for u in fus:
+            u['digits'] = unit_digits(u, N, T)
+        parts = parts_of_cell(fus, cs, ce, maxd,
+                              last_cell=(c == (last_bank_cell if last_bank_cell is not None else cells[-1])))
+        okc = check_cell(parts, cs, ce, H)
+        tot = sum(p['n'] for p in parts)
+        log('cell %2d: units %3d parts %2d digits %d  %s  (%.1fs)'
+            % (c, len(fus), len(parts), tot, 'OK' if okc and tot == ce - cs else 'FAIL',
+               _t.time() - t_cells))
+        t_cells = _t.time()
+        ok_all &= okc and tot == ce - cs
+        cell_parts_all[c] = parts
+    assert ok_all, 'generation self-check failed'
+
+    out = []
+    out.append('import Mathlib.RingTheory.PowerSeries.Basic')
+    out.append('import Mathlib.Data.Nat.Bitwise')
+    out.append('import Mathlib.Tactic.NormNum.Prime')
+    out.append('import Conjectures.Cuts.Task205278aa2a17617033c3bd76')
+    out.append('')
+    out.append('namespace Psi12')
+    out.append('open Finset W11bKnots W11bMoment W11bDirichlet W11bAltRoom W11bPack W11bCDF')
+    out.append('open ChebyshevRangeA94d ChebyshevRangeA94d.PsiHybrid')
+    out.append('open scoped Classical')
+    out.append('')
+    out.append('/-! ## M2 (generated by `stage3/gencell.py`): the bank literal layer of the tier')
+    out.append('')
+    out.append('`pCap4 = %d`, cells of `CW = %d` digits from `TA = %d` (cells %d..%d).'
+               % (cap, CW, TA, cells[0], cells[-1]))
+    out.append('Each cell `c` is emitted as parts `bp<c>_<i> := natK (bankPart ...)`, the catP-tree')
+    out.append('`pc<c>`, the folded literal `pck<c>` and the unfolder `pcv<c>`; the kernel recomputes every')
+    out.append('literal from the joined-leaf histogram and our cuts.  The `p6f_*`/`cell_of` facts are held')
+    out.append('as verbatim explicit hypotheses (M2 validates the generated script against their real')
+    out.append('types; the accepted proofs of those lemmas carry over to the final file). -/')
+    out.append('')
+    out.append('/-- cap of the atoms of the pair term: `B / 563` -/')
+    out.append('abbrev pCap4 : ℕ := %d' % cap)
+    out.append('')
+    out.append(eng)
+    out.append('')
+    out.append(B10)
+    out.append('')
+    out.append(helpers)
+    out.append('')
+    out.extend(ACC_DEFS)
+    out.append('')
+    def with_opts(lines):
+        """`set_option X in` must go BEFORE a doc comment of the declaration it applies to."""
+        res = []
+        for l in lines:
+            if l.startswith('noncomputable def ') or l.startswith('theorem '):
+                if res and res[-1].startswith('/--'):
+                    doc = res.pop()
+                    res.append('set_option maxRecDepth 1000000 in')
+                    res.append('set_option maxHeartbeats 400000000 in')
+                    res.append(doc)
+                else:
+                    res.append('set_option maxRecDepth 1000000 in')
+                    res.append('set_option maxHeartbeats 400000000 in')
+            res.append(l)
+        return res
+
+    for c in cells:
+        out.extend(with_opts(emit_defs(cell_parts_all[c], c, c * CW, (c + 1) * CW, prefix)))
+        out.append('')
+    for c in cells:
+        out.extend(with_opts(emit_proofs(cell_parts_all[c], c, c * CW, (c + 1) * CW, hyps, prefix)))
+        out.append('')
+    out.append('end Psi12')
+    text = '\n'.join(out) + '\n'
+    open(out_path, 'w', encoding='utf-8').write(text)
+    log('wrote %s  (%d lines, %d bytes)' % (out_path, text.count('\n'), len(text.encode())))
+    return ok_all
+
+
+def run_cells(pcap, CW, TA, maxd):
+    N, T, H = load_data(pcap)
+    us = canonical_units(pcap)
+    cells = cells_of(pcap, CW, TA)
+    print('cap %d  tg cap = %d  units = %d  cells %d..%d (%d)'
+          % (pcap, tg(pcap), len(us), cells[0], cells[-1], len(cells)))
+    allok = True
+    for c in cells:
+        cs, ce = c * CW, (c + 1) * CW
+        last_cell = (c == cells[-1])
+        fus = units_of_cell(us, cs, ce)
+        for u in fus:
+            u['digits'] = unit_digits(u, N, T)
+        parts = parts_of_cell(fus, cs, ce, maxd)
+        if last_cell:
+            p = parts[-1]
+            p['ok_lean'] = 'true'
+            p['ok'] = True
+        ok = check_cell(parts, cs, ce, H)
+        tot = sum(p['n'] for p in parts)
+        ndig = sum(p['h'] * 16 for p in parts)
+        print('cell %2d: units %3d parts %2d digits %d %s  (literal bits %d)'
+              % (c, len(fus), len(parts), tot, 'OK' if ok and tot == ce - cs else 'FAIL', ndig))
+        allok &= ok and (tot == ce - cs)
+    print('ALL CELLS:', 'OK' if allok else 'FAIL')
+    return allok
+
+
 def main(cmd):
+    if cmd == 'bank':
+        cap = int(sys.argv[2])
+        CW = int(sys.argv[3])
+        TA = int(sys.argv[4])
+        spec = sys.argv[5]
+        out = sys.argv[6]
+        maxd = int(sys.argv[7]) if len(sys.argv) > 7 else 4000000
+        data_pcap = int(sys.argv[8]) if len(sys.argv) > 8 else 532864747
+        a, b = spec.split('-') if '-' in spec else (spec, spec)
+        cells = list(range(int(a), int(b) + 1))
+        last_bank_cell = int(sys.argv[9]) if len(sys.argv) > 9 else cells[-1]
+        return 0 if emit_bank_module(cap, CW, TA, cells, out, maxd,
+                                     data_pcap=data_pcap,
+                                     last_bank_cell=last_bank_cell) else 1
+    if cmd == 'cells':
+        pcap = int(sys.argv[2]) if len(sys.argv) > 2 else 532864747
+        CW = int(sys.argv[3]) if len(sys.argv) > 3 else 21247036
+        TA = int(sys.argv[4]) if len(sys.argv) > 4 else 106235180
+        maxd = int(sys.argv[5]) if len(sys.argv) > 5 else 4000000
+        return 0 if run_cells(pcap, CW, TA, maxd) else 1
     pcap = 532864747
     accepted = os.path.join(WALK, 'src', 'Task875e5842896d193009aad8d8.lean')
     TA, end = 106235180, 127482216           # the accepted cell 5 window
@@ -376,7 +738,7 @@ def main(cmd):
     assert sum(p['n'] for p in parts) == end - TA
 
     defs, acc_body = accepted_cell5(accepted)
-    mine_defs = emit_defs(parts, TA, end)
+    mine_defs = emit_defs(parts, CELL, TA, end)
     same_defs = all(mine_defs[i].replace('qb', 'b').replace('qp', 'p') == defs[i] for i in range(len(defs)))
     print('defs byte-exact vs accepted:', 'YES' if same_defs else 'NO')
     if not same_defs:
@@ -384,7 +746,7 @@ def main(cmd):
             if a.replace('qb', 'b').replace('qp', 'p') != b:
                 print('  GEN | ' + a)
                 print('  ACC | ' + b)
-    mine_body = proof_body(parts, TA, end)
+    mine_body = proof_body(parts, CELL, TA, end)
     tp = [t.replace('qb', 'b').replace('qp', 'p') for t in norm_tokens(mine_body)]
     ap = norm_tokens(acc_body)
     print('proof token-exact vs accepted:', 'YES' if tp == ap else 'NO (%d vs %d tokens)'
@@ -415,9 +777,9 @@ def main(cmd):
         lines.append('')
         lines.extend(ACC_DEFS)
         lines.append('')
-        lines.extend(emit_defs(parts, TA, end))
+        lines.extend(emit_defs(parts, CELL, TA, end))
         lines.append('')
-        lines.extend(emit_proofs(parts, TA, end, hyps))
+        lines.extend(emit_proofs(parts, CELL, TA, end, hyps))
         lines.append('')
         lines.append('end Psi12')
         dst = os.path.join(SCratch_LEAN, 'walk_m1_cell5.lean')
