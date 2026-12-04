@@ -114,3 +114,31 @@ module (only `Mathlib`, 414 lines, 51 declarations) with the box geometry, the p
 half-prime weight, the two-layer convolution, a reflected sieve for arbitrary weights, and the
 identity `pairBoxMass = card(half-primes) * card(primes in box)`. It compiles in 56 s (`EXIT=0`),
 axioms are the standard three, and the lead recompiled it independently (55.4 s, same olean size).
+
+
+## Where the two-dimensional question now stands (2026-12-04 18:35)
+
+Reading the proved Ω=4 file (`Task8d07a28158…:484–600`) settled the distribution half: the lemma
+`boxDistribution` (line 513) is **universal in the weight** — its proof only invokes the BV input
+`Taske724…_conv_bv` and `boxRemBound` (line 484), neither of which cares about the weight. So the
+"second distribution layer" is not new analytic work: it is an **instantiation**, and the two hard
+hypotheses it needs are already in the M0 module above (`pairWeight_zero_of_lt`,
+`pairBoxWeight_unit`); the rest are four small box-geometry `∀ᶠ` lemmas (5–15 lines each).
+
+What remains is a **single one-sided mass bound**:
+
+```
+PairMassBound c :  Σ_j pairBoxMass j ≤ c · (N/3/log N)
+needed:  c ≤ θ · log(29/20) = 0.3716 θ      (θ = 0.30 → c ≤ 0.1115;  θ = 0.19 → c ≤ 0.0706)
+measured single-layer half-prime mass: 0.29
+```
+
+So M1 is ~2.1–3.1k lines (down from 5–8k), one day to one-and-a-half days, and **one** risk: can the
+second chamber layer push 0.29 down to ≤0.1115? The numeric prototype is written first; if the
+two-layer count still exceeds 0.1115 the project stops and publishes `B-NEGATIVE.md` (its own
+stop-loss) rather than weakening a statement.
+
+The interface file `pair-switch/RoughFifthPairInterface.lean` fixes the three input Props
+(`PairMassBound`, `PairDistribution`, `PairSiftedSumUpper`) and the assembly contract
+`ThreeFactorAssembly theta c k density scale` with the budget inequality `c·(k/θ) < k`, so M1's
+acceptance test is mechanical. It compiles (`EXIT=0`, 91 s).
