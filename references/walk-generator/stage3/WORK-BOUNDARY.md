@@ -21,8 +21,10 @@ watchdog rule for big compiles: kill only if `available < 150 MB` **or** `swap u
 * **M4 product prototype**: `walk_m4_proto.lean` — one plan product of real size,
   49 s / 6.69 GB / swap 5.68 GB ⇒ the product literal layer is *not* the bottleneck.
 * **M4b plan**: `plan4.py pred` — all 39 `CfgOK` fields machine-true (after two corrections:
-  `pl3a` right starts `(16-j)·CW`, `gridQ2 = [7,8,9,10]·CW`); pair products exact-checked
-  by `cert4.py`.
+  `pl3a` right starts `(16-j)·CW`, `gridQ2 = [7,8,9,10]·CW`); **all five `pl2` products
+  exact-checked** (`cert4.py` 0–1, `cert4b.py` 2–3, `cert4c.py` 4): max digit 2832/2408/2134/
+  1860/1782, all < 4096 (the margin *grows* with the left atom count); only the 8 trines/quads
+  remain kernel-check-only.
 * Tools: `gencell.py`, `gensplit.py`, `plan4.py`, `cert4.py`, `m4data.py`, `guard.py`,
   `build_file.sh`, `bank_hist2.py`.
 
