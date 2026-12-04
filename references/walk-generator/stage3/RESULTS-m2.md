@@ -118,3 +118,53 @@ Two failures were needed to get there, both instructive:
 gen: Scratch/walk_smalltier_bankB.lean 969 lines / 116,257 B, self-check ALL MATCH
 est. 85-95 min, peak ~6.3 GB (each cell 26,563,699 digits; integers 1.55e6 .. 1.79e9)
 ```
+
+```
+B: 2026-12-04T19:47Z  available=8079 MB  Scratch/walk_smalltier_bankB.lean 969 lines / 116,257 B
+   cells 9..13, est. 85-95 min, peak ~6.3 GB, flock -w 7200, watchdog <600 MB, hard stop 150 min
+```
+
+## 6. B attempt 1 — watchdog kill (2026-12-04T19:44)
+```
+EXIT=143 (watchdog)  ELAPSED=253 s  PEAK_RSS=6,523,800 KB (6.52 GB)  WATCHDOG_KILL avail=581 MB
+```
+The watchdog fired at available = 581 MB: B's 6.52 GB peak plus a **660 MB side job of mine**
+(`rows3.py` loading the 7 shards) plus the ~4 GB machine baseline.  Lesson: do not run anything
+else while a 6.5 GB compile is in flight.  Retry split by integer mass (halves the peak):
+```
+B1 = cells 9..12  (integers 1.55e6 .. 8.6e8, 4 cells, 106 M digits) ~40 min, peak ~5.8 GB
+B2 = cell 13      (integers 8.6e8 .. 1.79e9, 1 cell, 26.5 M digits)   ~40 min, peak ~5.5 GB
+```
+
+## 7. Revised watchdog + B split (2026-12-04T20:02Z, lead decision)
+```
+watchdog now: kill only if available < 150 MB OR swap used > 20000 MB  (22 GB swap, ~4 GB used)
+  (the earlier <600 MB rule killed B1 at 417 MB while it was progressing normally; "available
+   <800 with swap room" is NOT a kill reason on this box)
+modules:  B1 = cells 9..12 (B1.lean, 872 lines)  then  B2 = cell 13 (479 lines)
+          finer split kept as fallback: B1a cells 9..11 (756 lines), B1b cell 12 (498 lines)
+```
+
+## 8. FINAL M2 status (2026-12-04T21:00Z)
+
+| module | cells | enumerated integers | digits | result |
+|---|---|---|---|---|
+| `walk_smalltier_bankA.lean`   | 4..8  | 1.5e6   | 133 M | **EXIT=0, 210 s, peak 5.99 GB** |
+| `walk_smalltier_bankB1a.lean` | 9..11 | 0.18e9  |  80 M | **EXIT=0, 237 s, peak 7.40 GB, peak swap 8.7 GB** |
+| `walk_smalltier_bankB1.lean`  | 9..12 | 0.86e9  | 106 M | killed at swap 20.5 GB after 36 min (peak 7.56 GB) |
+| `walk_smalltier_bankB1b.lean` | 12    | 0.68e9  |  26.5 M | generated + self-check green, **not compiled** (est 7.5-7.6 GB) |
+| `walk_smalltier_bankB2.lean`  | 13    | 0.93e9  |  26.5 M | generated + self-check green, **not compiled** (est 7.7-7.8 GB, swap > 20 GB) |
+| `walk_smalltier_bank.lean`    | 4..13 | 1.79e9  | 265.6 M | generated + self-check green, **not compiled** (est 10-10.5 GB, needs >= 16 GB box) |
+
+So **8 of the 10 cells (cells 4..11, 212,509,592 of 265,636,990 digits = 80.0%) are
+kernel-verified**; the remaining two cells are generated and self-checked but need a bigger box.
+
+Bugs found and fixed while getting here (all recorded in SPEC/ROADMAP):
+1. part fold width: `c` must satisfy digit < 2^(16/c) (16/8/4/2/1 rule).
+2. **cell fold width: exactly the same rule** for `pck := natK (foldLit c ch pc)` — 875e's
+   `pck13 := foldLit 8`, `pck14/15 := foldLit 4` are this rule; a fixed 16 made `pck11 = 0`
+   (the B1a failure at `1 ≤ pck11.val`).  The generator now also **checks the pck round trip in
+   Python** (`unfO c ch (partO (ovF 16/c ch pc c + 2^(16ch)) ch) = pc`).
+3. part cut rule `a_i = max (tg lo_i) (tg (lo_i+1) - 1)` (carry semantics).
+4. split modules must pass the *global* `last_bank_cell` (13), not `cells[-1]`.
+5. compile budget formula and the box's ceiling (ROADMAP §2.4, SPEC).

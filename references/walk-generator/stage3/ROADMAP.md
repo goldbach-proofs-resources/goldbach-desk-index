@@ -42,15 +42,63 @@ Alternative (Ψ12-style) `CW = 21,247,036`, `TA = 5·CW` is *not* compatible wit
   will have to face that unless it is split too).
 * this is the only *unknown-cost* piece of the tier; everything else below is line-work.
 
+### 2.4 Compile-budget formula and this machine's hard ceiling (measured 2026-12-04)
+
+Measured points (lean peak RSS, single process, 11.9 GiB box, ~3.9 GB baseline, 22 GB swap):
+
+| module | cells | enumerated integers | digits | peak RSS | result |
+|---|---|---|---|---|---|
+| `bankA` | 4..8 | 1.5e6 | 133 M | **5.99 GB** | EXIT=0, 210 s |
+| 875e probe (accepted tier) | 5..15 | 5.33e8 | 234 M | **7.00 GB** | EXIT=0, 26.5 min |
+| `bankB1` | 9..12 | 0.86e9 | 106 M | **7.56 GB** | watchdog kill at swap 20.5 GB (36 min) |
+| `bankB1a` | 9..11 | 0.18e9 | 80 M | **7.40 GB** (swap 8.7 GB) | EXIT=0, 237 s (after the cell-fold fix) |
+
+**Budget formula** (fit; the driver is the *integer range enumerated by the kernel*, i.e. the
+leafW/page histograms it evaluates, not the literal volume):
+```
+peak_GB  ~=  5.5  +  2.4 * (enumerated integers / 1e9)  +  ~3.5 * (digits / 1e9)
+```
+**Ceiling of this box:** the accepted tier (5.33e8 integers -> 7.0 GB) is the largest *measured
+success*; 0.86e9 integers already needs swap > 20 GB.  The practical ceiling is therefore
+**~0.6-0.7e9 enumerated integers per compiled module**.
+Consequences for the small tier (`pCap4 = 1,793,966,429`):
+* cell 13 alone (0.93e9 integers) ~= **7.7-7.8 GB**, swap > 20 GB -> **not compilable here**;
+* the complete bank layer (1.79e9 integers, 266 M digits) ~= **10-10.5 GB** -> needs
+  **>= 12 GB available or >= 16 GB physical RAM**; this box is short by ~2.5 GB physical /
+  ~1.8 GB available.
+So M2 delivers **A (cells 4..8) and B1a (cells 9..11) compiled — 8 of 10 cells, 80.0% of the
+bank digits — and B1b/B2 generated + self-checked but not compiled** (`B1` and the first `B1a`
+attempt documented above; the second B1a, after the cell-fold fix, passed in 237 s).
+
+**How to continue on a 16 GB machine** (files already generated, self-check ALL MATCH):
+```
+# 1. copy proofs/atom-hunt/walk/stage3/{gencell.py,build_file.sh} and the tier data
+#    (H_1793966429.npy + atoms_1793966429_{n,t}.bin) or regenerate: python3 stage3/bank_hist2.py 1793966429
+# 2. compile in this order (each is independent; ~96 s/GB of import overhead at the start):
+bash stage3/build_file.sh Scratch/walk_smalltier_bankA.lean   stage3/bankA.build.log   150
+bash stage3/build_file.sh Scratch/walk_smalltier_bankB1a.lean stage3/bankB1a.build.log 150
+bash stage3/build_file.sh Scratch/walk_smalltier_bankB1b.lean stage3/bankB1b.build.log 150
+bash stage3/build_file.sh Scratch/walk_smalltier_bankB2.lean  stage3/bankB2.build.log  150
+# (single-file variant, only on a >= 16 GB box: walk_smalltier_bank.lean, ~10 GB / 2 h)
+```
+Each `build_file.sh` run must have the machine to itself; the watchdog may be kept at
+`available < 150 MB or swap used > 20 GB` (see SPEC).
+
 ## 3. M3 — rows, plan/grid, section/page literals, assembly
 
 ### 3.1 Row data — READY
 `WS/.cache/r7/bins/full_{0..6}.bin`: raw `bins(a_k, j)` for `j < 32768`, **32768 u8 per slot**
-(= 32 KiB/slot).  Verified: `full_0.bin` slot 0 is exactly `a_0 = A0 = 1,000,002,830,352`
-(our independent sieve reproduces all 32768 bins, Σ = 278,058).  The 7 shards hold
-`3228+2510+3276+3274+2503+2931+2402 = 20,124` slots = `[A0, A0+20124·SP) =
-[1,000,002,830,352, 1,063,307,460,624)`; **shard 7 is missing**, but our tier needs only slots
-`0..3178` ⊆ `full_0.bin` ✓.
+(= 32 KiB/slot).  **The shards store the slots interleaved**: file `s`, block `k` is slot
+`s + 8k` (verified: full\_0's block 1 is byte-identical to `gen.rough_bins(A0 + 8·SP)`; block 0 =
+`a_0 = A0 = 1,000,002,830,352`).  Per file: 3228/2510/3276/3274/2503/2931/2402 blocks, 20,124
+blocks in total.
+**Shard 7 is missing** ⇒ of our `slots 0..3178` the **397 slots with `i % 8 == 7`**
+(`7, 15, …, 3175`) have no stored bins.  M3 fills them with `gen.rough_bins(A0 + i·SP)` (3.1 M
+integer sieve per slot, ~0.3 s / ~50 MB, ~2 min total) and reads the rest from `full_{i%8}.bin`
+at block `i//8`.  Any wrapper/window whose *slot index* set includes a `i%8==7` slot is covered
+by that same fill; the row state of every one of the 3179 slots is therefore available (the
+`stage3/rows3.py` script is the reference implementation and cross-checks a sample of slots
+against the independent sieve).
 `t1 = Σ_j bins`, `t2 = Σ_j j·bins`; `row_end` is `gen.py` PART A (validated 4/4 against the
 accepted rows).  Width codes `w` need the page handle (3.2), so rows are emitted *after* the
 page layer (or with `w` fixed by iterating).

@@ -63,6 +63,19 @@ histogram data, and compile it on its own, without paying the bank-literal compi
    number of digits: cell 5 (21.25 M digits, only the integers <= 2112) costs ~25 s of kernel
    work; the 875e probe (integers up to 5.33e8, all 11 cells) took ~31 min.
 
+## Environment facts for whoever continues (all three bite silently)
+1. **`theorem` does not see section variables that do not occur in its type** in this Lean build
+   (`example`/`def` do).  Helper theorems must carry their hypotheses as explicit binders.
+   Evidence: `theorem t9 : n = n := h` with `variable {n} (h : n = n)` -> `unknown identifier h`;
+   the same with `example` compiles.  875e uses no `variable` at all.
+2. **`lemma` is not a command** (`unexpected identifier; expected command`); use `theorem`.
+3. **Module resolution only under `.lake/build/lib/lean/`**: `import Scratch.x` needs
+   `lean/.lake/build/lib/lean/Scratch/x.olean` (a symlink to `Scratch/x.olean` is enough);
+   prepending `LEAN_PATH` before `lake env` is ignored.
+4. Extra, found while defining the next tier: the walk start must satisfy `a % 6 = 0`
+   (`Task875e:2324`, the sieve word is aligned to 6), so `A0 = 1e12` is **not** a legal walk
+   start; the next link starts at `Taskeceaf…`'s end `A0 = 1,000,002,830,352`.
+
 ## Next
 M2: emitter for the small tier `[1e12, 1.01e12]` (cap 1,793,965,329) — defs + literals +
 PART 0b/4 verbatim + generated per-cell proofs (no rows yet). Needs the lead's compile window

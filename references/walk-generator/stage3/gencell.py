@@ -183,6 +183,27 @@ def _max_digit(X, n):
     return int(a.max()) if len(a) else 0
 
 
+def cell_fold_check(parts, cell_start, cell_end):
+    """Python-side check of the cell fold `pck := natK (foldLit c ch pc)`: it is lossless iff
+    every digit of pc is < 2^(16/c); `pc` is the concatenation of the parts' digit windows."""
+    Xs = []
+    cin = 0
+    for p in parts:
+        X = gen.cut_seg(p['J']['digits'], p['J']['base'], p['a'], p['n']) + cin
+        Xs.append(X)
+        cin = gen.part_c(0, 0) if False else cin  # carry chain is already inside check_cell
+    pc = 0
+    off = 0
+    for p, X in zip(parts, Xs):
+        pc += X << (16 * off)
+        off += p['n']
+    cc = choose_c(max(p.get('maxdigit', 0) for p in parts))
+    ch = -(-(cell_end - cell_start) // cc)
+    L = gen.ov_f(16 // cc, ch, pc, cc) + (1 << (16 * ch))
+    ok = (1 <= pc) and (gen.unf_o(cc, ch, gen.part_o(L, ch)) == pc)
+    return ok, cc, ch, max(p.get('maxdigit', 0) for p in parts)
+
+
 def choose_c(maxdigit):
     """the fold `c` is lossless iff every digit is `< 2^(16//c)`: 16 -> 1, 8 -> 3, 4 -> 15."""
     if maxdigit <= 1:
@@ -274,7 +295,8 @@ def parts_of_cell(us, cell_start, cell_end, maxd, last_cell=False):
         last = (i == len(parts) - 1)
         p['n'] = (parts[i + 1]['a'] if not last else cell_end) - p['a']
         X = gen.cut_seg(p['J']['digits'], p['J']['base'], p['a'], p['n']) + cin
-        p['c'] = choose_c(_max_digit(X, p['n']))
+        p['maxdigit'] = _max_digit(X, p['n'])
+        p['c'] = choose_c(p['maxdigit'])
         p['h'] = -(-p['n'] // p['c'])
         p['dl'] = i != 0
         p['dh'] = not last
@@ -348,14 +370,15 @@ def emit_defs(parts, cell_id, TA, end, prefix=PREFIX):
           for p in parts]
     ns = [p['n'] for p in parts]
     pc = prefix + 'pc%d' % cell_id
-    ch = -(-(end - TA) // 16)
+    cc = choose_c(max(p.get('maxdigit', 0) for p in parts))
+    ch = -(-(end - TA) // cc)
     out.append('/-- cell %d of the bank from its parts: the digits of the tags `[%d, %d)` -/'
                % (cell_id, TA, end))
     out.append('noncomputable def %s : ℕ := %s' % (pc, gen.emit_catp(ue, ns)))
-    out.append('noncomputable def %spck%d := natK (foldLit 16 %d %s)' % (prefix, cell_id, ch, pc))
+    out.append('noncomputable def %spck%d := natK (foldLit %d %d %s)' % (prefix, cell_id, cc, ch, pc))
     out.append('/-- cell %d of the bank, read from one folded literal -/' % cell_id)
-    out.append('noncomputable def %spcv%d : ℕ := unfO 16 %d (partO %spck%d.val %d)'
-               % (prefix, cell_id, ch, prefix, cell_id, ch))
+    out.append('noncomputable def %spcv%d : ℕ := unfO %d %d (partO %spck%d.val %d)'
+               % (prefix, cell_id, cc, ch, prefix, cell_id, ch))
     return out
 
 
@@ -606,10 +629,11 @@ def emit_bank_module(cap, CW, TA, cells, out_path, maxd, prefix='', log=print, d
         parts = parts_of_cell(fus, cs, ce, maxd,
                               last_cell=(c == (last_bank_cell if last_bank_cell is not None else cells[-1])))
         okc = check_cell(parts, cs, ce, H)
+        fok, fcc, fch, fmax = cell_fold_check(parts, cs, ce)
         tot = sum(p['n'] for p in parts)
-        log('cell %2d: units %3d parts %2d digits %d  %s  (%.1fs)'
-            % (c, len(fus), len(parts), tot, 'OK' if okc and tot == ce - cs else 'FAIL',
-               _t.time() - t_cells))
+        log('cell %2d: units %3d parts %2d digits %d  fold(c=%d,h=%d,maxdigit=%d) %s  %s  (%.1fs)'
+            % (c, len(fus), len(parts), tot, fcc, fch, fmax, 'OK' if fok else 'FAIL',
+               'OK' if okc and tot == ce - cs else 'FAIL', _t.time() - t_cells))
         t_cells = _t.time()
         ok_all &= okc and tot == ce - cs
         cell_parts_all[c] = parts

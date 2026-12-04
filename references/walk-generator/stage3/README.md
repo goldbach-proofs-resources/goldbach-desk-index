@@ -70,3 +70,58 @@ bank's last cell, so it emits `ok = true`; `p6f_hi` then expects the shape
 unification burns the elaboration recursion budget. The symptom (`maximum recursion depth`) looks
 like a size problem; the cause is a wrong `ok` flag. (Raising `maxRecDepth` does not fix it: a
 separate attempt with `maxRecDepth 1000000` still failed at 230 s / 7.0 GB.)
+
+## M2 final state (2026-12-04 20:55): 8 of 10 cells kernel-verified, the rest needs a bigger box
+
+| file | cells | state | cost |
+|---|---|---|---|
+| `walk_smalltier_bankA.lean` | 4..8 | **compiled, EXIT=0** | 210 s / 5.99 GB / olean 34.7 MB |
+| `walk_smalltier_bankB1a.lean` | 9..11 | **compiled, EXIT=0** | 237 s / 7.40 GB RSS / 8.7 GB swap |
+| `walk_smalltier_bankB1b.lean` | 12 | generated, self-check ALL MATCH, **not compiled** | est. 7.5–7.6 GB |
+| `walk_smalltier_bankB2.lean` | 13 | generated, self-check ALL MATCH, **not compiled** | est. 7.7–7.8 GB, swap > 20 GB |
+| `walk_smalltier_bank.lean` | 4..13 | generated, **not compiled** | est. 10–10.5 GB, needs ≥16 GB RAM |
+
+Coverage: **212,509,592 / 265,636,990 digits = 80.0 %** of the new tier's bank digits were recomputed
+by the kernel (`natK`/`bankPart`/`foldLit`) and carried through the conditional `pc`/`pck`/`pcv`
+proof scripts.
+
+**What is verified.** The new-cap engine template (`pCap4 = 1,793,966,429`, `CW = 26,563,699`,
+`TA = 4·CW`, cells 4..13) and the literal layer for eight of ten cells. Four layout rules were
+determined by measurement, not guesswork:
+
+1. a `c`-fold is lossless iff every digit is `< 2^(16/c)` — so parts switch `c = 16 → 8 → 4 → 2`
+   exactly where the digits reach 2/4/16, and the **cell** fold (`pck`) uses the same
+   `choose_c(max digit)` rule (this is why the accepted 875e has `pck13 := foldLit 8`,
+   `pck14/15 := foldLit 4`);
+2. a part starts at `a_i = max (tg lo_i) (tg (lo_i+1) − 1)`; at high `n` consecutive integers share
+   a tag and that digit moves to the next part through the `cin`/`partC` carry;
+3. when the bank is split across files, pass the **global** last cell (`last_bank_cell = 13`);
+   otherwise the last cell of a half emits `ok = true` and `p6f_hi` cannot unify;
+4. `A0` must satisfy `A0 % 6 = 0` (the sieve word is aligned to 6), so the tier starts at the
+   predecessor's end state `A0 = 1,000,002,830,352`, not at `10^12`.
+
+**What stops it here.** Compile peak memory scales with the **enumerated integer interval**, not with
+the cell count or the text size:
+
+```
+peak ≈ 5.5 + 2.4·(integers/1e9) + 3.5·(digits/1e9) GB
+```
+
+measured: 5.99 GB (A, 1.5e6 integers), 7.40 GB (B1a, 0.18e9), 7.56 GB (B1, 0.86e9, swap 20.5 GB
+→ killed), 7.00 GB (the accepted 875e literal layer, 5.33e8). This machine (11.9 GiB + 22 GB swap)
+can compile a bank module up to roughly **0.6–0.7e9 enumerated integers**. The full new tier needs
+**≥12 GB available / ≥16 GB physical**.
+
+**How to continue on a 16 GB machine.** The files already exist and pass their self-checks; the only
+missing step is the compile:
+
+```bash
+bash stage3/build_file.sh Scratch/walk_smalltier_bankB1b.lean stage3/bankB1b.build.log 150
+bash stage3/build_file.sh Scratch/walk_smalltier_bankB2.lean  stage3/bankB2.build.log  150
+# and, if a single file is required, the 10-cell variant last:
+bash stage3/build_file.sh Scratch/walk_smalltier_bank.lean  stage3/bank.build.log  200
+```
+
+The watchdog in `build_file.sh` is `available < 150 MB` or `swap used > 20 GB`; the per-file hard
+stop is the third argument (minutes). Details and the M3 plan (rows / plan-grid / section-page
+literals, including the interleaved `bins` shards and the 397 missing slots) are in `ROADMAP.md`.
