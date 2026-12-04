@@ -43,8 +43,15 @@ relative to that baseline (policy-permitted; `Main`'s footprint is the standard 
   Levent Alpöge's, with Claude) plus the Dirichlet-L analogues. So importing it and applying
   `psi_sub_le_of_RH riemannHypothesis …` is a legitimate use of a proved theorem, not a hidden axiom.
 * The engine's dependency `Taskc76ab08e…` contains lemmas that apply `riemannHypothesis` (lines
-  9603/9630/9631: `zeroSumW_le_of_RH'`, `psi_sub_le_of_RH`, `sub_psi_le_of_RH`); whether the
-  engine's own proof path (`dda15d2a_of_short`) invokes exactly those lemmas was **not traced**.
+  9603/9630/9631: `zeroSumW_le_of_RH'`, `psi_sub_le_of_RH`, `sub_psi_le_of_RH`); those lemmas are
+  in the mod-3 sections of that module.
+* **Refinement (06:30):** the mod-5 engine file itself contains **no** `riemannHypothesis` /
+  `_of_RH` reference (`grep` finds none). Its assembly is
+  `ModFiveGridExactAssembly.tail := ModFiveAnalyticTail.frozen_on_tail …`,
+  `.long := ModFiveGridLongAdapter.long_input`, and the short side is a table of
+  `by decide +kernel` tile checks (`ModFiveShortTerm.words`, 59 tiles). The analytic tail
+  (`frozen_on_tail`) is still an opaque dependency here — whether *it* uses RH was not resolved;
+  so "uses RH" vs "certificate" is not yet decided for the mod-5 path.
 
 Net: the AP certificates are RH-structured; in this repository RH is a theorem, so they are
 formally unconditional — the distinction that matters is "uses RH" vs "does not", not "uses an
