@@ -105,3 +105,12 @@ So the platform's phrase "the two-dimensional upper-bound sieve" is a real mathe
 not a formality. A genuine second layer is 5–8k lines (two-level box distribution ≈800, second
 chamber count 1.5–2.5k, copies ≈400, assembly ≈300) and carries a real risk: the second-layer mass
 slack would have to be <1.4×, where the Ω=4 layer used 3.6×.
+
+
+## M0 delivered (2026-12-04 18:25): `Conjectures.Goldbach.PairSwitch`
+
+The first buildable piece of the two-dimensional question is in `pair-switch/`: a self-contained
+module (only `Mathlib`, 414 lines, 51 declarations) with the box geometry, the primorial layer, the
+half-prime weight, the two-layer convolution, a reflected sieve for arbitrary weights, and the
+identity `pairBoxMass = card(half-primes) * card(primes in box)`. It compiles in 56 s (`EXIT=0`),
+axioms are the standard three, and the lead recompiled it independently (55.4 s, same olean size).
