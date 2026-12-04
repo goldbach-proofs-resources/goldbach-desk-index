@@ -28,12 +28,17 @@ file on `main` and the API reports `proved=false`.
 
 ## One thing worth flagging: two of them `import Main`
 
-`cut-4e33773d` and `cut-580dd515` import `Main` — the `ResearchSupport/GRHSource` baseline whose
-`riemannHypothesis` is a theorem of the repo. So those two accepted proofs are formally relative to
-that baseline (policy-permitted; `Main`'s footprint is the standard three axioms). The odd-prime
-certificate audited earlier (`fd554c12`) does **not** import `Main` — it is a self-contained
-zero-free-region certificate. For anyone tracking "which accepted proofs sit on the RH baseline",
-this is the split in this wave.
+`cut-4e33773d` and `cut-580dd515` import `Main` directly — the `ResearchSupport/GRHSource` baseline
+whose `riemannHypothesis` is a theorem of the repo. So those two accepted proofs are formally
+relative to that baseline (policy-permitted; `Main`'s footprint is the standard three axioms).
+
+**Correction (2026-12-05 06:05): the split is not clean.** `fd554c12` does not import `Main`
+directly, but its shared engine `Conjectures.Cuts.Taskdda15d2a3c0302f0daf61302` (704,859 B,
+9,526 lines, 0 banned tokens) **does** `import Main` (one line), and the engine has the same shape
+(`|ψ(x;q,a) − x/φ(q)| ≤ x/(840 log x)` for `3 ≤ q ≤ 5`, `x ≥ 8·10^9`, proved as
+`ModFiveGridExactAssembly.dda15d2a_of_short ModFiveShortTerm.words …`). So all of this wave's
+accepted AP proofs transitively reach `Main`; whether the RH baseline is *semantically* used (rather
+than imported for convenience) needs a line-by-line read of the assembly, which was not done here.
 
 ## Caveats
 
