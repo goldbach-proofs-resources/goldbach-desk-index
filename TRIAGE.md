@@ -153,3 +153,12 @@ tasks therefore needs a new two-dimensional upper-bound sieve (5–10k lines, �
 itself. Do not budget them as "a few hundred lines".
 
 Full write-up, numbers and certificate: [`references/rough-fifth/`](references/rough-fifth/README.md).
+
+## 2026-12-04 — four more tracks triaged; eight free parents are one proof away
+
+`minor-truncation`, `vaughan-bilinear`, `odd-character-interference` and `exceptions` were read task
+by task: no >5× margin, no loophole found (658 frozen statements scanned), and all counting-type
+tasks need the same two-dimensional upper-bound sieve. The useful artifact is the "one premise away"
+table: eight free parents where every other premise is already proved, so one proof closes two tasks
+(≈4.8–5.8k points). See
+[`references/triage-2026-12-04/`](references/triage-2026-12-04/README.md).
