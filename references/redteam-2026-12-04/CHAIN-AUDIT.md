@@ -138,3 +138,45 @@ theorem RangeBoth.comp {a b c : ℕ} (h : RangeBoth a b) (g : RangeBoth b c) : R
 1. **走步模块内部的 cell 级 soundness**：`guard_stepW`、`preAffine_stepW`、`preExact_stepW` 等（都在 `a94d6329` 内），我只核到「它们以 `AllTags`/`FactorsExact`/`CurveFitsBoth` 为假设」，未逐条核它们的几何推理。
 2. **`rawBounds`/`absoluteTag`/`tagOK` 的整数算术**（`tightOK` 的实际内容）；这些是 `Nat` 运算，可用 `decide` 在单点复核，但全区间只能靠 `tightOK_all` 的证明。
 3. **AP 链的 Mertens 侧**（`MertensMidRange*` 系列，478 KB/258 KB/227 KB/198 KB）不在本次 85 条内，未审。
+
+## 7. Mertens/AP 链审计（第二链）+ 一个**平台级**发现
+
+### 7.1 这条链不是子区间拼接，而是「同一区间上的两个单侧界」
+
+`Conjectures/Goldbach/MertensMidRangeAssembly.lean`（1,535 B，**全文读过**）的逻辑是：
+```
+(lower: ∀x, e^10 < x → x ≤ 10^12 → 下界) → (upper: 同区间 → 上界) → (同区间 → 下界 ∧ 上界)
+```
+⇒ **没有端点拼接问题**：两个半边在同一区间 `(e^10, 10^12]` 上，由 assembly 的类型强制一致（若某一半的区间不同，`exact` 会失败）。
+
+### 7.2 真正的三层覆盖（跨文件）
+| 层 | 区间 | 模块 | 边界 |
+|---|---|---|---|
+| 小段 | `[2, e^10]` | `MertensSmallRangeCert`（198 KB，本地已读） | 两端闭：`2 ≤ x`、`x ≤ exp 10` |
+| 中段 | `(e^10, 10^12]` | `MertensMidRangeLower/Upper/Bjv16`（258+227+478 KB） | 左**开**、右**闭** |
+| 尾段 | `[10^12, ∞)` | 任务 `d429e7b28059c4a46a93e82e`（Tail） | 左**闭** |
+
+**接点判定**：`x = e^10` → 小段闭、中段开 ⇒ **无空洞、无重复** ✓；`x = 10^12` → 中段闭、尾段闭 ⇒ **双闭重复覆盖**（对上下界命题无害）。
+⇒ **(a)(b)(c) 三维全部通过**，与 ψ 链一致。
+
+### 7.3 **平台级发现：33/85 条合并任务 `import Main`，而 `Main` 提供 GRH/RH**
+
+- `MertensMidRangeUpper` / `MertensMidRangeBjv16` 的第 2 行 import 就是 **`import Main`**；随后它们用
+  `Conjectures.Goldbach.RhSchoenfeldPsi zeta_ne_zero_of_rh t ht`，而
+  `private lemma zeta_ne_zero_of_rh : ∀ s : ℂ, 1/2 < s.re → s ≠ 1 → riemannZeta s ≠ 0`
+  是从 **`riemannHypothesis`**（= RH 本身）推出的（`Task8333e72e…lean:78–88`）。
+- `riemannHypothesis` 的定义链在 `ResearchSupport/GRHSource/Main.lean`（**545 B，本地已读**）：
+  `theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh`
+  以及 `theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := New.grh`（**= GRH**）。
+- 该目录的模块名是 `grh_show_term` / `grh-compact_show_term`（仓库内 `Migrated/lsernau/grh-lean/…`），
+  我在 `ResearchSupport/GRHSource/New/Main.lean` 里**没有**找到 `axiom`/`sorry`/`unsafe`/`@[extern]`（`extern` 的命中全是英文注释里的 external）。
+  ⇒ **单靠文本审查无法确认它的可靠性**，而数学上 GRH 是开放问题 ⇒ 这 33 条的实质是**「建立在平台白名单化的一个受信假设之上」**，不是无条件证明。
+- **平台政策上这是被允许的**（AGENTS.md：GRH 模块可 `import Main` 且无需任务登记），所以不是违规；但**社区必须知道**：
+  **近两天 85 条合并里 33 条（39%）依赖 `Main`**；凡陈述涉及 ψ/L 函数误差的，实质是 **GRH/RH 条件下**的结果。
+
+**量化**：33/85 = **38.8%** 的近期合并 import `Main`；其中 `MertensMidRangeUpper`/`Bjv16`/`MertensMidRangeLower` 与 ψ 链的多数深模块都在其中。
+（不 import `Main` 的 52 条里，多数只 import `Mathlib` + 已验证的 Task/Cut 模块。）
+
+### 7.4 本轮未做
+- 没有对 `MertensMidRange*` 做位级重实现（按 lead 指示）；
+- 没有核 `ResearchSupport/GRHSource` 内部的推导链是否真的 sound（那需要 `#print axioms` 级别的检查，必须编译）。**若社区关心，这是唯一值得开大窗口做的一件事**：`#print axioms Conjectures.Goldbach.MertensMidRangeAssembly` 会直接给出这 33 条的真实公理足迹。
