@@ -118,3 +118,33 @@ x_ψ(q) ≤ x₀(q) = { 8·10^9,                3 ≤ q ≤ 10^5
 So the proposed blanket (`3 ≤ q ≤ 10^4`, `x ≥ 8·10^9`, constant `1/840`) is **literally the paper's
 own (1.10)/(1.11) specialisation**, not merely a table-consistent weakening. The table check in §2
 is then a consistency check on top of a verbatim match.
+
+## 6. BMOR Theorem 1.9 (the √x form) — verbatim, and it covers the "C=4" family
+
+The desk's remaining AP-ψ cuts come in two shapes: the `x/(840 log x)` shape (Theorem 1.1, above) and a
+`C√x` shape. Our earlier triage recorded the second shape as "no published trusted source". That was
+wrong: BMOR's **Theorem 1.9** is exactly a √x bound. From arXiv:1802.00085v3 (ar5iv full text):
+
+> **Theorem 1.9.** Let `q` and `a` be integers with `1 ≤ q ≤ 10^5` and `gcd(a,q) = 1`, and suppose that
+> `x ≤ x₂(q)`, where
+> `x₂(q) = 10^12` if `q = 1`; `x₂(q/2)` if `q ≡ 2 (mod 4)`; `4·10^13` if `q ∈ {3,4,5}`;
+> `10^13` if `5 < q ≤ 10^5`  (1.18)
+>
+> `max_{1≤y≤x} |ψ(y;q,a) − y/φ(q)| ≤ 1.745√x`, `max |θ(y;q,a) − y/φ(q)| ≤ 2.072√x`,
+> `max |π(y;q,a) − Li(y)/φ(q)| ≤ 2.734√x/log x`.
+
+**It covers the "C=4" tasks.** For every `q ≥ 3`, `x₂(q) ≥ 10^13`; the desk's tasks have
+`3 ≤ q ≤ 105` and `x3 ≤ 10^12` (or `≤ 10^13` for `5 < q ≤ 100` odd), so `x3 ≤ x₂(q)`. And
+`1.745√x < 4√x + log x` for every `x ≥ 1`, so the theorem's bound implies the task's bound
+`|ψ(x3;q,a) − x3/φ(q)| ≤ 4√x3 + log x3`. The four checked instances (all free when read):
+
+| task | shape | x-range | covered by 1.9? |
+|---|---|---|---|
+| `cut-7aebf8488cf942446345e284` | q even, 4∤q (q ≡ 2 mod 4), `≤ 4√x + log x` | `[10^11, 10^12]` | yes (`x₂ ≥ 10^13`) |
+| `cut-26840b973b7c51913003379e` | any q ≤ 105, `≤ 4√x + log x` | `[5·10^11, 10^12]` | yes |
+| `cut-64cebb2d287231209660deaf` | q odd, `≤ 4√x + log x` | `(10^11, 10^12]` | yes |
+| `cut-e136ca2f49e6ecaaeabefe9c` | q odd, `5 < q ≤ 100`, `≤ 1.745√x` | `[1, 10^13]` | yes (exact constant) |
+
+So a **published source exists** for this family: the missing piece is only whether the platform accepts
+Theorem 1.9 as a trusted input (the same policy decision as Theorems 1.1/2(a)). The earlier
+"no published source" line in our triage and in the RFC should be corrected.
