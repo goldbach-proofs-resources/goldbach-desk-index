@@ -47,3 +47,27 @@ and Buchstab.
 **Recommendation recorded: do not claim the Richert/rough tasks expecting bricks — they are
 parent-strength.** The only sub-parent-strength part is the M1 adaptation of
 `CofactorTwoLinearSieve` to interval upper bounds (cap side), which the next round would do.
+
+## Addendum (R2): the caps are conjecture-level too, not a 2–4k-line project
+
+The earlier note called the cap side the "only sub-parent-strength piece". The second round
+corrects that, with evidence:
+
+* the reusable engine `Conjectures.TwinPrimes.CofactorTwoLinearSieve` (verified, 2,969 lines, compiled
+  here: 92 s / 6.27 GB) contains `OAI.Problem337.SelbergOptimal`, an unconditional optimal Selberg
+  upper sieve for any `BoundingSieve` (`siftedSum ≤ h/normalizer + z²(1+log z)⁴`);
+* M1 landed (`IntervalSieve.lean`, 94 lines, EXIT=0, 46 s, 7.03 GB, no sorry), with two elementary
+  gaps left (`IntervalRemBound` ~150 lines, `NormalizerLower` 300–500 sharp / ~200 weak);
+* the resulting 1D bound gives `C_small ≤ 1.62 n/log n` (cap 0.375 — off by 4.3×) and `C_large`
+  structurally divergent (as `q → n`, `log h_q → log 2`, the bound is trivial; the top segment alone
+  is ≥ n/log n);
+* an 8-bin exact decomposition shows **29 % of `C_large` comes from `q ∈ [n^0.9, n]`, where the
+  quotient interval length is ≤ 4** — the true 0.809 depends on the prime distribution in
+  length-≤4 intervals, for which no theorem is known (the best unconditional bound is trivial, ≈14×
+  the heuristic), while the cap allows only 8 % above the heuristic. Even a 2D upper sieve (constants
+  typically ≥ 2×) would not close it.
+
+So the whole Richert/rough family (floor, both caps, rough-two) is parent-strength or
+conjecture-level; none of it is a formalization-engineering gap. The M1 engine is still worth
+finishing as a reusable unconditional interval-sieve theorem (R3), but it would not close these
+tasks.
