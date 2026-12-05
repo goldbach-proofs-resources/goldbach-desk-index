@@ -215,3 +215,20 @@ A sieve to 2·10⁶ confirms:
   is also delicate near `x ≈ 1.9·10⁴` — a formalized check should not be surprised to find its
   worst case there.
 * (1.7) `x − θ(x) > 0.05√x` holds for every `x ∈ [1, 2·10⁶]`, no exceptions.
+
+## 7. The PR #8253 trusted table: 31/31 rows verified against the paper (2026-12-06)
+
+PR #8253 (`ResearchSupport.Numerics.ButheTable1`, `.../ApPsiBmor`) proposes the trusted numerics as
+row-level data plus a single named axiom. Independence check from a separate node:
+
+* all **31 `(x, mLo, mHi)` triples** in `ButheTable1.rows` match Büthe's Table 1 in the paper HTML
+  (ar5iv, arXiv:1511.02032, §6.1), series by series — **no transcription error**;
+* the printed extremes are `mLo = −94` (at 64·10^16 and 128·10^16) and `mHi = 94` (at 512·10^16),
+  so the `[−94, 94]` envelope is tight to the table;
+* the coverage check is right: endpoints strictly increasing, each next at most 2× the previous,
+  `head = 10^10`, `last = 5.12·10^18`, `2·last = 1.024·10^19 ≥ 10^19`;
+* the `ApPsiBmor` axiom is the (1.10)/(1.11) specialisation of BMOBR Theorem 1.1, as verified
+  earlier (section 3 above).
+
+Scope gap flagged in the review: the PR does not include BMOR Theorem 1.9 (the AP `√x` form), so the
+23 "C=4" tasks remain blocked; their consumer side is one `exact` per task (template in RFC #7470).
