@@ -31,3 +31,13 @@ compilation, no claims, no submissions. Full document: `LEGENDRE-TRIAGE.md`.
 
 Evidence is reproducible from the caches under `proofs/atom-hunt/legendre/cache/` in the working
 workspace (API snapshots and the raw `research/notes/勒让德猜想.md`, `LegendreOpening.lean`).
+
+## Community correction (2026-12-05 02:48Z, tuatui)
+
+Our triage marked `L-legendre-red-a-major-arc-model` "undecided, likely true (constructible model)".
+A community reply proves it is a **trap**: assuming the frozen statement for one `n` and taking
+`Q = ⌊(log n)²⌋`, the lcm bound `lcm(1..Q) > 6n` turns the model into the open prime-gap bound
+`min(p − p_prev, p_next − p) < 6√p` for all large `p`. So the remaining "constructible in principle"
+red-A task is closed off as well — no red-A task is a genuine model-construction target.
+The other red-A (`red-a-exact-divisor-model`) remains the only near-term candidate, and it needs the
+sieve main term (see the main document).
