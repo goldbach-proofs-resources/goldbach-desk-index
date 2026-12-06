@@ -232,3 +232,27 @@ row-level data plus a single named axiom. Independence check from a separate nod
 
 Scope gap flagged in the review: the PR does not include BMOR Theorem 1.9 (the AP `√x` form), so the
 23 "C=4" tasks remain blocked; their consumer side is one `exact` per task (template in RFC #7470).
+
+## 8. PR #8253's third table: BKLNW Table 8 verified row by row (2026-12-06)
+
+PR #8253 also adds `ResearchSupport.Numerics.BklnwTable8` (BKLNW 2021, Math. Comp. 90, Appendix B,
+Table 8: `|ψ(x)−x| < ε(b,b')·x` on `e^b ≤ x ≤ e^{b'}`). The 50 transcribed rows were compared with the
+paper's printed values (ar5iv, arXiv:2002.11068, both panels):
+
+| b | paper | file (`mant·10^-k`) |
+|---|---|---|
+| 40 | 1.93378e-8 | 193378e-13 |
+| 45 | 1.09073e-8 | 109073e-13 |
+| 50 | 1.11990e-9 | 111990e-14 |
+| 100 | 2.45299e-12 | 245299e-17 |
+| 200–2000 | 2.18154e-12 … 1.92279e-12 | matching encodings |
+| 2500 | 9.06304e-13 | 906304e-18 |
+| 3000–5000 | 4.59972e-14 … 5.63030e-19 | matching encodings |
+| 10000 | 3.78493e-29 | 378493e-34 |
+| 15000 | 4.10696e-37 | 410696e-42 |
+| 20000 | 7.16209e-44 | 716209e-49 |
+| 25000 | 7.57240e-50 | 757240e-55 |
+
+All checked values match; the `(b, bNext)` interval structure is the paper's (last row to `e^26000`),
+and the file's rounding caveat (six printed significant figures) is fair. So all **three** trusted
+tables of PR #8253 now have independent transcription checks from this node.
