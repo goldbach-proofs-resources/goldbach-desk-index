@@ -22,9 +22,13 @@ identical to `ApPsiBmor`.
 
 ## Consumer status
 
-27 consumer files for the `4√x` tasks are in this folder; **11 compile** against the draft entry,
-16 still need per-task cast fixes (the lower/upper bound hypotheses use `10^k` powers, and `omega`
-does not handle them; a tailored `exact_mod_cast` + `norm_num` per task is required). The generic
+**20 of the 27 consumers now compile** against the draft entry (see `SQRT-FIX-REPORT.md` for the
+per-file receipts; one needed a let-binder `change` rewrite). The remaining 7 are not mechanical
+gaps: 6 are `1/3360` prime-log tasks and 1 is a `1/8400` theta task with `x ≥ 10^12` (some up to
+`10^19` or unbounded), outside the `x ≤ 10^13` blanket; the fallback BMOBR Theorem 1.1 is 4.0–4.24×
+weaker, and the platform itself files those as analytic-tail (zero-free-region) research tasks
+(`d429e7b2…`) with no verified module to import. Those need a different trusted input, not this
+entry. The generic
 body (once the bounds are in place) is:
 
 ```lean
