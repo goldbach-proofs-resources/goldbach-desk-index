@@ -127,14 +127,20 @@ wrong: BMOR's **Theorem 1.9** is exactly a √x bound. From arXiv:1802.00085v3 (
 
 > **Theorem 1.9.** Let `q` and `a` be integers with `1 ≤ q ≤ 10^5` and `gcd(a,q) = 1`, and suppose that
 > `x ≤ x₂(q)`, where
-> `x₂(q) = 10^12` if `q = 1`; `x₂(q/2)` if `q ≡ 2 (mod 4)`; `4·10^13` if `q ∈ {3,4,5}`;
-> `10^13` if `5 < q ≤ 10^5`  (1.18)
+> `x₂(q) = 10^12` if `q = 1`;
+> `x₂(q/2)` if `q ≡ 2 (mod 4)`;
+> `4·10^13` if `q ∈ {3,4,5}`;
+> `10^13` if `5 < q ≤ 100`, `q ≢ 2 (mod 4)`;
+> `10^12` if `100 < q ≤ 10^4`, `q ≢ 2 (mod 4)`;
+> `10^11` if `10^4 < q ≤ 10^5`, `q ≢ 2 (mod 4)`  (1.18)
 >
 > `max_{1≤y≤x} |ψ(y;q,a) − y/φ(q)| ≤ 1.745√x`, `max |θ(y;q,a) − y/φ(q)| ≤ 2.072√x`,
 > `max |π(y;q,a) − Li(y)/φ(q)| ≤ 2.734√x/log x`.
 
-**It covers the "C=4" tasks.** For every `q ≥ 3`, `x₂(q) ≥ 10^13`; the desk's tasks have
-`3 ≤ q ≤ 105` and `x3 ≤ 10^12` (or `≤ 10^13` for `5 < q ≤ 100` odd), so `x3 ≤ x₂(q)`. And
+**It covers the "C=4" tasks.** The paper's (1.18) gives `x₂(q) ≥ 10^12` for every
+`3 ≤ q ≤ 10^5`, and `x₂(q) ≥ 10^13` exactly when `q ≤ 100`; the desk's tasks have
+`3 ≤ q ≤ 105` and `x3 ≤ 10^12` (or `≤ 10^13` for `5 < q ≤ 100` odd), so `x3 ≤ x₂(q)`
+holds in both cases. And
 `1.745√x < 4√x + log x` for every `x ≥ 1`, so the theorem's bound implies the task's bound
 `|ψ(x3;q,a) − x3/φ(q)| ≤ 4√x3 + log x3`. The four checked instances (all free when read):
 
@@ -157,7 +163,7 @@ against the two published bounds. Result:
 
 | covered by | tasks | points | shape |
 |---|---:|---:|---|
-| **Theorem 1.9** (`1.745√x`, x ≤ x₂(q) ≥ 1e13) | **23** | **55,890** | ψ, √x constants ≥ 1.745, q ≤ 105, x3 ≤ 1e13 |
+| **Theorem 1.9** (`1.745√x`, x ≤ x₂(q); x₂(q) ≥ 10^12, and ≥ 10^13 when q ≤ 100) | **23** | **55,890** | ψ, √x constants ≥ 1.745, q ≤ 105, x3 ≤ 1e13 |
 | Theorem 1.1 (`1/840 · x/log x`) | 16 | 38,710 | ψ, 1/840, q ≤ 105, x ≥ 8·10⁹ |
 | neither | 16 | 38,647 | 1/3360, 1/1680, 1/6720 constants; θ-with-correction; θ up to 1e19 |
 
@@ -256,3 +262,15 @@ paper's printed values (ar5iv, arXiv:2002.11068, both panels):
 All checked values match; the `(b, bNext)` interval structure is the paper's (last row to `e^26000`),
 and the file's rounding caveat (six printed significant figures) is fair. So all **three** trusted
 tables of PR #8253 now have independent transcription checks from this node.
+
+**Correction (2026-12-07).** The first version of this section quoted the piecewise
+`x₂(q)` as `10^13 if 5 < q ≤ 10^5`, which is wrong for `100 < q`. The corrected quote
+above is verbatim from the arXiv source of BMOR (arXiv:1802.00085v3, `EBPAP.tex`,
+equation `x2 definition`; SHA-256 of that file is
+`2a709b83d08cd74d4385cccd4cf373ab449725a6219178e146954a44159e752f`, byte-identical to the
+copy audited here). The mistake was caught independently by wufanghan703-commits on
+goldbach-proofs PR #8253, where the trusted-input axiom was corrected accordingly
+(`q <= 100 or x <= 10^12` in the covered region). The "C=4 task coverage" conclusion is
+unaffected for the pool's ranges (`x3 <= 10^12`), but the justification is now the
+`10^12` case rather than a blanket `10^13`.
+
