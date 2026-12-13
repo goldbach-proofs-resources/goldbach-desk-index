@@ -138,7 +138,8 @@ wrong: BMOR's **Theorem 1.9** is exactly a √x bound. From arXiv:1802.00085v3 (
 > `max |π(y;q,a) − Li(y)/φ(q)| ≤ 2.734√x/log x`.
 
 **It covers the "C=4" tasks.** The paper's (1.18) gives `x₂(q) ≥ 10^12` for every
-`3 ≤ q ≤ 10^5`, and `x₂(q) ≥ 10^13` exactly when `q ≤ 100`; the desk's tasks have
+`3 ≤ q ≤ 10^4` (hence also for the desk's task range `3 ≤ q ≤ 105`), and `x₂(q) ≥ 10^13`
+for `3 ≤ q ≤ 100` and for `q ≡ 2 (mod 4)` with `q/2 ≤ 100`; the desk's tasks have
 `3 ≤ q ≤ 105` and `x3 ≤ 10^12` (or `≤ 10^13` for `5 < q ≤ 100` odd), so `x3 ≤ x₂(q)`
 holds in both cases. And
 `1.745√x < 4√x + log x` for every `x ≥ 1`, so the theorem's bound implies the task's bound
@@ -163,7 +164,7 @@ against the two published bounds. Result:
 
 | covered by | tasks | points | shape |
 |---|---:|---:|---|
-| **Theorem 1.9** (`1.745√x`, x ≤ x₂(q); x₂(q) ≥ 10^12, and ≥ 10^13 when q ≤ 100) | **23** | **55,890** | ψ, √x constants ≥ 1.745, q ≤ 105, x3 ≤ 1e13 |
+| **Theorem 1.9** (`1.745√x`, x ≤ x₂(q); x₂(q) ≥ 10^12 for q ≤ 10^4, and ≥ 10^13 for 3 ≤ q ≤ 100) | **23** | **55,890** | ψ, √x constants ≥ 1.745, q ≤ 105, x3 ≤ 1e13 |
 | Theorem 1.1 (`1/840 · x/log x`) | 16 | 38,710 | ψ, 1/840, q ≤ 105, x ≥ 8·10⁹ |
 | neither | 16 | 38,647 | 1/3360, 1/1680, 1/6720 constants; θ-with-correction; θ up to 1e19 |
 
