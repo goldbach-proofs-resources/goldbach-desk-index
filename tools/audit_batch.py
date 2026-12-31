@@ -29,7 +29,11 @@ import re
 import subprocess
 import sys
 import time
-import urllib.request
+
+if __package__:
+    from .desk_http import read_public
+else:
+    from desk_http import read_public
 
 API = "https://www.goldbach.tech/api/task?lemma="
 BANNED = ("sorry", "native_decide", "bv_decide", "admit", "opaque", "unsafe ")
@@ -66,8 +70,7 @@ def frozen(lemma: str) -> str | None:
     statement = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(API + lemma, timeout=25) as resp:
-                statement = json.loads(resp.read()).get("statement")
+            statement = json.loads(read_public(API + lemma, 25)).get("statement")
             break
         except Exception:
             time.sleep(3 * (attempt + 1))

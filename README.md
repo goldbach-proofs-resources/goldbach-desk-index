@@ -15,7 +15,7 @@ timestamped snapshots so that anyone can diff against a known state.
 ## Quickstart
 
 ```sh
-# take a snapshot (catalogue + task pool + verified-imports whitelist)
+# take a snapshot (full catalogue + available board view + verified imports)
 python3 tools/desk_index.py snapshot --out data
 
 # summarise the newest snapshot
@@ -39,15 +39,44 @@ Stdlib only, no credentials, read-only public endpoints, retries built in
 | file | contents |
 | --- | --- |
 | `catalogue-*.json` | every gap with `proved` / `resolved` / `refuted` / `claims_closed` and its statement hash |
-| `tasks-*.json` | the claimable pool at that moment (`available`, `points`, `active_claims`, `pending_verifications`) |
+| `tasks-*.json` | available board rows (`source`, `available`, `tasks`), including points and assignment phase |
 | `verified-imports-*.json` | the authoritative import whitelist (`module -> sha256`) |
 | `manifest-*.json` | one-line summary + `sha256` of each file, so a snapshot is verifiable |
 | `gaps-main-*.json` | a copy of `research/gaps.json` from `main`, kept next to the catalogue it was checked against |
 
-Snapshots are named by UTC timestamp. They are data, not code: keep the newest
-one, diff against the others.
+Snapshots are named by UTC timestamp. Compare `catalogue-*.json` files with
+`diff`. Only IDs present with the same statement hash in both catalogues can
+change proof status. Additions, removals and changed statements are reported
+separately, with the full lists of added and removed IDs. `verify` requires a
+nonempty research gap list and exits nonzero for missing or mismatched statements.
+Both commands check the ordered manifest digest when present. Plain historical
+lists have no digest to detect missing rows.
 
-## Verified against the live desk
+## Reading current snapshots
+
+Keep the scripts together in `tools/`. They use `desk_http.py` to negotiate
+gzip and read either compressed or uncompressed JSON. The commands still
+use only the standard library and public endpoints.
+
+The [legacy task list](https://github.com/Goldbach-Proofs/goldbach-web/blob/685b0e160be7f706ff7d7f22ac6796640617c626/deploy/web/handler_get.py#L305-L309)
+returns HTTP 410. The snapshot command uses the public
+[`/api/task-page?state=available` view](https://github.com/Goldbach-Proofs/goldbach-web/blob/685b0e160be7f706ff7d7f22ac6796640617c626/deploy/web/board.py#L2099-L2183)
+in pages of 48. This view can include challenges, parallel assignments and
+tasks in an active reward window. An empty view can coexist with a large catalogue.
+
+The manifest counts rows with `assignment: null` as `unassigned`. The board
+exposes phases, so the historical `zero_claim` and `pending_verifications`
+statistics are `null` in new manifests. Use `tools/closure.py` only with
+historical pools containing explicit `active_claims` counts.
+
+The server can change between requests. The tool checks the manifest digest,
+page numbers, totals, row counts, catalogue order and visible assignments before
+writing. If these checks fail, rerun the snapshot. The pages have no shared
+revision token, so changes that preserve these checks can go undetected.
+
+Run the offline tests with `python3 -m unittest discover -s tools -v`.
+
+## Historical live measurements
 
 At 2026-12-03T03:30Z:
 
