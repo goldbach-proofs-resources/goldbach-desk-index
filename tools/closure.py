@@ -22,9 +22,13 @@ import json
 import os
 import time
 import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+
+if __package__:
+    from .desk_http import read_public
+else:
+    from desk_http import read_public
 
 BASE = "https://www.goldbach.tech"
 CACHE = ".closure-cache"
@@ -40,9 +44,7 @@ def _fetch(lemma_id: str, cache_dir: str, tries: int = 4, backoff: float = 4.0):
     url = f"{BASE}/api/task?lemma={lemma_id}"
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                doc = json.loads(resp.read())
+            doc = json.loads(read_public(url, 25))
             with open(path, "w") as fh:
                 json.dump(doc, fh)
             return doc
@@ -67,9 +69,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0, help="only the N highest-point tasks")
     args = ap.parse_args(argv)
 
+    with open(args.pool, encoding="utf-8") as fh:
+        pool = json.load(fh)
+    tasks = pool["tasks"]
+    if pool.get("source") == "/api/task-page?state=available" or any(
+            not isinstance(t, dict) or type(t.get("active_claims")) is not int
+            or t["active_claims"] < 0 for t in tasks):
+        raise SystemExit("closure needs explicit active_claims counts, unavailable on public board pages")
     os.makedirs(args.cache, exist_ok=True)
-    tasks = json.load(open(args.pool))["tasks"]
-    zero = [t for t in tasks if not t.get("active_claims")]
+    zero = [t for t in tasks if t["active_claims"] == 0]
     zero.sort(key=lambda t: -(t.get("points") or 0))
     if args.limit:
         zero = zero[: args.limit]
@@ -131,7 +139,8 @@ def main(argv: list[str] | None = None) -> int:
         "one_away": near,
     }
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    json.dump(doc, open(args.out, "w"), indent=1)
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=1)
 
     print(f"\nparents one proof from closing: {len(near)}")
     for r in near:
